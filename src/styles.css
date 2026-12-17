@@ -185,3 +185,63 @@ button,input,select,textarea{font:inherit}
 }
 .search button{flex-shrink:0}
 .search input{width:100%}
+
+/* لوگوی شفاف هدر و فوتر — اندازه واکنش‌گرا */
+.brand-logo{width:clamp(104px,13vw,164px);height:auto;max-height:60px;object-fit:contain;background:transparent;flex-shrink:0}
+.footer-logo{width:clamp(120px,16vw,180px);max-height:76px}
+
+/* اندام‌های انیمیشنی شفاف و حجم‌دار */
+.organ-badge{display:inline-grid;place-items:center;width:84px;height:84px;background:transparent}
+.organ-badge.big{width:128px;height:128px}
+.organ-art{width:100%;height:100%;background:transparent;overflow:visible;
+  filter:drop-shadow(0 16px 22px rgba(80,90,180,.28));
+  animation:organ-float 4.5s ease-in-out infinite;transform-origin:center}
+.organ-line{fill:none;stroke:#ffffff;stroke-opacity:.8;stroke-width:3.5}
+.organ-line.light{stroke-width:4}
+.organ-shine{animation:organ-shine 3.6s ease-in-out infinite}
+@keyframes organ-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.035)}}
+@keyframes organ-shine{0%,100%{opacity:.35}50%{opacity:.75}}
+.organ-heart{animation:organ-beat 1.5s ease-in-out infinite}
+@keyframes organ-beat{0%,100%{transform:scale(1)}18%{transform:scale(1.09)}36%{transform:scale(1)}54%{transform:scale(1.06)}}
+.organ-lungs{animation:organ-breathe 3.8s ease-in-out infinite}
+@keyframes organ-breathe{0%,100%{transform:scale(.96)}50%{transform:scale(1.05)}}
+.organ-eye{animation:organ-blink 5s ease-in-out infinite}
+@keyframes organ-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.72)}}
+.organ-nose .organ-spark{animation:organ-shine 2.4s ease-in-out infinite}
+.organ-brain{animation:organ-float 5.5s ease-in-out infinite}
+.organ-spine{animation:organ-float 6s ease-in-out infinite}
+
+/* نقشه بدن انتخاب تخصص */
+.body-map-grid{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:26px;align-items:start}
+.body-map{position:relative;height:min(760px,150vw);min-height:600px;overflow:hidden;padding:10px}
+.body-silhouette{position:absolute;inset:8px 0;width:100%;height:calc(100% - 16px)}
+.organ-hotspot{position:absolute;transform:translate(50%,-50%);width:clamp(78px,20%,118px);
+  display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;cursor:pointer;
+  padding:4px;border-radius:22px;color:var(--ink);transition:background .25s,box-shadow .25s}
+.organ-hotspot span{font-size:.78rem;font-weight:800;background:rgba(255,255,255,.82);border:1px solid #fff;
+  border-radius:999px;padding:3px 10px;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(60,70,160,.55)}
+.organ-hotspot:hover,.organ-hotspot:focus-visible{background:rgba(255,255,255,.45);box-shadow:0 18px 34px -18px rgba(60,70,160,.5);outline:none}
+.organ-hotspot.on{background:rgba(255,255,255,.68);box-shadow:0 22px 40px -18px rgba(37,99,235,.55),inset 0 0 0 2px #fff}
+.organ-hotspot.on span{color:var(--blue)}
+.body-map-panel{display:flex;flex-direction:column;gap:20px}
+.body-map-head{display:flex;gap:22px;align-items:center;padding:28px;flex-wrap:wrap}
+.body-map-head h3{margin:12px 0 6px;font-size:1.55rem}
+.body-map-head p{color:var(--muted);line-height:1.95;margin:0}
+.body-map-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+
+@media (max-width:900px){
+  .body-map-grid{grid-template-columns:1fr}
+  .body-map{height:min(680px,168vw);min-height:540px}
+}
+@media (max-width:640px){
+  .brand-logo{width:clamp(88px,26vw,116px);max-height:48px}
+  .brand{gap:7px}
+  .brand-text b{font-size:.95rem}
+  .header-in{gap:10px;padding:10px 12px}
+  .header-actions .btn-primary{padding:9px 14px;min-height:42px}
+  .organ-badge{width:72px;height:72px}
+  .organ-badge.big{width:104px;height:104px}
+  .organ-hotspot{width:clamp(70px,24%,104px)}
+  .organ-hotspot span{font-size:.7rem;padding:2px 8px}
+  .body-map-head{padding:22px}
+}

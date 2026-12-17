@@ -1,11 +1,16 @@
 export const departments = [
-  { slug: 'cardiology', icon: '❤', name: 'قلب و عروق', desc: 'تشخیص و درمان بیماری‌های قلب، آنژیوگرافی و مراقبت ویژه قلبی', doctors: 18, color: '#ff5d8f' },
-  { slug: 'neurology', icon: '◉', name: 'مغز و اعصاب', desc: 'درمان سکته، صرع، سردرد و بیماری‌های سیستم عصبی', doctors: 12, color: '#7c6cff' },
+  { slug: 'cardiology', organ: 'heart', icon: '❤', name: 'قلب و عروق', desc: 'تشخیص و درمان بیماری‌های قلب، آنژیوگرافی و مراقبت ویژه قلبی', doctors: 18, color: '#ff5d8f' },
+  { slug: 'neurology', organ: 'brain', icon: '◉', name: 'مغز و اعصاب', desc: 'درمان سکته، صرع، سردرد و بیماری‌های سیستم عصبی', doctors: 12, color: '#7c6cff' },
   { slug: 'obgyn', icon: '✿', name: 'زنان و زایمان', desc: 'مراقبت بارداری، زایمان طبیعی و سزارین، نازایی', doctors: 16, color: '#ff8fab' },
   { slug: 'pediatrics', icon: '☺', name: 'کودکان و نوزادان', desc: 'درمان تخصصی کودکان و مراقبت ویژه نوزادان NICU', doctors: 14, color: '#ffb703' },
-  { slug: 'orthopedics', icon: '⬢', name: 'ارتوپدی', desc: 'جراحی مفصل، تعویض زانو و لگن، آسیب‌های ورزشی', doctors: 11, color: '#00b4d8' },
+  { slug: 'orthopedics', organ: 'spine', icon: '⬢', name: 'ارتوپدی', desc: 'جراحی مفصل، تعویض زانو و لگن، آسیب‌های ورزشی', doctors: 11, color: '#00b4d8' },
   { slug: 'internal', icon: '✚', name: 'داخلی و دیابت', desc: 'مدیریت دیابت، فشار خون و بیماری‌های داخلی', doctors: 15, color: '#06d6a0' },
   { slug: 'surgery', icon: '✦', name: 'جراحی عمومی', desc: 'جراحی‌های لاپاراسکوپی و عمومی با تیم مجرب', doctors: 13, color: '#4361ee' },
+  { slug: 'ophthalmology', organ: 'eye', icon: '◎', name: 'چشم', desc: 'معاینه بینایی، آب مروارید، لیزیک و بیماری‌های شبکیه', doctors: 9, color: '#2563eb' },
+  { slug: 'ent-nose', organ: 'nose', icon: '✦', name: 'گوش، حلق و بینی و عمل بینی', desc: 'جراحی زیبایی و ترمیمی بینی، سینوس و اختلال تنفس', doctors: 8, color: '#ff8fab' },
+  { slug: 'pulmonology', organ: 'lungs', icon: '◈', name: 'ریه و تنفس', desc: 'آسم، آلرژی تنفسی، برونکوسکوپی و تست عملکرد ریه', doctors: 7, color: '#00b4d8' },
+  { slug: 'hepatology', organ: 'liver', icon: '⬡', name: 'کبد و گوارش', desc: 'کبد چرب، هپاتیت و بیماری‌های دستگاه گوارش', doctors: 10, color: '#e76f51' },
+  { slug: 'nephrology', organ: 'kidney', icon: '◉', name: 'کلیه و مجاری ادراری', desc: 'نارسایی کلیه، سنگ کلیه و دیالیز', doctors: 8, color: '#7b2cbf' },
   { slug: 'emergency', icon: '⚡', name: 'اورژانس', desc: 'پذیرش و درمان فوری شبانه‌روزی با تیم آماده', doctors: 20, color: '#ef476f' },
 ]
 export const doctors = [
@@ -14,6 +19,11 @@ export const doctors = [
   { id: 3, name: 'دکتر مریم احمدی', spec: 'متخصص زنان و زایمان', dept: 'obgyn', days: 'شنبه تا پنجشنبه', rating: '۵.۰', visits: '۱۵٬۲۰۰+', initials: 'م‌ا', hue: 345 },
   { id: 4, name: 'دکتر رضا کریمی', spec: 'متخصص ارتوپدی', dept: 'orthopedics', days: 'دوشنبه، پنجشنبه', rating: '۴.۷', visits: '۸٬۶۰۰+', initials: 'ر‌ک', hue: 200 },
   { id: 5, name: 'دکتر نگار حسینی', spec: 'متخصص کودکان', dept: 'pediatrics', days: 'شنبه، سه‌شنبه، پنجشنبه', rating: '۴.۹', visits: '۱۱٬۱۰۰+', initials: 'ن‌ح', hue: 40 },
+  { id: 7, name: 'دکتر لیلا مرادی', spec: 'متخصص چشم', dept: 'ophthalmology', days: 'شنبه، چهارشنبه', rating: '۴.۹', visits: '۹٬۲۰۰+', initials: 'ل‌م', hue: 215 },
+  { id: 8, name: 'دکتر کیان احمدی', spec: 'متخصص گوش، حلق و بینی و جراح بینی', dept: 'ent-nose', days: 'دوشنبه، پنجشنبه', rating: '۴.۸', visits: '۷٬۹۰۰+', initials: 'ک‌ا', hue: 330 },
+  { id: 9, name: 'دکتر هانا کریمی', spec: 'فوق تخصص ریه', dept: 'pulmonology', days: 'یکشنبه، سه‌شنبه', rating: '۴.۹', visits: '۶٬۸۰۰+', initials: 'ه‌ک', hue: 195 },
+  { id: 10, name: 'دکتر پارسا نادری', spec: 'فوق تخصص کبد و گوارش', dept: 'hepatology', days: 'شنبه، دوشنبه', rating: '۴.۸', visits: '۸٬۱۰۰+', initials: 'پ‌ن', hue: 25 },
+  { id: 11, name: 'دکتر مینا صادقی', spec: 'فوق تخصص کلیه', dept: 'nephrology', days: 'سه‌شنبه، پنجشنبه', rating: '۴.۹', visits: '۵٬۹۰۰+', initials: 'م‌ص', hue: 275 },
   { id: 6, name: 'دکتر امیر صادقی', spec: 'متخصص داخلی و دیابت', dept: 'internal', days: 'یکشنبه، چهارشنبه', rating: '۴.۸', visits: '۱۰٬۳۰۰+', initials: 'ا‌ص', hue: 160 },
 ]
 export const services = [

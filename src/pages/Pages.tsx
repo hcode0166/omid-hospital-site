@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { articles, departments, doctors, services } from '../data/site'
 import { ArticleCard, DeptCard, DoctorCard } from '../components/Cards'
 import { Reveal, SectionHead } from '../components/Layout'
+import { OrganArt, type OrganKind } from '../components/Organ'
 
 export function Doctors() {
   const [params] = useSearchParams()
@@ -46,7 +47,9 @@ export function DepartmentDetail() {
   return (
     <section className="section wrap page-top">
       <Reveal className="glass detail-hero">
-        <span className="icon3d big" style={{ background: `linear-gradient(145deg, ${dept.color}, ${dept.color}99)` }}>{dept.icon}</span>
+        {'organ' in dept && dept.organ
+          ? <span className="organ-badge big"><OrganArt organ={dept.organ as OrganKind} /></span>
+          : <span className="icon3d big" style={{ background: `linear-gradient(145deg, ${dept.color}, ${dept.color}99)` }}>{dept.icon}</span>}
         <div><span className="kicker">بخش درمانی</span><h1>{dept.name}</h1><p>{dept.desc}</p>
           <p className="muted">{dept.doctors} پزشک متخصص · پذیرش همه‌روزه ۷ تا ۲۲ · ملاقات ۱۵ تا ۱۷</p>
           <Link to="/appointment" className="btn btn-primary">رزرو نوبت این بخش</Link>

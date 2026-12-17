@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom'
 import type { departments, doctors, articles } from '../data/site'
+import { OrganArt, type OrganKind } from './Organ'
 
 export function DeptCard({ d }: { d: typeof departments[number] }) {
   return (
     <Link to={`/departments/${d.slug}`} className="glass card dept-card">
-      <span className="icon3d" style={{ background: `linear-gradient(145deg, ${d.color}, ${d.color}99)`, boxShadow: `0 14px 28px -8px ${d.color}88, inset 0 2px 3px #ffffffaa` }}>{d.icon}</span>
+      {'organ' in d && d.organ
+        ? <span className="organ-badge"><OrganArt organ={d.organ as OrganKind} /></span>
+        : <span className="icon3d" style={{ background: `linear-gradient(145deg, ${d.color}, ${d.color}99)`, boxShadow: `0 14px 28px -8px ${d.color}88, inset 0 2px 3px #ffffffaa` }}>{d.icon}</span>}
       <h3>{d.name}</h3>
       <p>{d.desc}</p>
       <span className="card-meta">{d.doctors} پزشک متخصص ←</span>

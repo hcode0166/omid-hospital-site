@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { articles, departments, doctors, faqs, services, stats, testimonials } from '../data/site'
 import { ArticleCard, DeptCard, DoctorCard } from '../components/Cards'
 import { Reveal, SectionHead } from '../components/Layout'
+import BodyMap from '../components/BodyMap'
 
 function HeroArt() {
   return (
@@ -68,6 +69,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <BodyMap />
 
       <section className="section wrap">
         <SectionHead kicker="بخش‌های درمانی" title="تخصصی برای هر نیاز درمانی" sub="بیش از ۳۰ بخش تخصصی و فوق تخصصی با تیم‌های مجرب و تجهیزات روز" />

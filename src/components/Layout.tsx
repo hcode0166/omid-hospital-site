@@ -42,7 +42,7 @@ export default function Layout() {
       <header className="header">
         <div className="wrap header-in">
           <Link to="/" className="brand">
-            <span className="brand-mark">✚</span>
+            <img className="brand-logo" src="/omid-hospital-logo.svg" alt="لوگوی بیمارستان امید" />
             <span className="brand-text"><b>بیمارستان امید</b><small>تخصصی و فوق تخصصی</small></span>
           </Link>
           <nav className="nav" aria-label="ناوبری اصلی">
@@ -66,7 +66,7 @@ export default function Layout() {
       <footer className="footer">
         <div className="wrap footer-grid">
           <div>
-            <Link to="/" className="brand"><span className="brand-mark">✚</span><span className="brand-text"><b>بیمارستان امید</b><small>مراقبت، امید و سلامت</small></span></Link>
+            <Link to="/" className="brand"><img className="brand-logo footer-logo" src="/omid-hospital-logo.svg" alt="لوگوی بیمارستان امید" /><span className="brand-text"><b>بیمارستان امید</b><small>مراقبت، امید و سلامت</small></span></Link>
             <p className="muted">نمونه طراحی — داده‌ها نمونه‌اند و به سایت واقعی وصل نیست.</p>
           </div>
           <div><h4>دسترسی سریع</h4>{nav.map(n => <Link key={n.to} to={n.to}>{n.label}</Link>)}</div>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 4 182 132" width="182" height="132" role="img" aria-label="Omid Hospital">
+  <defs>
+    <linearGradient id="omidPetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7961c"/>
+      <stop offset="100%" stop-color="#ef8713"/>
+    </linearGradient>
+    <linearGradient id="omidBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e82d8"/>
+      <stop offset="100%" stop-color="#1268b3"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(80, 70)">
+    <g fill="url(#omidPetal)">
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(-16)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(17)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(50)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(83)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(-49)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(-82)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(-115)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(-148)"/>
+      <path d="M-5.5,-29.5 L-11.6,-51.5 A11.6,11.6 0 1,1 11.6,-51.5 L5.5,-29.5 Q0,-28 -5.5,-29.5 Z" transform="rotate(-181)"/>
+    </g>
+    <circle cx="0" cy="0" r="21.5" fill="none" stroke="url(#omidBlue)" stroke-width="6.8"/>
+  </g>
+  <text x="102" y="102" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="44" fill="#1a7acc" letter-spacing="-1">mid</text>
+  <text x="105" y="124" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-style="italic" font-weight="700" font-size="20.5" fill="#1a7acc" letter-spacing="0.2">Hospital</text>
+</svg>
