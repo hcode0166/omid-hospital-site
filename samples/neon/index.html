@@ -1,0 +1,3844 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef5fc" />
+  <title>بیمارستان فوق‌تخصصی امید | پلتفرم هوشمند سلامت و درمان</title>
+
+  <!-- Vazirmatn Farsi Digits (Body + Round-Dots Display) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/misc/Farsi-Digits/Vazirmatn-FD-font-face.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Round-Dots/misc/Farsi-Digits/Vazirmatn-RD-FD-font-face.css" />
+
+  <style>
+    /* ==========================================================================
+       OMID HOSPITAL — ARCHITECTURAL LIGHT GLASSMORPHISM & SPATIAL 3D DESIGN
+       ========================================================================== */
+    :root {
+      /* Palette */
+      --navy-950: #061320;
+      --navy-900: #0a1f38;
+      --navy-800: #102a49;
+      --sapphire: #0b4f8c;
+      --sapphire-bright: #166ec0;
+      --teal: #0e7c7b;
+      --teal-soft: #17a39f;
+      --gold: #c6963d;
+      --gold-light: #f2d28b;
+      --gold-glow: rgba(198, 150, 61, 0.22);
+
+      /* Light Luminous Surfaces */
+      --bg-base: #edf4fb;
+      --bg-mist: #f6f9fd;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-bg-soft: rgba(255, 255, 255, 0.52);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-border-subtle: rgba(11, 79, 140, 0.10);
+      --glass-shadow:
+        0 20px 50px -18px rgba(6, 19, 32, 0.12),
+        0 6px 18px -6px rgba(11, 79, 140, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow-hover:
+        0 32px 70px -20px rgba(6, 19, 32, 0.18),
+        0 12px 28px -10px rgba(11, 79, 140, 0.14),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+
+      /* Typography */
+      --font-body: "Vazirmatn FD", "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      --font-display: "Vazirmatn RD FD", "Vazirmatn FD", "Vazirmatn", Tahoma, sans-serif;
+      --text-primary: #061320;
+      --text-secondary: #344c66;
+      --text-muted: #5c748d;
+
+      /* Radii & Spacing */
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --container: 1280px;
+      --section-pad: clamp(64px, 7.5vw, 108px);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-feature-settings: "ss01" 1, "tnum" 1;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .display-num {
+      font-family: var(--font-display);
+      font-feature-settings: "ss01" 1, "tnum" 1;
+      letter-spacing: -0.015em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ==========================================================================
+       LIVING 3D AMBIENT MESH & INTERACTIVE CRYSTAL CANVAS BACKGROUND
+       ========================================================================== */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 88% 8%, rgba(186, 224, 255, 0.72), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 10% 18%, rgba(178, 240, 232, 0.56), transparent 58%),
+        radial-gradient(ellipse 55% 45% at 50% 52%, rgba(250, 233, 195, 0.42), transparent 60%),
+        radial-gradient(ellipse 75% 65% at 80% 88%, rgba(190, 218, 252, 0.62), transparent 62%),
+        linear-gradient(160deg, #f4f8fd 0%, #e7f1fa 48%, #edf6f6 100%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.62;
+      will-change: transform;
+      animation: orbDrift 22s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 560px; height: 560px;
+      top: -140px; right: -90px;
+      background: radial-gradient(circle, rgba(22, 110, 192, 0.32), rgba(14, 124, 123, 0.08) 70%);
+      animation-duration: 24s;
+    }
+
+    .orb-2 {
+      width: 480px; height: 480px;
+      top: 32%; left: -120px;
+      background: radial-gradient(circle, rgba(14, 124, 123, 0.28), rgba(22, 110, 192, 0.05) 70%);
+      animation-duration: 28s;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 420px; height: 420px;
+      bottom: -80px; right: 24%;
+      background: radial-gradient(circle, rgba(198, 150, 61, 0.22), rgba(242, 210, 139, 0.06) 72%);
+      animation-duration: 20s;
+      animation-delay: -11s;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-45px, 35px, 0) scale(1.08); }
+      100% { transform: translate3d(38px, -28px, 0) scale(0.95); }
+    }
+
+    /* Subtle architectural grid overlay */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(11, 79, 140, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 79, 140, 0.032) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 30%, transparent 100%);
+    }
+
+    #spatial-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       CORE LAYOUT & GLASSMORPHIC SYSTEM
+       ========================================================================== */
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin-inline: auto;
+    }
+
+    section {
+      padding-block: var(--section-pad);
+      position: relative;
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo), border-color 0.35s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(11, 79, 140, 0.12) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* 3D Interactive Tilt Card + Cursor Specular Glint */
+    .tilt-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .tilt-3d .glass-glint {
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.65), transparent 65%);
+      z-index: 2;
+      mix-blend-mode: overlay;
+    }
+
+    .tilt-3d:hover .glass-glint {
+      opacity: 1;
+    }
+
+    .tilt-3d:hover {
+      box-shadow: var(--glass-shadow-hover);
+      border-color: rgba(255, 255, 255, 1);
+    }
+
+    .dark-glass-stage {
+      position: relative;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(22, 110, 192, 0.45), transparent 55%),
+        radial-gradient(circle at 82% 82%, rgba(14, 124, 123, 0.42), transparent 55%),
+        linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 55%, #0d2744 100%);
+      color: #f4f8fc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 28px 65px -20px rgba(6, 19, 32, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+
+    .sec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(11, 79, 140, 0.14);
+      color: var(--sapphire);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px -8px rgba(11, 79, 140, 0.18);
+    }
+
+    .sec-eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.16);
+    }
+
+    .sec-title {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--navy-950);
+    }
+
+    .sec-title .accent-text {
+      background: linear-gradient(120deg, var(--sapphire) 0%, var(--teal) 60%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sec-desc {
+      max-width: 560px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      margin-top: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--sapphire) 100%);
+      color: #fff;
+      box-shadow: 0 14px 30px -10px rgba(11, 79, 140, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 36px -10px rgba(11, 79, 140, 0.58);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #b8862e 0%, var(--gold) 48%, #deb866 100%);
+      color: var(--navy-950);
+      box-shadow: 0 14px 28px -10px rgba(198, 150, 61, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 36px -10px rgba(198, 150, 61, 0.64);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: var(--navy-900);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 22px -10px rgba(6, 19, 32, 0.14);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.96);
+      transform: translateY(-2px);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal) 0%, #149490 100%);
+      color: #fff;
+      box-shadow: 0 14px 28px -10px rgba(14, 124, 123, 0.45);
+    }
+
+    .btn-teal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 34px -10px rgba(14, 124, 123, 0.58);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       FLOATING ARCHITECTURAL GLASS NAVIGATION BAR
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 16px;
+      inset-inline: 0;
+      z-index: 900;
+      pointer-events: none;
+      transition: top 0.35s ease;
+    }
+
+    .site-header.scrolled {
+      top: 10px;
+    }
+
+    .nav-shell {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 14px 10px 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 18px 44px -16px rgba(6, 19, 32, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--navy-900), var(--sapphire) 65%, var(--teal));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 10px 22px -8px rgba(11, 79, 140, 0.55);
+      flex-shrink: 0;
+    }
+
+    .brand-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 12px;
+      border: 1px solid rgba(242, 210, 139, 0.45);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 16.5px;
+      color: var(--navy-950);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(11, 79, 140, 0.08);
+      color: var(--sapphire);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .emergency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 13px;
+      background: rgba(14, 124, 123, 0.09);
+      border: 1px solid rgba(14, 124, 123, 0.2);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 1; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(11, 79, 140, 0.08);
+      color: var(--navy-900);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* RTL Mobile Frosted Drawer (Opens from Right Edge) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 19, 32, 0.42);
+      backdrop-filter: blur(6px);
+      z-index: 980;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(86vw, 340px);
+      height: 100dvh;
+      background: rgba(246, 250, 255, 0.92);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-left: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: -20px 0 60px rgba(6, 19, 32, 0.2);
+      z-index: 990;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transform: translateX(105%);
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(11, 79, 140, 0.1);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* ==========================================================================
+       1. HERO — SPATIAL 3D GLASS STAGE + LIVE SHAMSI SMS BOOKING CONSOLE
+       ========================================================================== */
+    .hero {
+      padding-top: 122px;
+      padding-bottom: 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(198, 150, 61, 0.32);
+      box-shadow: 0 10px 26px -12px rgba(198, 150, 61, 0.32);
+      margin-bottom: 22px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .hero-badge-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), #e4be6c);
+      color: var(--navy-950);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 56px);
+      font-weight: 900;
+      line-height: 1.28;
+      color: var(--navy-950);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .shimmer-word {
+      display: inline-block;
+      background: linear-gradient(110deg, var(--sapphire) 0%, var(--teal) 45%, var(--gold) 75%, var(--sapphire) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientFlow 7s linear infinite;
+    }
+
+    @keyframes gradientFlow {
+      to { background-position: 220% center; }
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 30px;
+      line-height: 1.95;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    /* Floating Glass Metric Trio under Hero */
+    .hero-mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .mini-metric {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 28px -14px rgba(6, 19, 32, 0.12);
+    }
+
+    .mini-metric .num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy-950);
+      line-height: 1.2;
+    }
+
+    .mini-metric .lbl {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* 3D Spatial Floating Shamsi Booking Console (Right/Left Column) */
+    .hero-spatial-wrap {
+      position: relative;
+      perspective: 1400px;
+      padding: 16px 0;
+    }
+
+    .booking-console {
+      padding: 26px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 35px 80px -24px rgba(6, 19, 32, 0.2),
+        0 10px 28px -10px rgba(11, 79, 140, 0.14),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Floating Satellite 3D Glass Badges around Console */
+    .float-chip {
+      position: absolute;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow: 0 20px 44px -14px rgba(6, 19, 32, 0.18);
+      animation: floatY 5.5s ease-in-out infinite;
+    }
+
+    .float-chip-top {
+      top: -12px;
+      left: -18px;
+      animation-delay: -1.5s;
+    }
+
+    .float-chip-bottom {
+      bottom: -16px;
+      right: -16px;
+      background: linear-gradient(135deg, rgba(6, 19, 32, 0.92), rgba(11, 79, 140, 0.92));
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translate3d(0, 0, 24px); }
+      50% { transform: translate3d(0, -10px, 24px); }
+    }
+
+    .chip-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(14, 124, 123, 0.12);
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .float-chip-bottom .chip-icon {
+      background: rgba(242, 210, 139, 0.18);
+      color: var(--gold-light);
+    }
+
+    .booking-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(11, 79, 140, 0.09);
+    }
+
+    .booking-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-950);
+    }
+
+    .shamsi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(11, 79, 140, 0.08);
+      color: var(--sapphire);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .glass-select, .glass-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(11, 79, 140, 0.14);
+      color: var(--navy-950);
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-select:focus, .glass-input:focus {
+      border-color: var(--sapphire);
+      box-shadow: 0 0 0 4px rgba(11, 79, 140, 0.11);
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    /* Interactive Shamsi Date Strip */
+    .shamsi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .shamsi-day {
+      padding: 9px 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(11, 79, 140, 0.1);
+      text-align: center;
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .shamsi-day .wd {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .shamsi-day .dn {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy-950);
+      line-height: 1.4;
+    }
+
+    .shamsi-day .mn {
+      display: block;
+      font-size: 10.5px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .shamsi-day.active {
+      background: linear-gradient(145deg, var(--navy-900), var(--sapphire));
+      border-color: transparent;
+      box-shadow: 0 10px 22px -8px rgba(11, 79, 140, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .shamsi-day.active .wd,
+    .shamsi-day.active .dn,
+    .shamsi-day.active .mn { color: #fff; }
+    .shamsi-day.active .mn { color: var(--gold-light); }
+
+    .slot-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slot-chip {
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(11, 79, 140, 0.12);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .slot-chip.active {
+      background: rgba(14, 124, 123, 0.12);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .otp-stage {
+      display: none;
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(11, 79, 140, 0.06), rgba(14, 124, 123, 0.08));
+      border: 1px solid rgba(11, 79, 140, 0.16);
+    }
+
+    .otp-stage.visible { display: block; animation: fadeIn 0.35s ease; }
+
+    .otp-boxes {
+      display: flex;
+      gap: 8px;
+      direction: ltr;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .otp-boxes input {
+      width: 44px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(11, 79, 140, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy-950);
+      outline: none;
+    }
+
+    .otp-boxes input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.14);
+    }
+
+    .booking-receipt {
+      display: none;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--navy-950), var(--navy-800));
+      color: #fff;
+      text-align: center;
+    }
+
+    .booking-receipt.visible { display: block; animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       2. DEPARTMENT STORIES — ARCHITECTURAL GLASS RING STRIP
+       ========================================================================== */
+    .stories-section {
+      padding-block: 26px 40px;
+    }
+
+    .stories-bar {
+      padding: 20px 24px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .stories-bar::-webkit-scrollbar { display: none; }
+
+    .stories-label {
+      flex-shrink: 0;
+      padding-left: 18px;
+      border-left: 1px solid rgba(11, 79, 140, 0.12);
+    }
+
+    .stories-label strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--navy-950);
+    }
+
+    .stories-label span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stories-list {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      width: 86px;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .story-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .story-ring {
+      width: 68px;
+      height: 68px;
+      padding: 3px;
+      border-radius: 22px;
+      background: conic-gradient(from 130deg, var(--sapphire), var(--teal-soft), var(--gold), var(--sapphire));
+      position: relative;
+      box-shadow: 0 10px 24px -10px rgba(11, 79, 140, 0.42);
+    }
+
+    .story-item.seen .story-ring {
+      background: linear-gradient(135deg, #b8c9da, #d4e0ec);
+    }
+
+    .story-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      background: linear-gradient(145deg, var(--navy-900), var(--sapphire));
+      border: 2.5px solid #f7fbff;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-core::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 25% 20%, rgba(255,255,255,0.28), transparent 60%);
+    }
+
+    .story-live-tag {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      border: 1.5px solid #fff;
+    }
+
+    .story-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       3. LIVE TELEMETRY & STATS — ARCHITECTURAL BENTO STRIP
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(11, 79, 140, 0.1), rgba(14, 124, 123, 0.14));
+      color: var(--sapphire);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-trend {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 124, 123, 0.1);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3vw, 44px);
+      font-weight: 900;
+      color: var(--navy-950);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .stat-spark {
+      margin-top: 14px;
+      width: 100%;
+      height: 30px;
+    }
+
+    /* ==========================================================================
+       4. 25 SPECIALTY DEPARTMENTS — SPATIAL FILTERABLE EXPLORER
+       ========================================================================== */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+      box-shadow: 0 10px 24px -10px rgba(6, 19, 32, 0.4);
+    }
+
+    .dept-bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .dept-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .dept-card.featured {
+      grid-column: span 2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(22, 110, 192, 0.14), transparent 55%),
+        rgba(255, 255, 255, 0.8);
+    }
+
+    .dept-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dept-icon-orb {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--navy-900), var(--sapphire));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 24px -10px rgba(11, 79, 140, 0.5);
+      flex-shrink: 0;
+    }
+
+    .dept-floor {
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(11, 79, 140, 0.08);
+      color: var(--sapphire);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .dept-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy-950);
+    }
+
+    .dept-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .dept-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(11, 79, 140, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .all-depts-drawer {
+      margin-top: 24px;
+      padding: 24px;
+      display: none;
+    }
+
+    .all-depts-drawer.open {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .dept-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .dept-mini-chip {
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(11, 79, 140, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-900);
+      transition: all 0.2s ease;
+    }
+
+    .dept-mini-chip:hover {
+      border-color: var(--sapphire);
+      color: var(--sapphire);
+      transform: translateY(-2px);
+    }
+
+    .dept-mini-chip span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. 197 SPECIALIST PHYSICIANS — EDITORIAL GLASS DIRECTORY
+       ========================================================================== */
+    .doctor-toolbar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding: 16px;
+      border-radius: 22px;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      padding-right: 42px;
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .doctor-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .doc-stage {
+      height: 158px;
+      border-radius: 18px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .doc-monogram {
+      width: 74px;
+      height: 74px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    .doc-online-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .doc-mc {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+    }
+
+    .doctor-card h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy-950);
+    }
+
+    .doc-spec {
+      font-size: 13px;
+      color: var(--sapphire);
+      font-weight: 700;
+      margin-top: -6px;
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11, 79, 140, 0.05);
+    }
+
+    /* ==========================================================================
+       6. TELEMEDICINE (ONLINE VISIT) & 3D VIRTUAL TOUR SPLIT SHOWCASE
+       ========================================================================== */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tele-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .tele-stage {
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tele-call-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .tele-video-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+    }
+
+    .tele-pane {
+      border-radius: 16px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      min-height: 144px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+    }
+
+    .waveform span {
+      width: 4px;
+      border-radius: 99px;
+      background: var(--gold-light);
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    .waveform span:nth-child(2) { animation-delay: 0.15s; }
+    .waveform span:nth-child(3) { animation-delay: 0.3s; }
+    .waveform span:nth-child(4) { animation-delay: 0.45s; }
+    .waveform span:nth-child(5) { animation-delay: 0.6s; }
+    .waveform span:nth-child(6) { animation-delay: 0.75s; }
+
+    @keyframes wave {
+      0%, 100% { height: 6px; opacity: 0.45; }
+      50% { height: 26px; opacity: 1; }
+    }
+
+    .tele-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tele-feat {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(11, 79, 140, 0.08);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    /* Interactive 360 Virtual Tour Spatial Stage */
+    .tour-card {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tour-viewport {
+      position: relative;
+      height: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      background: #071829;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .tour-viewport:active { cursor: grabbing; }
+
+    #tour-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tour-hud-top {
+      position: absolute;
+      top: 14px;
+      inset-inline: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .tour-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(6, 19, 32, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tour-hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy-950);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+      transition: transform 0.25s ease;
+      z-index: 4;
+    }
+
+    .tour-hotspot:hover { transform: translate(-50%, -50%) scale(1.07); }
+
+    .tour-hotspot .hs-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(198, 150, 61, 0.28);
+    }
+
+    .tour-rooms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .room-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .room-btn.active, .room-btn:hover {
+      background: linear-gradient(135deg, var(--gold), #e5c171);
+      color: var(--navy-950);
+      border-color: transparent;
+    }
+
+    .tour-info-bar {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      color: rgba(240, 247, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       7. CONSOLIDATED 4-ROLE ECOSYSTEM CONSOLE
+          (پروفایل بیمار | ورود پزشک با موبایل | پنل منشی | پنل مدیر کلینیک)
+       ========================================================================== */
+    .console-shell {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+    }
+
+    .console-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .console-tab {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(11, 79, 140, 0.1);
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.35s var(--ease-spring);
+    }
+
+    .console-tab .tab-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(11, 79, 140, 0.08);
+      color: var(--sapphire);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .console-tab strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--navy-950);
+    }
+
+    .console-tab span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .console-tab.active {
+      background: linear-gradient(135deg, var(--navy-900), var(--sapphire));
+      border-color: transparent;
+      box-shadow: 0 18px 36px -14px rgba(11, 79, 140, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .console-tab.active .tab-ico {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--gold-light);
+    }
+
+    .console-tab.active strong { color: #fff; }
+    .console-tab.active span { color: rgba(255, 255, 255, 0.72); }
+
+    .console-panel {
+      display: none;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .console-panel.active {
+      display: grid;
+      animation: fadeIn 0.45s var(--ease-out-expo);
+    }
+
+    .panel-copy h3 {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy-950);
+      margin-bottom: 12px;
+    }
+
+    .panel-copy p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .panel-points {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .panel-point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .panel-point .chk {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(14, 124, 123, 0.12);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Interactive App Mockup Window inside Console */
+    .mockup-window {
+      border-radius: 24px;
+      padding: 22px;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .window-dots i:first-child { background: var(--gold-light); }
+    .window-dots i:nth-child(2) { background: #34d399; }
+
+    .mock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+    }
+
+    .mock-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+    }
+
+    .mock-pill.gold {
+      background: rgba(242, 210, 139, 0.2);
+      color: var(--gold-light);
+    }
+
+    .mock-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mock-kpi {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mock-kpi strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .mock-kpi span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 100px;
+      padding-top: 12px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, var(--gold-light), var(--teal-soft));
+      transition: height 0.6s var(--ease-out-expo);
+    }
+
+    .bar-col span {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* ==========================================================================
+       8. LUXURY ARCHITECTURAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      padding: 64px 0 32px;
+    }
+
+    .footer-card {
+      padding: 44px;
+      border-radius: var(--radius-xl);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-card h4 {
+      font-size: 15.5px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+      color: rgba(235, 244, 255, 0.8);
+    }
+
+    .footer-links a:hover { color: #fff; }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: rgba(235, 244, 255, 0.68);
+    }
+
+    /* ==========================================================================
+       9. STORY VIEWER MODAL
+       ========================================================================== */
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(6, 19, 32, 0.72);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .story-modal.open { display: flex; animation: fadeIn 0.28s ease; }
+
+    .story-frame {
+      width: min(100%, 410px);
+      height: min(86dvh, 660px);
+      border-radius: 30px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .story-progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .story-seg {
+      flex: 1;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .story-seg i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--gold-light);
+      transition: width 0.1s linear;
+    }
+
+    /* ==========================================================================
+       10. FLOATING CORNER ONLINE CHAT WIDGET (BOTTOM-LEFT FOR RTL BALANCE)
+       ========================================================================== */
+    .chat-launcher {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 950;
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, var(--navy-900), var(--sapphire) 60%, var(--teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 18px 40px -10px rgba(11, 79, 140, 0.62),
+        0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease;
+    }
+
+    .chat-launcher:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 24px 48px -10px rgba(11, 79, 140, 0.72);
+    }
+
+    .chat-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #ecc875);
+      color: var(--navy-950);
+      font-size: 12px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
+    }
+
+    .chat-panel {
+      position: fixed;
+      bottom: 98px;
+      left: 24px;
+      width: min(calc(100vw - 32px), 380px);
+      height: 500px;
+      max-height: calc(100dvh - 130px);
+      z-index: 960;
+      border-radius: 26px;
+      background: rgba(250, 253, 255, 0.90);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 32px 80px -20px rgba(6, 19, 32, 0.32);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+    }
+
+    .chat-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .chat-head {
+      padding: 16px 18px;
+      background: linear-gradient(135deg, var(--navy-900), var(--sapphire));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(11, 79, 140, 0.1);
+      color: var(--navy-950);
+      border-top-right-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--sapphire), var(--teal));
+      color: #fff;
+      border-top-left-radius: 4px;
+    }
+
+    .chat-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+
+    .chat-quick button {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(11, 79, 140, 0.08);
+      color: var(--sapphire);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .chat-quick button:hover {
+      background: var(--sapphire);
+      color: #fff;
+    }
+
+    .chat-form {
+      padding: 12px;
+      border-top: 1px solid rgba(11, 79, 140, 0.1);
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .chat-form input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(11, 79, 140, 0.14);
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-send {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--navy-900);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 1200;
+      padding: 12px 22px;
+      border-radius: 16px;
+      background: var(--navy-950);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 20px 44px rgba(6, 19, 32, 0.32);
+      border: 1px solid rgba(242, 210, 139, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN & RTL MOBILE UX
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .hero-grid, .experience-grid, .console-panel { grid-template-columns: 1fr; }
+      .stats-grid, .dept-bento, .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+      .dept-card.featured { grid-column: span 2; }
+      .console-tabs { grid-template-columns: repeat(2, 1fr); }
+      .dept-chip-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links, .emergency-pill { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 767px) {
+      .container { width: min(100% - 28px, var(--container)); }
+      .hero { padding-top: 102px; }
+      .stats-grid, .dept-bento, .doctors-grid, .console-tabs, .footer-grid, .tele-features, .tele-video-grid, .mock-kpi-row {
+        grid-template-columns: 1fr;
+      }
+      .dept-card.featured { grid-column: span 1; }
+      .dept-chip-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-mini-metrics { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .mini-metric { padding: 12px 8px; text-align: center; }
+      .mini-metric .num { font-size: 19px; }
+      .float-chip { display: none; }
+      .shamsi-strip { gap: 6px; }
+      .glass-input, .glass-select, .chat-form input { font-size: 16px; }
+      .footer-card { padding: 26px 20px; }
+      .console-shell { padding: 20px 16px; }
+      .chat-launcher { bottom: 16px; left: 16px; width: 56px; height: 56px; }
+      .chat-panel { left: 16px; bottom: 84px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Living Luminous Mesh + 3D Crystal Particle Field -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="spatial-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       FLOATING FROSTED GLASS NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="منوی اصلی بیمارستان امید">
+        <div class="nav-right-group">
+          <button class="mobile-menu-btn" id="open-drawer-btn" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h12"/>
+            </svg>
+          </button>
+          <a href="#top" class="brand">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M3 12h18"/>
+                <circle cx="12" cy="12" r="9" opacity="0.35"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">بیمارستان امید</span>
+              <span class="brand-sub">مرکز فوق‌تخصصی و هوشمند درمان</span>
+            </span>
+          </a>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#departments">۲۵ بخش</a></li>
+          <li><a href="#doctors">۱۹۷ پزشک</a></li>
+          <li><a href="#tele-tour">ویزیت آنلاین</a></li>
+          <li><a href="#tele-tour">تور مجازی</a></li>
+          <li><a href="#ecosystem">پرتال‌ها و پنل‌ها</a></li>
+          <li><a href="#stats">آمار زنده</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="tel:02188880115" class="emergency-pill">
+            <span class="pulse-dot"></span>
+            <span>اورژانس ۲۴ ساعته</span>
+          </a>
+          <a href="#booking-card" class="btn btn-primary" style="padding: 10px 18px; border-radius: 14px; font-size: 13.5px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"/>
+              <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/>
+            </svg>
+            <span>نوبت‌دهی آنلاین</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- RTL Right-Edge Frosted Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="منوی موبایل">
+    <div class="drawer-head">
+      <div class="brand">
+        <span class="brand-emblem" style="width:38px;height:38px;border-radius:12px;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">بیمارستان امید</span>
+          <span class="brand-sub">ناوبری سریع</span>
+        </span>
+      </div>
+      <button id="close-drawer-btn" aria-label="بستن منو" style="width:38px;height:38px;border-radius:12px;background:rgba(11,79,140,0.08);display:grid;place-items:center;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#booking-card" class="drawer-link">نوبت‌دهی شمسی با پیامک <span>&larr;</span></a>
+      <a href="#stories" class="drawer-link">استوری زنده بخش‌ها <span>&larr;</span></a>
+      <a href="#departments" class="drawer-link">۲۵ بخش تخصصی <span>&larr;</span></a>
+      <a href="#doctors" class="drawer-link">۱۹۷ پزشک متخصص <span>&larr;</span></a>
+      <a href="#tele-tour" class="drawer-link">ویزیت آنلاین و تور مجازی <span>&larr;</span></a>
+      <a href="#ecosystem" class="drawer-link">پروفایل بیمار و پنل‌های کادر درمان <span>&larr;</span></a>
+    </nav>
+    <div style="margin-top:auto;display:grid;gap:10px;">
+      <button class="btn btn-gold" onclick="closeDrawer(); openPortalTab('doctor');">ورود پزشک با شماره موبایل</button>
+      <button class="btn btn-primary" onclick="closeDrawer(); openPortalTab('patient');">ورود به پروفایل بیمار</button>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ======================================================================
+         1. HERO SECTION — SPATIAL GLASS ARCHITECTURE + SHAMSI SMS BOOKING
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal is-visible">
+            <div class="hero-badge">
+              <span class="hero-badge-tag">نسل چهارم بیمارستان هوشمند</span>
+              <span>اعتباربخشی درجه یک برتر ملی</span>
+            </div>
+
+            <h1>
+              معماری نوین <span class="shimmer-word">درمان دقیق</span>،<br />
+              آرامش شیشه‌ای و مراقبت هوشمند
+            </h1>
+
+            <p class="hero-lead">
+              بیمارستان فوق‌تخصصی امید با هم‌افزایی <strong>۱۹۷ پزشک برجسته</strong> و <strong>۲۵ بخش بالینی و پاراکلینیکی</strong>، تجربه‌ای یکپارچه از نوبت‌دهی شمسی با تأیید پیامکی، ویزیت آنلاین تصویری، تور مجازی سه‌بعدی و پرونده دیجیتال بیمار را در یک بستر درخشان ارائه می‌دهد.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#booking-card" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>دریافت نوبت شمسی فوری</span>
+              </a>
+              <a href="#tele-tour" class="btn btn-glass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+                <span>گشت‌وگذار در تور مجازی ۳۶۰°</span>
+              </a>
+              <button class="btn btn-gold" onclick="openPortalTab('doctor')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                <span>ورود پزشک با موبایل</span>
+              </button>
+            </div>
+
+            <div class="hero-mini-metrics">
+              <div class="mini-metric">
+                <div class="num">۲۵</div>
+                <div class="lbl">بخش تخصصی فعال</div>
+              </div>
+              <div class="mini-metric">
+                <div class="num">۱۹۷</div>
+                <div class="lbl">پزشک و فوق‌تخصص</div>
+              </div>
+              <div class="mini-metric">
+                <div class="num">۹۸.۶٪</div>
+                <div class="lbl">رضایتمندی بیماران</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Spatial Interactive Shamsi Booking Widget -->
+          <div class="hero-spatial-wrap reveal is-visible" id="booking-card">
+            <div class="float-chip float-chip-top" aria-hidden="true">
+              <span class="chip-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <div>
+                <div style="font-size:12.5px;font-weight:800;color:var(--navy-950);">پذیرش لحظه‌ای آنلاین</div>
+                <div style="font-size:11px;color:var(--teal);font-weight:700;">میانگین انتظار: زیر ۱۲ دقیقه</div>
+              </div>
+            </div>
+
+            <div class="booking-console tilt-3d" data-tilt="7">
+              <div class="glass-glint"></div>
+              <div class="booking-head">
+                <div>
+                  <h2>نوبت‌دهی هوشمند شمسی</h2>
+                  <div style="font-size:12px;color:var(--text-muted);">تأیید آنی با کد پیامکی یک‌بارمصرف</div>
+                </div>
+                <span class="shamsi-pill">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span>دی‌ماه ۱۴۰۵</span>
+                </span>
+              </div>
+
+              <div id="booking-form-body">
+                <div class="form-group">
+                  <label class="form-label" for="book-dept">انتخاب بخش تخصصی (از ۲۵ بخش)</label>
+                  <select id="book-dept" class="glass-select">
+                    <option value="قلب و آنژیوگرافی">قلب و آنژیوگرافی — دکتر رامین فرهادی</option>
+                    <option value="جراحی مغز و اعصاب">جراحی مغز و اعصاب — دکتر نیلوفر شریفی</option>
+                    <option value="ارتوپدی و ستون فقرات">ارتوپدی و ستون فقرات — دکتر پیمان کاظمی</option>
+                    <option value="زنان و زایمان">زنان و زایمان — دکتر سارا مرادی</option>
+                    <option value="چشم‌پزشکی و لیزیک">چشم‌پزشکی و لیزیک — دکتر بهرام توسلی</option>
+                    <option value="گوارش و آندوسکوپی">گوارش و آندوسکوپی — دکتر مریم نادری</option>
+                  </select>
+                </div>
+
+                <label class="form-label">انتخاب تاریخ شمسی</label>
+                <div class="shamsi-strip" id="shamsi-strip">
+                  <button type="button" class="shamsi-day active" data-date="یکشنبه ۶ دی ۱۴۰۵">
+                    <span class="wd">یکشنبه</span><span class="dn">۶</span><span class="mn">دی</span>
+                  </button>
+                  <button type="button" class="shamsi-day" data-date="دوشنبه ۷ دی ۱۴۰۵">
+                    <span class="wd">دوشنبه</span><span class="dn">۷</span><span class="mn">دی</span>
+                  </button>
+                  <button type="button" class="shamsi-day" data-date="سه‌شنبه ۸ دی ۱۴۰۵">
+                    <span class="wd">سه‌شنبه</span><span class="dn">۸</span><span class="mn">دی</span>
+                  </button>
+                  <button type="button" class="shamsi-day" data-date="چهارشنبه ۹ دی ۱۴۰۵">
+                    <span class="wd">چهارشنبه</span><span class="dn">۹</span><span class="mn">دی</span>
+                  </button>
+                  <button type="button" class="shamsi-day" data-date="پنجشنبه ۱۰ دی ۱۴۰۵">
+                    <span class="wd">پنجشنبه</span><span class="dn">۱۰</span><span class="mn">دی</span>
+                  </button>
+                </div>
+
+                <label class="form-label">ساعت مراجعه (حضوری یا ویزیت آنلاین)</label>
+                <div class="slot-row" id="slot-row">
+                  <button type="button" class="slot-chip active" data-slot="۰۹:۳۰">۰۹:۳۰</button>
+                  <button type="button" class="slot-chip" data-slot="۱۱:۰۰">۱۱:۰۰</button>
+                  <button type="button" class="slot-chip" data-slot="۱۴:۱۵">۱۴:۱۵</button>
+                  <button type="button" class="slot-chip" data-slot="۱۶:۴۵">۱۶:۴۵ (آنلاین)</button>
+                  <button type="button" class="slot-chip" data-slot="۱۸:۳۰">۱۸:۳۰</button>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="book-phone">شماره موبایل بیمار (برای ارسال کد پیامکی)</label>
+                  <input id="book-phone" type="tel" class="glass-input" dir="ltr" placeholder="0912 345 6789" value="09124803190" />
+                </div>
+
+                <button type="button" id="send-otp-btn" class="btn btn-primary" style="width:100%;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>ارسال کد تأیید پیامکی و رزرو نوبت</span>
+                </button>
+
+                <!-- Interactive SMS OTP Verification Stage -->
+                <div class="otp-stage" id="otp-stage">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+                    <strong style="color:var(--navy-950);">کد ۵ رقمی پیامک‌شده را وارد کنید</strong>
+                    <span id="otp-timer" style="color:var(--teal);font-weight:800;">۰۱:۵۹</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">کد آزمایشی ارسال‌شده برای پیش‌نمایش: <strong style="color:var(--sapphire);">۴۸۲۹۱</strong></div>
+                  <div class="otp-boxes" id="otp-boxes">
+                    <input type="text" maxlength="1" value="4" inputmode="numeric" aria-label="رقم ۱" />
+                    <input type="text" maxlength="1" value="8" inputmode="numeric" aria-label="رقم ۲" />
+                    <input type="text" maxlength="1" value="2" inputmode="numeric" aria-label="رقم ۳" />
+                    <input type="text" maxlength="1" value="9" inputmode="numeric" aria-label="رقم ۴" />
+                    <input type="text" maxlength="1" value="1" inputmode="numeric" aria-label="رقم ۵" />
+                  </div>
+                  <button type="button" id="verify-otp-btn" class="btn btn-teal" style="width:100%;padding:11px;">
+                    <span>تأیید نهایی نوبت و صدور کد رهگیری</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Final Confirmed Glass Receipt -->
+              <div class="booking-receipt" id="booking-receipt">
+                <div style="width:48px;height:48px;border-radius:16px;background:rgba(52,211,153,0.18);color:#6ee7b7;display:grid;place-items:center;margin:0 auto 12px;">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <h3 style="font-size:18px;margin-bottom:6px;color:#fff;">نوبت شما با موفقیت ثبت شد</h3>
+                <p id="receipt-details" style="font-size:13px;color:rgba(255,255,255,0.82);margin-bottom:14px;"></p>
+                <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.1);font-size:13px;margin-bottom:14px;">
+                  کد رهگیری پیامکی: <strong style="color:var(--gold-light);letter-spacing:1px;">OMD-۴۰۵۹۸۲</strong>
+                </div>
+                <button type="button" id="reset-booking-btn" class="btn btn-gold" style="width:100%;padding:10px;">ثبت نوبت جدید</button>
+              </div>
+            </div>
+
+            <div class="float-chip float-chip-bottom" aria-hidden="true">
+              <span class="chip-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <div style="font-size:12.5px;font-weight:800;">اتصال مستقیم به پروفایل بیمار</div>
+                <div style="font-size:11px;color:var(--gold-light);">نسخه الکترونیک + یادآور پیامکی</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. DEPARTMENT STORIES — INTERACTIVE RING STRIP
+         ====================================================================== -->
+    <section class="stories-section" id="stories">
+      <div class="container">
+        <div class="glass-card stories-bar reveal">
+          <div class="stories-label">
+            <strong>استوری بخش‌ها</strong>
+            <span>گزارش زنده ۲۴ ساعت اخیر</span>
+          </div>
+          <div class="stories-list" id="stories-list">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. LIVE TELEMETRY & HOSPITAL STATS
+         ====================================================================== -->
+    <section id="stats" style="padding-top: 30px;">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <article class="glass-card tilt-3d stat-card" data-tilt="9">
+            <div class="glass-glint"></div>
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01"/></svg>
+              </span>
+              <span class="stat-trend">۱۰۰٪ فعال</span>
+            </div>
+            <div>
+              <div class="stat-value" data-count="25">۲۵</div>
+              <div class="stat-label">بخش تخصصی و فوق‌تخصصی</div>
+            </div>
+            <svg class="stat-spark" viewBox="0 0 180 30" fill="none">
+              <path d="M2 24 C32 22, 48 10, 78 14 C108 18, 132 5, 178 4" stroke="#0b4f8c" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </article>
+
+          <article class="glass-card tilt-3d stat-card" data-tilt="9">
+            <div class="glass-glint"></div>
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="stat-trend">اعضای هیئت‌علمی</span>
+            </div>
+            <div>
+              <div class="stat-value" data-count="197">۱۹۷</div>
+              <div class="stat-label">پزشک متخصص و فوق‌تخصص</div>
+            </div>
+            <svg class="stat-spark" viewBox="0 0 180 30" fill="none">
+              <path d="M2 25 C40 19, 65 20, 95 11 C125 3, 150 9, 178 3" stroke="#0e7c7b" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </article>
+
+          <article class="glass-card tilt-3d stat-card" data-tilt="9">
+            <div class="glass-glint"></div>
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <span class="stat-trend">رشد ۲۴٪ امسال</span>
+            </div>
+            <div>
+              <div class="stat-value" data-count="48500" data-suffix="+">۴۸,۵۰۰+</div>
+              <div class="stat-label">نوبت شمسی و ویزیت موفق سالانه</div>
+            </div>
+            <svg class="stat-spark" viewBox="0 0 180 30" fill="none">
+              <path d="M2 26 C35 23, 60 15, 92 16 C120 17, 145 7, 178 2" stroke="#c6963d" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </article>
+
+          <article class="glass-card tilt-3d stat-card" data-tilt="9">
+            <div class="glass-glint"></div>
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span class="stat-trend">پایش لحظه‌ای</span>
+            </div>
+            <div>
+              <div class="stat-value" data-count="98.6" data-decimal="1" data-suffix="٪">۹۸.۶٪</div>
+              <div class="stat-label">شاخص رضایتمندی و پاسخگویی ۲۴/۷</div>
+            </div>
+            <svg class="stat-spark" viewBox="0 0 180 30" fill="none">
+              <path d="M2 18 C36 14, 72 15, 108 9 C136 5, 158 6, 178 4" stroke="#0b4f8c" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. 25 DEPARTMENTS — SPATIAL BENTO EXPLORER
+         ====================================================================== -->
+    <section id="departments">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-eyebrow"><span class="dot"></span> ساختار بالینی جامع</div>
+            <h2 class="sec-title">اکوسیستم <span class="accent-text">۲۵ بخش تخصصی</span> و فوق‌تخصصی</h2>
+            <p class="sec-desc">از اتاق‌های عمل هوشمند و آنژیوگرافی دیجیتال تا بخش‌های مراقبت ویژه و تصویربرداری ۳ تسلا؛ هر بخش با نوبت‌دهی مستقیم و استوری روزانه.</p>
+          </div>
+
+          <div class="filter-pills" id="dept-filters">
+            <button class="filter-pill active" data-cat="all">همه بخش‌های منتخب</button>
+            <button class="filter-pill" data-cat="surgery">جراحی</button>
+            <button class="filter-pill" data-cat="internal">تخصصی و داخلی</button>
+            <button class="filter-pill" data-cat="icu">مراقبت ویژه و اورژانس</button>
+            <button class="filter-pill" data-cat="para">پاراکلینیک</button>
+          </div>
+        </div>
+
+        <div class="dept-bento reveal" id="dept-grid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div style="text-align:center;margin-top:26px;" class="reveal">
+          <button class="btn btn-glass" id="toggle-all-depts">
+            <span>مشاهده فهرست کامل هر ۲۵ بخش بیمارستان امید</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="glass-card all-depts-drawer" id="all-depts-drawer">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <strong style="font-size:16px;color:var(--navy-950);">نقشه کامل ۲۵ بخش بالینی، کلینیکی و پاراکلینیکی امید</strong>
+            <span style="font-size:12.5px;color:var(--teal);font-weight:700;">با کلیک روی هر بخش، به فرم نوبت‌دهی شمسی منتقل می‌شوید</span>
+          </div>
+          <div class="dept-chip-grid" id="all-25-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. 197 SPECIALIST PHYSICIANS DIRECTORY
+         ====================================================================== -->
+    <section id="doctors">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-eyebrow"><span class="dot"></span> تیم پزشکی تراز اول</div>
+            <h2 class="sec-title">جستجو در میان <span class="accent-text">۱۹۷ پزشک</span> بیمارستان امید</h2>
+            <p class="sec-desc">انتخاب سریع پزشک بر اساس تخصص، امکان ویزیت آنلاین و نزدیک‌ترین نوبت خالی شمسی.</p>
+          </div>
+          <a href="#booking-card" class="btn btn-glass">مشاهده همه ۱۹۷ پزشک</a>
+        </div>
+
+        <div class="glass-card doctor-toolbar reveal">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="doc-search" class="glass-input" placeholder="جستجوی نام پزشک، تخصص یا کد نظام پزشکی..." />
+          </div>
+          <select id="doc-spec-filter" class="glass-select" style="flex:0 1 240px;">
+            <option value="all">همه تخصص‌ها (۱۹۷ پزشک)</option>
+            <option value="قلب و عروق">قلب و عروق</option>
+            <option value="مغز و اعصاب">مغز و اعصاب</option>
+            <option value="ارتوپدی">ارتوپدی</option>
+            <option value="زنان و زایمان">زنان و زایمان</option>
+            <option value="چشم‌پزشکی">چشم‌پزشکی</option>
+            <option value="گوارش">گوارش و کبد</option>
+          </select>
+          <button type="button" id="doc-online-toggle" class="filter-pill" style="border-radius:14px;">فقط دارای ویزیت آنلاین</button>
+        </div>
+
+        <div class="doctors-grid reveal" id="doctors-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. TELEMEDICINE (ONLINE VISIT) + INTERACTIVE 3D VIRTUAL TOUR
+         ====================================================================== -->
+    <section id="tele-tour">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-eyebrow"><span class="dot"></span> تجربه فضایی و درمان از راه دور</div>
+            <h2 class="sec-title"><span class="accent-text">ویزیت آنلاین</span> و <span class="accent-text">تور مجازی سه‌بعدی</span></h2>
+            <p class="sec-desc">پیش از حضور در بیمارستان، فضای بخش‌ها را به‌صورت تعاملی ۳۶۰ درجه ببینید یا مستقیماً از منزل با پزشک خود مشاوره تصویری امن داشته باشید.</p>
+          </div>
+        </div>
+
+        <div class="experience-grid reveal">
+          <!-- Telemedicine Glass Showcase -->
+          <div class="glass-card tilt-3d tele-card" data-tilt="5">
+            <div class="glass-glint"></div>
+            <div>
+              <span class="sec-eyebrow" style="margin-bottom:10px;"><span class="dot"></span> کلینیک تله‌مدیسین امید</span>
+              <h3 style="font-size:23px;font-weight:900;color:var(--navy-950);margin-bottom:8px;">ویزیت آنلاین تصویری با نسخه الکترونیک</h3>
+              <p style="font-size:14.5px;color:var(--text-secondary);">تماس ویدیویی رمزنگاری‌شده با ۱۹۷ پزشک متخصص، ارسال آزمایش و MRI در لحظه و ثبت مستقیم نسخه در سامانه تأمین اجتماعی و سلامت.</p>
+            </div>
+
+            <div class="dark-glass-stage tele-stage">
+              <div class="tele-call-bar">
+                <span style="display:inline-flex;align-items:center;gap:7px;font-weight:700;">
+                  <span class="pulse-dot"></span> جلسه مشاوره زنده امن (E2EE)
+                </span>
+                <span style="color:var(--gold-light);font-weight:700;">۰۰:۱۴:۲۸</span>
+              </div>
+
+              <div class="tele-video-grid">
+                <div class="tele-pane">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:11.5px;color:#93c5fd;font-weight:700;">پزشک معالج</span>
+                    <div class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  </div>
+                  <div>
+                    <div style="font-weight:800;font-size:15px;">دکتر نیلوفر شریفی</div>
+                    <div style="font-size:11.5px;color:rgba(255,255,255,0.7);">فوق‌تخصص مغز و اعصاب</div>
+                  </div>
+                </div>
+                <div class="tele-pane" style="background:rgba(14,124,123,0.18);">
+                  <span style="font-size:11px;color:#6ee7b7;font-weight:700;">پرونده متصل</span>
+                  <div style="font-size:12px;line-height:1.7;">
+                    فایل MRI مغز<br/>
+                    <span style="color:var(--gold-light);font-weight:700;">بارگذاری شد</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tele-features">
+              <div class="tele-feat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="1.8"><path d="M15 10l5-3v10l-5-3v4H4V6h11v4z"/></svg>
+                <span>تماس ویدیویی HD</span>
+              </div>
+              <div class="tele-feat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--sapphire)" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h3"/></svg>
+                <span>نسخه الکترونیک آنی</span>
+              </div>
+              <div class="tele-feat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                <span>ارسال جواب آزمایش</span>
+              </div>
+              <div class="tele-feat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--teal)" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>حریم خصوصی تضمینی</span>
+              </div>
+            </div>
+
+            <button class="btn btn-teal" style="width:100%;" onclick="selectOnlineVisit()">
+              <span>شروع رزرو ویزیت آنلاین</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+
+          <!-- Interactive 360 Virtual Tour Console -->
+          <div class="dark-glass-stage tour-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div style="font-size:12px;color:var(--gold-light);font-weight:800;margin-bottom:4px;">SPATIAL 360° ARCHITECTURE</div>
+                <h3 style="font-size:22px;font-weight:900;color:#fff;">تور مجازی تعاملی بیمارستان امید</h3>
+              </div>
+              <span class="tour-badge">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--gold-light)" stroke-width="1.8"><path d="M5 12h14M15 8l4 4-4 4M9 8l-4 4 4 4"/></svg>
+                <span>بکشید و بچرخانید</span>
+              </span>
+            </div>
+
+            <div class="tour-viewport" id="tour-viewport" aria-label="نمای تعاملی تور مجازی ۳۶۰ درجه">
+              <canvas id="tour-canvas"></canvas>
+              <div class="tour-hud-top">
+                <span class="tour-badge" id="tour-room-label">لابی مرکزی و پذیرش هوشمند</span>
+                <span class="tour-badge" id="tour-angle-label">زاویه دید: ۱۸۰°</span>
+              </div>
+              <button type="button" class="tour-hotspot" id="hs-1" style="top:54%;left:32%;" onclick="inspectHotspot(0)">
+                <span class="hs-dot"></span><span id="hs-1-text">کیوسک پذیرش شمسی</span>
+              </button>
+              <button type="button" class="tour-hotspot" id="hs-2" style="top:42%;left:70%;" onclick="inspectHotspot(1)">
+                <span class="hs-dot"></span><span id="hs-2-text">راهنمای طبقات هوشمند</span>
+              </button>
+            </div>
+
+            <div class="tour-rooms" id="tour-rooms">
+              <button type="button" class="room-btn active" data-room="lobby">لابی مرکزی</button>
+              <button type="button" class="room-btn" data-room="or">اتاق عمل هیبریدی</button>
+              <button type="button" class="room-btn" data-room="mri">تصویربرداری MRI ۳ تسلا</button>
+              <button type="button" class="room-btn" data-room="vip">سوئیت بستری VIP</button>
+              <button type="button" class="room-btn" data-room="ccu">بخش قلب و CCU</button>
+            </div>
+
+            <div class="tour-info-bar">
+              <span id="tour-desc">فضای روشن و آرامش‌بخش لابی مرکزی با تهویه هپا، پذیرش بدون صف و دسترسی آسان به ۲۵ بخش.</span>
+              <button type="button" class="btn btn-gold" style="padding:8px 14px;font-size:12.5px;border-radius:12px;" onclick="showToast('حالت تمام‌صفحه تور مجازی ۳۶۰ درجه آماده اتصال به پانورامای واقعی بیمارستان است.')">نمای تمام‌صفحه</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONSOLIDATED 4-ROLE ECOSYSTEM CONSOLE
+            پروفایل بیمار | ورود پزشک با موبایل | پنل منشی | پنل مدیر کلینیک
+         ====================================================================== -->
+    <section id="ecosystem">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-eyebrow"><span class="dot"></span> پلتفرم یکپارچه چهارنقشی</div>
+            <h2 class="sec-title">درگاه هوشمند <span class="accent-text">بیمار، پزشک، منشی و مدیر کلینیک</span></h2>
+            <p class="sec-desc">تمامی فرآیندهای درمانی و اجرایی بیمارستان امید در یک کنسول شیشه‌ای یکپارچه به هم متصل شده‌اند؛ نقش خود را انتخاب کنید و پیش‌نمایش زنده را ببینید.</p>
+          </div>
+        </div>
+
+        <div class="glass-card console-shell reveal">
+          <div class="console-tabs" role="tablist" aria-label="پنل‌های بیمارستان امید">
+            <button class="console-tab active" role="tab" aria-selected="true" data-tab="patient">
+              <span class="tab-ico">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+              </span>
+              <span><strong>پروفایل بیمار</strong><span>پرونده، نوبت‌ها و جواب آزمایش</span></span>
+            </button>
+
+            <button class="console-tab" role="tab" aria-selected="false" data-tab="doctor">
+              <span class="tab-ico">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+              </span>
+              <span><strong>ورود پزشک با موبایل</strong><span>ورود سریع پیامکی بدون رمز</span></span>
+            </button>
+
+            <button class="console-tab" role="tab" aria-selected="false" data-tab="secretary">
+              <span class="tab-ico">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
+              </span>
+              <span><strong>پنل منشی</strong><span>مدیریت صف، پذیرش و پیامک</span></span>
+            </button>
+
+            <button class="console-tab" role="tab" aria-selected="false" data-tab="director">
+              <span class="tab-ico">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-7"/></svg>
+              </span>
+              <span><strong>پنل مدیر کلینیک</strong><span>داشبورد آمار، اشغال و SLA</span></span>
+            </button>
+          </div>
+
+          <!-- TAB 1: Patient Profile -->
+          <div class="console-panel active" id="panel-patient">
+            <div class="panel-copy">
+              <h3>پروفایل اختصاصی و پرونده الکترونیک بیمار</h3>
+              <p>دسترسی آنی به سوابق نوبت‌های شمسی، دانلود PDF جواب آزمایشگاه و تصویربرداری، نسخه‌های الکترونیک و پیگیری وضعیت بیمه تکمیلی بدون نیاز به مراجعه حضوری.</p>
+              <div class="panel-points">
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> آرشیو دائمی نتایج آزمایشگاه و رادیولوژی</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> لغو یا جابه‌جایی هوشمند نوبت شمسی با یک لمس</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> یادآور پیامکی خودکار پیش از زمان ویزیت</div>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('درگاه ورود پروفایل بیمار با کد ملی و پیامک آماده اتصال است.')">ورود به پروفایل بیمار</button>
+            </div>
+            <div class="dark-glass-stage mockup-window">
+              <div class="mockup-bar">
+                <div class="window-dots"><i></i><i></i><i></i></div>
+                <span>پروفایل بیمار | آرزو محمدی — کد پرونده #۸۴۱۲</span>
+              </div>
+              <div class="mock-kpi-row">
+                <div class="mock-kpi"><strong>۲</strong><span>نوبت پیش‌رو</span></div>
+                <div class="mock-kpi"><strong>۶</strong><span>جواب آزمایش آماده</span></div>
+                <div class="mock-kpi"><strong>فعال</strong><span>بیمه تکمیلی البرز</span></div>
+              </div>
+              <div class="mock-row">
+                <div><strong>نوبت قلب و عروق — دکتر رامین فرهادی</strong><div style="font-size:11.5px;color:rgba(255,255,255,0.68);">یکشنبه ۶ دی ۱۴۰۵ • ساعت ۰۹:۳۰</div></div>
+                <span class="mock-pill">تأیید پیامکی</span>
+              </div>
+              <div class="mock-row">
+                <div><strong>جواب آزمایش خون و اکوکاردیوگرافی</strong><div style="font-size:11.5px;color:rgba(255,255,255,0.68);">ثبت‌شده در ۴ دی ۱۴۰۵</div></div>
+                <span class="mock-pill gold">دانلود PDF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Doctor Mobile Login -->
+          <div class="console-panel" id="panel-doctor">
+            <div class="panel-copy">
+              <h3>ورود اختصاصی پزشکان با شماره موبایل</h3>
+              <p>طراحی‌شده برای سرعت کادر درمان: ۱۹۷ پزشک بیمارستان امید بدون درگیری با رمزهای عبور پیچیده، صرفاً با شماره موبایل ثبت‌شده و کد یک‌بارمصرف وارد میز کار دیجیتال خود می‌شوند.</p>
+              <div class="panel-points">
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> مشاهده لیست بیماران روزانه و وضعیت پذیرش</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> شروع مستقیم اتاق ویزیت آنلاین از موبایل</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> ثبت خلاصه پرونده و تنظیم برنامه‌زمان‌بندی شمسی</div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;max-width:420px;">
+                <input type="tel" id="doc-login-phone" class="glass-input" dir="ltr" placeholder="0912 000 0000" value="09121970025" style="flex:1;" />
+                <button class="btn btn-gold" onclick="triggerDoctorOtp()">ارسال کد ورود</button>
+              </div>
+            </div>
+            <div class="dark-glass-stage mockup-window">
+              <div class="mockup-bar">
+                <div class="window-dots"><i></i><i></i><i></i></div>
+                <span>میز کار موبایل پزشک | دکتر فرهادی</span>
+              </div>
+              <div class="mock-kpi-row">
+                <div class="mock-kpi"><strong>۱۸</strong><span>بیمار امروز</span></div>
+                <div class="mock-kpi"><strong>۵</strong><span>ویزیت آنلاین</span></div>
+                <div class="mock-kpi"><strong>۰۹:۳۰</strong><span>بیمار بعدی</span></div>
+              </div>
+              <div class="mock-row">
+                <div><strong>اتاق مشاوره ویدیویی آماده است</strong><div style="font-size:11.5px;color:rgba(255,255,255,0.68);">بیمار: حسین رضایی (پیگیری آنژیو)</div></div>
+                <span class="mock-pill">اتصال فوری</span>
+              </div>
+              <div class="mock-row">
+                <div><strong>گزارش کارکرد و تسویه ماهانه</strong><div style="font-size:11.5px;color:rgba(255,255,255,0.68);">به‌روزرسانی لحظه‌ای سامانه مالی</div></div>
+                <span class="mock-pill gold">دی ۱۴۰۵</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Secretary Panel -->
+          <div class="console-panel" id="panel-secretary">
+            <div class="panel-copy">
+              <h3>پنل عملیاتی منشی و پذیرش کلینیک</h3>
+              <p>کنترل دقیق صف انتظار، پذیرش بیماران حضوری و آنلاین، ارسال پیامک فراخوان و هماهنگی فوری با اتاق پزشک بدون کاغذبازی و خطای انسانی.</p>
+              <div class="panel-points">
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> مدیریت زنده نوبت‌های شمسی و ظرفیت مازاد</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> ارسال پیامک تأخیر یا یادآوری گروهی با یک کلیک</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> ثبت سریع بیمار حضوری و استعلام آنی بیمه</div>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('ورود به پنل منشی با دسترسی سطح کلینیک فعال است.')">ورود به پنل منشی</button>
+            </div>
+            <div class="dark-glass-stage mockup-window">
+              <div class="mockup-bar">
+                <div class="window-dots"><i></i><i></i><i></i></div>
+                <span>پنل منشی | کلینیک تخصصی طبقه ۲</span>
+              </div>
+              <div class="mock-row">
+                <div><strong>نوبت #۱۰۴ — مهدی کریمی (حضوری)</strong><div style="font-size:11.5px;color:rgba(255,255,255,0.68);">در حال ویزیت • اتاق ۲۰۴</div></div>
+                <span class="mock-pill">در اتاق</span>
+              </div>
+              <div class="mock-row">
+                <div><strong>نوبت #۱۰۵ — زهرا امینی (پیامکی)</strong><div style="font-size:11.5px;color:rgba(255,255,255,0.68);">پذیرش‌شده • نفر بعدی صف</div></div>
+                <span class="mock-pill gold">فراخوان</span>
+              </div>
+              <div class="mock-row">
+                <div><strong>نوبت #۱۰۶ — سعید موسوی (آنلاین)</strong><div style="font-size:11.5px;color:rgba(255,255,255,0.68);">لینک ویزیت پیامک شد • ساعت ۱۰:۱۵</div></div>
+                <span class="mock-pill">آماده</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Clinic Director Panel -->
+          <div class="console-panel" id="panel-director">
+            <div class="panel-copy">
+              <h3>داشبورد اجرایی و تحلیلی مدیر کلینیک</h3>
+              <p>دید ۳۶۰ درجه بر عملکرد ۲۵ بخش، نرخ تکمیل ظرفیت ۱۹۷ پزشک، میانگین زمان انتظار بیماران، گزارش‌های مالی و شاخص رضایتمندی در لحظه.</p>
+              <div class="panel-points">
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> پایش زنده اشغال تخت‌ها و کلینیک‌های سرپایی</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> تحلیل روند نوبت‌دهی هفتگی و مقایسه بخش‌ها</div>
+                <div class="panel-point"><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> مدیریت شیفت‌ها، سطوح دسترسی منشی‌ها و خروجی اکسل</div>
+              </div>
+              <button class="btn btn-gold" onclick="showToast('داشبورد مدیریتی کلینیک آماده اتصال به API آمار زنده است.')">ورود به پنل مدیر کلینیک</button>
+            </div>
+            <div class="dark-glass-stage mockup-window">
+              <div class="mockup-bar">
+                <div class="window-dots"><i></i><i></i><i></i></div>
+                <span>داشبورد مدیر کلینیک | گزارش زنده دی ۱۴۰۵</span>
+              </div>
+              <div class="mock-kpi-row">
+                <div class="mock-kpi"><strong>۹۲٪</strong><span>اشغال نوبت امروز</span></div>
+                <div class="mock-kpi"><strong>۱۱ دقیقه</strong><span>میانگین انتظار</span></div>
+                <div class="mock-kpi"><strong>۴۱۲</strong><span>پذیرش امروز</span></div>
+              </div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:4px;">حجم پذیرش هفته جاری (شنبه تا جمعه)</div>
+              <div class="bar-chart" aria-label="نمودار پذیرش هفتگی">
+                <div class="bar-col"><div class="bar-fill" style="height:68%;"></div><span>ش</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:84%;"></div><span>ی</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:78%;"></div><span>د</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:95%;"></div><span>س</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:88%;"></div><span>چ</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:62%;"></div><span>پ</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:40%;"></div><span>ج</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. ARCHITECTURAL DARK-GLASS FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="dark-glass-stage footer-card reveal">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom:16px;">
+              <span class="brand-emblem">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-title" style="color:#fff;">بیمارستان فوق‌تخصصی امید</span>
+                <span class="brand-sub" style="color:var(--gold-light);">پیشگام در پزشکی دیجیتال و درمان دقیق</span>
+              </span>
+            </div>
+            <p style="font-size:13.5px;color:rgba(235,244,255,0.76);max-width:340px;">
+              ارائه خدمات درمانی شبانه‌روزی با تکیه بر ۲۵ بخش تخصصی، ۱۹۷ پزشک برجسته، فناوری‌های نوین تشخیصی و اکوسیستم هوشمند نوبت‌دهی شمسی.
+            </p>
+          </div>
+
+          <div>
+            <h4>خدمات هوشمند</h4>
+            <div class="footer-links">
+              <a href="#booking-card">نوبت‌دهی شمسی با پیامک</a>
+              <a href="#tele-tour">ویزیت آنلاین تصویری</a>
+              <a href="#tele-tour">تور مجازی سه‌بعدی</a>
+              <a href="#stories">استوری زنده بخش‌ها</a>
+            </div>
+          </div>
+
+          <div>
+            <h4>درگاه‌های کاربری</h4>
+            <div class="footer-links">
+              <a href="#ecosystem" onclick="openPortalTab('patient')">پروفایل الکترونیک بیمار</a>
+              <a href="#ecosystem" onclick="openPortalTab('doctor')">ورود پزشک با موبایل</a>
+              <a href="#ecosystem" onclick="openPortalTab('secretary')">پنل منشی کلینیک</a>
+              <a href="#ecosystem" onclick="openPortalTab('director')">پنل مدیر کلینیک</a>
+            </div>
+          </div>
+
+          <div>
+            <h4>تماس و اورژانس شبانه‌روزی</h4>
+            <div class="footer-links">
+              <span>تلفن مرکز تماس: <strong style="color:#fff;">۰۲۱-۸۸۸۸۰۱۱۵</strong></span>
+              <span>ساعات ملاقات: همه‌روزه ۱۵:۰۰ تا ۱۷:۰۰</span>
+              <span>اورژانس و تریاژ: فعال در ۲۴ ساعت شبانه‌روز</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© ۱۴۰۵ بیمارستان فوق‌تخصصی امید — تمامی حقوق محفوظ است.</span>
+          <span>طراحی معماری شیشه‌ای سه‌بعدی و رابط کاربری اختصاصی</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       9. INTERACTIVE STORY VIEWER MODAL
+       ======================================================================== -->
+  <div class="story-modal" id="story-modal" role="dialog" aria-modal="true" aria-label="نمایش استوری بخش">
+    <div class="dark-glass-stage story-frame">
+      <div>
+        <div class="story-progress" id="story-progress"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="story-modal-ico" style="width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,0.14);display:grid;place-items:center;"></span>
+            <div>
+              <strong id="story-modal-title" style="display:block;font-size:15px;"></strong>
+              <span id="story-modal-time" style="font-size:11.5px;color:var(--gold-light);"></span>
+            </div>
+          </div>
+          <button id="close-story-btn" aria-label="بستن استوری" style="width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,0.14);color:#fff;display:grid;place-items:center;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="text-align:center;padding:24px 10px;">
+        <div id="story-modal-badge" style="display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(242,210,139,0.18);color:var(--gold-light);font-size:12px;font-weight:800;margin-bottom:16px;"></div>
+        <h3 id="story-modal-headline" style="font-size:24px;line-height:1.45;margin-bottom:12px;"></h3>
+        <p id="story-modal-body" style="font-size:14.5px;color:rgba(240,247,255,0.85);"></p>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button id="story-prev-btn" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;padding:12px 16px;">قبلی</button>
+        <button id="story-book-btn" class="btn btn-gold" style="flex:1;">نوبت فوری این بخش</button>
+        <button id="story-next-btn" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;padding:12px 16px;">بعدی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. FLOATING CORNER ONLINE CHAT WIDGET
+       ======================================================================== -->
+  <button class="chat-launcher" id="chat-launcher" aria-label="گفتگوی آنلاین پشتیبانی بیمارستان امید">
+    <span class="chat-badge" id="chat-badge">۱</span>
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </button>
+
+  <section class="chat-panel" id="chat-panel" aria-label="پنجره چت آنلاین بیمارستان امید">
+    <div class="chat-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="pulse-dot"></span>
+        <div>
+          <strong style="display:block;font-size:14.5px;">دستیار و پشتیبانی آنلاین امید</strong>
+          <span style="font-size:11.5px;color:rgba(255,255,255,0.75);">پاسخگویی سریع زیر ۱ دقیقه</span>
+        </div>
+      </div>
+      <button id="chat-close" aria-label="بستن چت" style="width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.16);color:#fff;display:grid;place-items:center;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">
+        سلام و وقت‌به‌خیر! به سامانه گفتگوی آنلاین بیمارستان فوق‌تخصصی امید خوش آمدید. چطور می‌توانم برای نوبت‌دهی، ویزیت آنلاین یا معرفی بخش‌ها راهنمایی‌تان کنم؟
+      </div>
+    </div>
+
+    <div class="chat-quick">
+      <button type="button" onclick="quickChat('نحوه نوبت‌دهی شمسی')">نوبت‌دهی شمسی</button>
+      <button type="button" onclick="quickChat('ویزیت آنلاین چطور است؟')">ویزیت آنلاین</button>
+      <button type="button" onclick="quickChat('ساعات ملاقات و بیمه')">بیمه و ملاقات</button>
+      <button type="button" onclick="quickChat('ورود پزشک و پنل‌ها')">ورود پزشک</button>
+    </div>
+
+    <form class="chat-form" id="chat-form">
+      <input type="text" id="chat-input" placeholder="پیام خود را بنویسید..." autocomplete="off" />
+      <button type="submit" class="chat-send" aria-label="ارسال پیام">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- ========================================================================
+       INTERACTIVE SPATIAL ENGINE (VANILLA JS — ZERO EXTERNAL DEPENDENCIES)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* --- Persian Digit Helper --- */
+      const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      const toFa = (val) => String(val).replace(/\d/g, d => faDigits[d]);
+
+      /* --- Toast Helper --- */
+      let toastTimer;
+      window.showToast = (msg) => {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+      };
+
+      /* --- Header Scroll & Mobile Drawer --- */
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      window.closeDrawer = () => {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+      };
+      document.getElementById('open-drawer-btn').addEventListener('click', () => {
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+      });
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', closeDrawer));
+
+      /* --- 1. 3D Living Spatial Particle Field (Background Canvas) --- */
+      const bgCanvas = document.getElementById('spatial-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let w = bgCanvas.width = window.innerWidth;
+      let h = bgCanvas.height = window.innerHeight;
+      let pointer = { x: w * 0.5, y: h * 0.35 };
+
+      window.addEventListener('resize', () => {
+        w = bgCanvas.width = window.innerWidth;
+        h = bgCanvas.height = window.innerHeight;
+      });
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      const nodes = Array.from({ length: 34 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        z: 0.3 + Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.28,
+        r: 2 + Math.random() * 3.5,
+        hue: Math.random() > 0.72 ? '198,150,61' : (Math.random() > 0.5 ? '11,79,140' : '14,124,123')
+      }));
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function drawBgField() {
+        bgCtx.clearRect(0, 0, w, h);
+        const px = (pointer.x - w / 2) * 0.015;
+        const py = (pointer.y - h / 2) * 0.015;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx * n.z;
+          n.y += n.vy * n.z;
+          if (n.x < -40) n.x = w + 40;
+          if (n.x > w + 40) n.x = -40;
+          if (n.y < -40) n.y = h + 40;
+          if (n.y > h + 40) n.y = -40;
+
+          const dx = n.x - px * n.z * 2.2;
+          const dy = n.y - py * n.z * 2.2;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const mx = m.x - px * m.z * 2.2;
+            const my = m.y - py * m.z * 2.2;
+            const dist = Math.hypot(dx - mx, dy - my);
+            if (dist < 155) {
+              bgCtx.beginPath();
+              bgCtx.moveTo(dx, dy);
+              bgCtx.lineTo(mx, my);
+              bgCtx.strokeStyle = `rgba(11, 79, 140, ${(1 - dist / 155) * 0.09})`;
+              bgCtx.lineWidth = 1;
+              bgCtx.stroke();
+            }
+          }
+
+          bgCtx.beginPath();
+          bgCtx.arc(dx, dy, n.r * n.z, 0, Math.PI * 2);
+          bgCtx.fillStyle = `rgba(${n.hue}, ${0.18 + n.z * 0.2})`;
+          bgCtx.fill();
+        }
+        if (!reduceMotion) requestAnimationFrame(drawBgField);
+      }
+      drawBgField();
+
+      /* --- 2. 3D Spatial Tilt + Specular Glint on Glass Cards --- */
+      function bindTiltCards() {
+        if (reduceMotion || window.innerWidth < 768) return;
+        document.querySelectorAll('.tilt-3d').forEach(card => {
+          if (card.dataset.tiltBound) return;
+          card.dataset.tiltBound = '1';
+          const strength = parseFloat(card.dataset.tilt || '7');
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rx = ((y / rect.height) - 0.5) * -strength;
+            const ry = ((x / rect.width) - 0.5) * strength;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            card.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      }
+
+      /* --- 3. Interactive Shamsi Booking + SMS OTP Flow --- */
+      let selectedDate = 'یکشنبه ۶ دی ۱۴۰۵';
+      let selectedSlot = '۰۹:۳۰';
+      let otpCountdown;
+
+      document.querySelectorAll('.shamsi-day').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.shamsi-day').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedDate = btn.dataset.date;
+        });
+      });
+
+      document.querySelectorAll('.slot-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.slot-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSlot = btn.dataset.slot;
+        });
+      });
+
+      const sendOtpBtn = document.getElementById('send-otp-btn');
+      const otpStage = document.getElementById('otp-stage');
+      const otpTimerEl = document.getElementById('otp-timer');
+
+      sendOtpBtn.addEventListener('click', () => {
+        const phone = document.getElementById('book-phone').value.trim();
+        if (phone.replace(/\D/g, '').length < 10) {
+          showToast('لطفاً شماره موبایل معتبر ۱۱ رقمی وارد کنید.');
+          return;
+        }
+        otpStage.classList.add('visible');
+        showToast('کد تأیید پیامکی ۵ رقمی به شماره شما ارسال شد.');
+        let sec = 119;
+        clearInterval(otpCountdown);
+        otpCountdown = setInterval(() => {
+          sec--;
+          const m = String(Math.floor(sec / 60)).padStart(2, '0');
+          const s = String(sec % 60).padStart(2, '0');
+          otpTimerEl.textContent = toFa(`${m}:${s}`);
+          if (sec <= 0) clearInterval(otpCountdown);
+        }, 1000);
+      });
+
+      document.querySelectorAll('#otp-boxes input').forEach((inp, idx, all) => {
+        inp.addEventListener('input', () => {
+          if (inp.value && idx < all.length - 1) all[idx + 1].focus();
+        });
+      });
+
+      document.getElementById('verify-otp-btn').addEventListener('click', () => {
+        const dept = document.getElementById('book-dept').value;
+        document.getElementById('booking-form-body').style.display = 'none';
+        const receipt = document.getElementById('booking-receipt');
+        document.getElementById('receipt-details').textContent =
+          `بخش ${dept} • ${selectedDate} • ساعت ${selectedSlot}`;
+        receipt.classList.add('visible');
+        showToast('نوبت شمسی شما با موفقیت تأیید و پیامک شد.');
+      });
+
+      document.getElementById('reset-booking-btn').addEventListener('click', () => {
+        document.getElementById('booking-receipt').classList.remove('visible');
+        otpStage.classList.remove('visible');
+        document.getElementById('booking-form-body').style.display = 'block';
+      });
+
+      /* --- 4. Department Stories Data & Interactive Viewer --- */
+      const storiesData = [
+        {
+          id: 'er', name: 'اورژانس ۲۴/۷', live: true, time: 'لحظاتی پیش',
+          badge: 'پایش زنده تریاژ',
+          headline: 'آماده‌باش کامل تیم طب اورژانس و تروما',
+          body: 'هم‌اکنون ۳ پزشک متخصص طب اورژانس مستقر هستند و میانگین زمان تریاژ اولیه زیر ۴ دقیقه ثبت شده است.',
+          deptSelect: 'قلب و آنژیوگرافی',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
+        },
+        {
+          id: 'heart', name: 'قلب و آنژیو', live: true, time: '۲ ساعت پیش',
+          badge: 'مرکز فوق‌تخصصی قلب',
+          headline: 'راه‌اندازی نسل جدید آنژیوگرافی دیجیتال کم‌دوز',
+          body: 'بخش کت‌لب بیمارستان امید با کاهش ۴۵ درصدی اشعه و دقت تصویربرداری فوق‌العاده آماده پذیرش بیماران است.',
+          deptSelect: 'قلب و آنژیوگرافی',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+        },
+        {
+          id: 'neuro', name: 'مغز و اعصاب', live: false, time: '۴ ساعت پیش',
+          badge: 'جراحی میکروسکوپی',
+          headline: 'جراحی کم‌تهاجمی دیسک با نوروناویگیشن',
+          body: 'بهره‌گیری از سامانه ناوبری عصبی دقیق برای کاهش دوره نقاهت بیماران ستون فقرات و مغز.',
+          deptSelect: 'جراحی مغز و اعصاب',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01"/></svg>'
+        },
+        {
+          id: 'mri', name: 'MRI ۳ تسلا', live: false, time: '۵ ساعت پیش',
+          badge: 'تصویربرداری دقیق',
+          headline: 'تحویل آنلاین تصاویر در پروفایل بیمار',
+          body: 'تمامی تصاویر MRI و سی‌تی‌اسکن بلافاصله پس از گزارش رادیولوژیست در پروفایل شخصی بیمار قابل مشاهده است.',
+          deptSelect: 'قلب و آنژیوگرافی',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>'
+        },
+        {
+          id: 'women', name: 'زنان و زایمان', live: false, time: '۷ ساعت پیش',
+          badge: 'بلوک زایمان VIP',
+          headline: 'سوئیت‌های زایمان بی‌درد با حضور همراه',
+          body: 'فضای آرام، نورپردازی استاندارد و حضور ۲۴ ساعته متخصصان زنان، بیهوشی و نوزادان.',
+          deptSelect: 'زنان و زایمان',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2a5 5 0 0 1 5 5c0 3.5-5 8-5 8s-5-4.5-5-8a5 5 0 0 1 5-5z"/><path d="M6 21a6 6 0 0 1 12 0"/></svg>'
+        },
+        {
+          id: 'eye', name: 'چشم‌پزشکی', live: false, time: '۹ ساعت پیش',
+          badge: 'جراحی فمتولیزیک',
+          headline: 'نوبت‌دهی یک‌روزه معاینه و جراحی چشم',
+          body: 'مجهز به دستگاه‌های توپوگرافی قرنیه و لیزر پیشرفته زیر نظر فوق‌تخصصان قرنیه و شبکیه.',
+          deptSelect: 'چشم‌پزشکی و لیزیک',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'
+        },
+        {
+          id: 'lab', name: 'آزمایشگاه مرجع', live: false, time: '۱۲ ساعت پیش',
+          badge: 'کنترل کیفی اروپا',
+          headline: 'نمونه‌گیری در منزل و جواب‌دهی آنلاین',
+          body: 'انجام بیش از ۶۰۰ تست تخصصی، پاتولوژی و ژنتیک با ارسال پیامک آماده شدن جواب.',
+          deptSelect: 'گوارش و آندوسکوپی',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3h6M10 3v6.5L5 19a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9.5V3"/></svg>'
+        },
+        {
+          id: 'icu', name: 'NICU نوزادان', live: false, time: '۱۵ ساعت پیش',
+          badge: 'مراقبت فوق‌ویژه',
+          headline: 'بخش مراقبت ویژه نوزادان با استاندارد جهانی',
+          body: 'انکوباتورهای هوشمند و مانیتورینگ مرکزی لحظه‌ای زیر نظر فوق‌تخصصان نوزادان.',
+          deptSelect: 'زنان و زایمان',
+          svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+        }
+      ];
+
+      const storiesList = document.getElementById('stories-list');
+      storiesList.innerHTML = storiesData.map((s, idx) => `
+        <button class="story-item" data-story-idx="${idx}">
+          <span class="story-ring">
+            <span class="story-core">${s.svg}</span>
+            ${s.live ? '<span class="story-live-tag">زنده</span>' : ''}
+          </span>
+          <span class="story-name">${s.name}</span>
+        </button>
+      `).join('');
+
+      let currentStory = 0;
+      let storyInterval;
+      const storyModal = document.getElementById('story-modal');
+
+      function openStory(index) {
+        currentStory = (index + storiesData.length) % storiesData.length;
+        const s = storiesData[currentStory];
+        document.querySelectorAll('.story-item')[currentStory]?.classList.add('seen');
+        document.getElementById('story-modal-ico').innerHTML = s.svg;
+        document.getElementById('story-modal-title').textContent = `بخش ${s.name}`;
+        document.getElementById('story-modal-time').textContent = s.time;
+        document.getElementById('story-modal-badge').textContent = s.badge;
+        document.getElementById('story-modal-headline').textContent = s.headline;
+        document.getElementById('story-modal-body').textContent = s.body;
+
+        const prog = document.getElementById('story-progress');
+        prog.innerHTML = storiesData.map((_, i) => `<span class="story-seg"><i style="width:${i < currentStory ? 100 : 0}%"></i></span>`).join('');
+        storyModal.classList.add('open');
+
+        clearInterval(storyInterval);
+        let pct = 0;
+        const activeBar = prog.querySelectorAll('.story-seg i')[currentStory];
+        storyInterval = setInterval(() => {
+          pct += 2;
+          if (activeBar) activeBar.style.width = `${pct}%`;
+          if (pct >= 100) openStory(currentStory + 1);
+        }, 120);
+      }
+
+      function closeStory() {
+        storyModal.classList.remove('open');
+        clearInterval(storyInterval);
+      }
+
+      storiesList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.story-item');
+        if (btn) openStory(Number(btn.dataset.storyIdx));
+      });
+      document.getElementById('close-story-btn').addEventListener('click', closeStory);
+      document.getElementById('story-next-btn').addEventListener('click', () => openStory(currentStory + 1));
+      document.getElementById('story-prev-btn').addEventListener('click', () => openStory(currentStory - 1));
+      document.getElementById('story-book-btn').addEventListener('click', () => {
+        const s = storiesData[currentStory];
+        closeStory();
+        document.getElementById('book-dept').value = s.deptSelect;
+        document.getElementById('booking-card').scrollIntoView({ behavior: 'smooth' });
+        showToast(`بخش «${s.name}» در فرم نوبت‌دهی انتخاب شد.`);
+      });
+
+      /* --- 5. 25 Departments Data & Interactive Bento --- */
+      const featuredDepts = [
+        { name: 'قلب و آنژیوگرافی دیجیتال', cat: 'internal', floor: 'طبقه ۳', docs: '۲۲ پزشک', featured: true, desc: 'اکوکاردیوگرافی چهاربعدی، کت‌لب ۲۴ ساعته، تست ورزش و کلینیک آریتمی با حضور فوق‌تخصصان قلب.' },
+        { name: 'جراحی مغز و اعصاب', cat: 'surgery', floor: 'طبقه ۵', docs: '۱۴ پزشک', featured: false, desc: 'جراحی میکروسکوپی تومور، دیسک ستون فقرات و نوروآی‌سی‌یو تخصصی.' },
+        { name: 'اورژانس و تریاژ ۲۴ ساعته', cat: 'icu', floor: 'همکف', docs: '۱۸ پزشک', featured: false, desc: 'پاسخگویی شبانه‌روزی با مسیر سریع سکته مغزی و قلبی (کد ۷۲۴ و ۲۴۷).' },
+        { name: 'ارتوپدی و جراحی ستون فقرات', cat: 'surgery', floor: 'طبقه ۴', docs: '۱۶ پزشک', featured: false, desc: 'تعویض مفصل رباتیک، آرتروسکوپی زانو و بازتوانی آسیب‌های ورزشی.' },
+        { name: 'تصویربرداری MRI ۳ تسلا', cat: 'para', floor: 'طبقه ۱-', docs: '۱۱ پزشک', featured: true, desc: 'سی‌تی آنژیوگرافی ۲۵۶ اسلایس، ماموگرافی دیجیتال، سونوگرافی داپلر و ارسال مستقیم فایل به پروفایل بیمار.' },
+        { name: 'زنان، زایمان و نازایی', cat: 'surgery', floor: 'طبقه ۶', docs: '۱۹ پزشک', featured: false, desc: 'بلوک زایمان اختصاصی LDR، کلینیک پریناتولوژی و مراقبت‌های بارداری پرخطر.' },
+        { name: 'مراقبت‌های ویژه ICU / CCU / NICU', cat: 'icu', floor: 'طبقه ۳ و ۵', docs: '۱۵ پزشک', featured: false, desc: 'تخت‌های ایزوله فشار منفی و مانیتورینگ هوشمند مرکزی.' },
+        { name: 'آزمایشگاه مرجع و پاتولوژی', cat: 'para', floor: 'طبقه ۱', docs: '۹ پزشک', featured: false, desc: 'تست‌های تخصصی مولکولی، ژنتیک و جواب‌دهی آنلاین با پیامک.' }
+      ];
+
+      const all25Depts = [
+        ['قلب و عروق', 'طبقه ۳'], ['آنژیوگرافی و کت‌لب', 'طبقه ۳'], ['جراحی مغز و اعصاب', 'طبقه ۵'],
+        ['ارتوپدی و مفاصل', 'طبقه ۴'], ['زنان و زایمان', 'طبقه ۶'], ['نوزادان و NICU', 'طبقه ۶'],
+        ['چشم‌پزشکی و لیزیک', 'طبقه ۲'], ['گوش، حلق و بینی', 'طبقه ۲'], ['گوارش و آندوسکوپی', 'طبقه ۲'],
+        ['اورولوژی و سنگ‌شکن', 'طبقه ۴'], ['جراحی عمومی و لاپاراسکوپی', 'طبقه ۴'], ['داخلی و روماتولوژی', 'طبقه ۲'],
+        ['غدد و متابولیسم', 'طبقه ۲'], ['ریه و برونکوسکوپی', 'طبقه ۳'], ['کلیه و نفرولوژی', 'طبقه ۳'],
+        ['پوست، مو و لیزر درمانی', 'طبقه ۱'], ['اعصاب و روان', 'طبقه ۲'], ['اطفال و کودکان', 'طبقه ۶'],
+        ['اورژانس شبانه‌روزی', 'همکف'], ['مراقبت ویژه ICU', 'طبقه ۵'], ['مراقبت ویژه قلب CCU', 'طبقه ۳'],
+        ['تصویربرداری و MRI', 'طبقه ۱-'], ['آزمایشگاه و پاتولوژی', 'طبقه ۱'], ['فیزیوتراپی و توانبخشی', 'طبقه ۱-'],
+        ['تغذیه و کلینیک دیابت', 'طبقه ۱']
+      ];
+
+      const deptGrid = document.getElementById('dept-grid');
+      function renderDepts(cat = 'all') {
+        const list = cat === 'all' ? featuredDepts : featuredDepts.filter(d => d.cat === cat);
+        deptGrid.innerHTML = list.map(d => `
+          <article class="glass-card tilt-3d dept-card ${d.featured && cat === 'all' ? 'featured' : ''}" data-tilt="7" onclick="jumpToBooking('${d.name}')">
+            <div class="glass-glint"></div>
+            <div class="dept-head">
+              <span class="dept-icon-orb">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+              </span>
+              <span class="dept-floor">${d.floor}</span>
+            </div>
+            <h3>${d.name}</h3>
+            <p>${d.desc}</p>
+            <div class="dept-foot">
+              <span>${d.docs}</span>
+              <span>دریافت نوبت &larr;</span>
+            </div>
+          </article>
+        `).join('');
+        bindTiltCards();
+      }
+      renderDepts();
+
+      document.getElementById('dept-filters').addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        document.querySelectorAll('#dept-filters .filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderDepts(pill.dataset.cat);
+      });
+
+      document.getElementById('all-25-grid').innerHTML = all25Depts.map(([name, fl], i) => `
+        <button type="button" class="dept-mini-chip" onclick="jumpToBooking('${name}')">
+          <strong>${toFa(i + 1)}. ${name}</strong>
+          <span>${fl}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('toggle-all-depts').addEventListener('click', () => {
+        document.getElementById('all-depts-drawer').classList.toggle('open');
+      });
+
+      window.jumpToBooking = (deptName) => {
+        document.getElementById('booking-card').scrollIntoView({ behavior: 'smooth' });
+        showToast(`بخش «${deptName}» آماده رزرو نوبت شمسی است.`);
+      };
+
+      /* --- 6. 197 Specialist Physicians Directory --- */
+      const doctors = [
+        { name: 'دکتر رامین فرهادی', spec: 'قلب و عروق', sub: 'فلوشیپ آنژیوپلاستی و اکو', mc: '۶۴۸۱۲', next: 'امروز ۱۷:۳۰', online: true, init: 'ر.ف' },
+        { name: 'دکتر نیلوفر شریفی', spec: 'مغز و اعصاب', sub: 'فوق‌تخصص جراحی ستون فقرات', mc: '۷۱۲۹۰', next: 'فردا ۱۰:۰۰', online: true, init: 'ن.ش' },
+        { name: 'دکتر پیمان کاظمی', spec: 'ارتوپدی', sub: 'فوق‌تخصص جراحی زانو و شانه', mc: '۵۹۴۰۱', next: 'فردا ۱۴:۱۵', online: false, init: 'پ.ک' },
+        { name: 'دکتر سارا مرادی', spec: 'زنان و زایمان', sub: 'فلوشیپ پریناتولوژی و نازایی', mc: '۸۰۳۱۵', next: 'امروز ۱۸:۰۰', online: true, init: 'س.م' },
+        { name: 'دکتر بهرام توسلی', spec: 'چشم‌پزشکی', sub: 'فوق‌تخصص قرنیه و فمتولیزیک', mc: '۵۲۱۴۸', next: 'سه‌شنبه ۱۱:۰۰', online: false, init: 'ب.ت' },
+        { name: 'دکتر مریم نادری', spec: 'گوارش', sub: 'فوق‌تخصص گوارش و کبد بالغین', mc: '۷۵۶۰۹', next: 'فردا ۱۶:۳۰', online: true, init: 'م.ن' },
+        { name: 'دکتر آرش سپهری', spec: 'قلب و عروق', sub: 'فوق‌تخصص الکتروفیزیولوژی قلب', mc: '۶۸۹۳۲', next: 'چهارشنبه ۰۹:۳۰', online: true, init: 'آ.س' },
+        { name: 'دکتر هدی رضوانیان', spec: 'مغز و اعصاب', sub: 'متخصص نورولوژی و ام‌اس', mc: '۸۳۹۲۰', next: 'فردا ۱۲:۰۰', online: true, init: 'ه.ر' }
+      ];
+
+      let onlineOnly = false;
+      const docsGrid = document.getElementById('doctors-grid');
+
+      function renderDoctors() {
+        const q = document.getElementById('doc-search').value.trim();
+        const sp = document.getElementById('doc-spec-filter').value;
+        const filtered = doctors.filter(d => {
+          const matchQ = !q || d.name.includes(q) || d.spec.includes(q) || d.sub.includes(q) || d.mc.includes(q);
+          const matchSp = sp === 'all' || d.spec === sp;
+          const matchOn = !onlineOnly || d.online;
+          return matchQ && matchSp && matchOn;
+        });
+
+        docsGrid.innerHTML = filtered.length ? filtered.map(d => `
+          <article class="glass-card tilt-3d doctor-card" data-tilt="8">
+            <div class="glass-glint"></div>
+            <div class="dark-glass-stage doc-stage">
+              ${d.online ? '<span class="doc-online-badge">ویزیت آنلاین فعال</span>' : ''}
+              <div class="doc-monogram">${d.init}</div>
+              <span class="doc-mc">نظام پزشکی: ${d.mc}</span>
+            </div>
+            <h3>${d.name}</h3>
+            <div class="doc-spec">${d.spec} — ${d.sub}</div>
+            <div class="doc-meta">
+              <span>اولین نوبت خالی:</span>
+              <strong style="color:var(--teal);">${d.next}</strong>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;padding:10px;font-size:13px;" onclick="jumpToBooking('${d.name}')">رزرو نوبت شمسی</button>
+          </article>
+        `).join('') : '<div class="glass-card" style="grid-column:1/-1;padding:30px;text-align:center;">پزشکی با این فیلتر یافت نشد. فیلتر جستجو را تغییر دهید.</div>';
+        bindTiltCards();
+      }
+
+      renderDoctors();
+      document.getElementById('doc-search').addEventListener('input', renderDoctors);
+      document.getElementById('doc-spec-filter').addEventListener('change', renderDoctors);
+      document.getElementById('doc-online-toggle').addEventListener('click', (e) => {
+        onlineOnly = !onlineOnly;
+        e.currentTarget.classList.toggle('active', onlineOnly);
+        renderDoctors();
+      });
+
+      /* --- 7. Interactive 360 Virtual Tour Architectural Canvas --- */
+      const tourRooms = {
+        lobby: {
+          title: 'لابی مرکزی و پذیرش هوشمند',
+          desc: 'فضای روشن و آرامش‌بخش لابی مرکزی با تهویه هپا، پذیرش بدون صف و دسترسی آسان به ۲۵ بخش.',
+          colors: ['#0c2747', '#134e70', '#0d3b52'],
+          accent: '#f2d28b',
+          hs: [
+            { label: 'کیوسک پذیرش شمسی', detail: 'ثبت نوبت حضوری و دریافت بارکد پذیرش در کمتر از ۳۰ ثانیه.' },
+            { label: 'راهنمای طبقات هوشمند', detail: 'مسیریاب دیجیتال به ۲۵ بخش تخصصی و آسانسورهای مجزا.' }
+          ]
+        },
+        or: {
+          title: 'اتاق عمل هیبریدی هوشمند',
+          desc: 'مجهز به سامانه تهویه لمینار، نورپردازی LED جراحی و تصویربرداری هم‌زمان حین عمل.',
+          colors: ['#072236', '#0d5263', '#08324a'],
+          accent: '#6ee7b7',
+          hs: [
+            { label: 'چراغ جراحی بدون سایه', detail: 'تنظیم خودکار دمای رنگ و دوربین ۴K مستندسازی جراحی.' },
+            { label: 'مانیتور علائم حیاتی', detail: 'ثبت مستقیم در پرونده الکترونیک بیمار با هشدار هوشمند.' }
+          ]
+        },
+        mri: {
+          title: 'مرکز تصویربرداری MRI ۳ تسلا',
+          desc: 'دستگاه MRI تونل باز کم‌صدا با نورپردازی آرام‌بخش و ارسال فوری تصاویر به پروفایل بیمار.',
+          colors: ['#0d1e3b', '#1b4785', '#0a294d'],
+          accent: '#93c5fd',
+          hs: [
+            { label: 'اسکنر ۳ تسلا کم‌صدا', detail: 'کاهش ۷۰ درصدی نویز صوتی و زمان اسکن کوتاه‌تر.' },
+            { label: 'اتاق کنترل رادیولوژی', detail: 'بررسی هم‌زمان تصویر توسط فوق‌تخصص رادیولوژی.' }
+          ]
+        },
+        vip: {
+          title: 'سوئیت بستری VIP امید',
+          desc: 'سوئیت‌های تک‌نفره شیشه‌ای با تخت هوشمند برقی، فضای همراه مجزا و تغذیه تخصصی.',
+          colors: ['#162438', '#2a4a63', '#10273d'],
+          accent: '#f2d28b',
+          hs: [
+            { label: 'تخت مراقبت هوشمند', detail: 'تنظیم زاویه خودکار و دکمه احضار پرستار دیجیتال.' },
+            { label: 'پنجره نورگیر آرامش‌بخش', detail: 'نور طبیعی کنترل‌شده برای تسریع روند بهبودی.' }
+          ]
+        },
+        ccu: {
+          title: 'بخش مراقبت ویژه قلب (CCU)',
+          desc: 'تخت‌های مجهز به تله‌متری قلبی ۲۴ ساعته با ایستگاه پرستاری مرکزی و دسترسی مستقیم به کت‌لب.',
+          colors: ['#071e30', '#0c5c63', '#092c47'],
+          accent: '#5eead4',
+          hs: [
+            { label: 'ایستگاه تله‌متری مرکزی', detail: 'پایش مداوم نوار قلب تمام تخت‌ها در لحظه.' },
+            { label: 'مسیر سریع آنژیوگرافی', detail: 'انتقال ایمن بیمار به کت‌لب در کمتر از ۲ دقیقه.' }
+          ]
+        }
+      };
+
+      let activeRoomKey = 'lobby';
+      let tourYaw = 180;
+      let dragging = false;
+      let lastX = 0;
+
+      const tourCanvas = document.getElementById('tour-canvas');
+      const tourCtx = tourCanvas.getContext('2d');
+      const tourViewport = document.getElementById('tour-viewport');
+
+      function resizeTour() {
+        tourCanvas.width = tourViewport.clientWidth;
+        tourCanvas.height = tourViewport.clientHeight;
+        drawTourScene();
+      }
+
+      function drawTourScene() {
+        const cw = tourCanvas.width;
+        const ch = tourCanvas.height;
+        if (!cw || !ch) return;
+        const room = tourRooms[activeRoomKey];
+        const grad = tourCtx.createLinearGradient(0, 0, cw, ch);
+        grad.addColorStop(0, room.colors[0]);
+        grad.addColorStop(0.52, room.colors[1]);
+        grad.addColorStop(1, room.colors[2]);
+        tourCtx.fillStyle = grad;
+        tourCtx.fillRect(0, 0, cw, ch);
+
+        const rad = tourYaw * Math.PI / 180;
+        const vpX = cw * 0.5 + Math.sin(rad) * (cw * 0.18);
+        const vpY = ch * 0.54;
+        const shift = ((tourYaw % 360) / 360) * cw;
+
+        // Luminous skylight beams on ceiling
+        for (let s = 0; s < 4; s++) {
+          const t = (s + 1) / 5;
+          const bw = cw * (0.28 + t * 0.44);
+          const by = vpY - (ch * 0.48 * t);
+          tourCtx.fillStyle = `rgba(255, 255, 255, ${0.04 + t * 0.05})`;
+          tourCtx.fillRect(vpX - bw * 0.24, by, bw * 0.48, 3.5 + t * 3);
+        }
+
+        // Architectural 3D Glass Floor & Ceiling Perspective Grid
+        tourCtx.strokeStyle = 'rgba(255,255,255,0.13)';
+        tourCtx.lineWidth = 1;
+        for (let i = -8; i <= 8; i++) {
+          tourCtx.beginPath();
+          tourCtx.moveTo(vpX, vpY);
+          tourCtx.lineTo(i * 115 + (shift % 115), ch);
+          tourCtx.stroke();
+
+          tourCtx.beginPath();
+          tourCtx.moveTo(vpX, vpY);
+          tourCtx.lineTo(i * 115 + (shift % 115), 0);
+          tourCtx.stroke();
+        }
+
+        // Glass architectural arches & frosted side partitions
+        for (let r = 1; r <= 6; r++) {
+          const scale = r * 0.165;
+          const rw = cw * scale * 1.14;
+          const rh = ch * scale * 0.92;
+          const rx = vpX - rw / 2;
+          const ry = vpY - rh / 2;
+          tourCtx.fillStyle = `rgba(255, 255, 255, ${0.015 + scale * 0.025})`;
+          tourCtx.fillRect(rx, ry, rw * 0.16, rh);
+          tourCtx.fillRect(rx + rw * 0.84, ry, rw * 0.16, rh);
+          tourCtx.strokeStyle = `rgba(255, 255, 255, ${0.06 + scale * 0.17})`;
+          tourCtx.lineWidth = 1.3;
+          tourCtx.strokeRect(rx, ry, rw, rh);
+        }
+
+        // Floor specular reflection + ambient focal glow
+        const glow = tourCtx.createRadialGradient(vpX, vpY, 8, vpX, vpY, cw * 0.48);
+        glow.addColorStop(0, room.accent + '55');
+        glow.addColorStop(0.55, room.accent + '14');
+        glow.addColorStop(1, 'transparent');
+        tourCtx.fillStyle = glow;
+        tourCtx.fillRect(0, 0, cw, ch);
+
+        // Move hotspots smoothly with yaw
+        const offsetPct = Math.sin(rad) * 14;
+        document.getElementById('hs-1').style.left = `${30 + offsetPct}%`;
+        document.getElementById('hs-2').style.left = `${70 + offsetPct}%`;
+        document.getElementById('tour-angle-label').textContent = `زاویه دید: ${toFa(Math.round(((tourYaw % 360) + 360) % 360))}°`;
+      }
+
+      if (!reduceMotion) {
+        setInterval(() => {
+          if (!dragging) {
+            tourYaw += 0.18;
+            drawTourScene();
+          }
+        }, 40);
+      }
+
+      tourViewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.tour-hotspot')) return;
+        dragging = true;
+        lastX = e.clientX;
+        tourViewport.setPointerCapture(e.pointerId);
+      });
+      tourViewport.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        tourYaw += dx * 0.45;
+        drawTourScene();
+      });
+      tourViewport.addEventListener('pointerup', () => { dragging = false; });
+
+      document.getElementById('tour-rooms').addEventListener('click', (e) => {
+        const btn = e.target.closest('.room-btn');
+        if (!btn) return;
+        document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRoomKey = btn.dataset.room;
+        const room = tourRooms[activeRoomKey];
+        document.getElementById('tour-room-label').textContent = room.title;
+        document.getElementById('tour-desc').textContent = room.desc;
+        document.getElementById('hs-1-text').textContent = room.hs[0].label;
+        document.getElementById('hs-2-text').textContent = room.hs[1].label;
+        drawTourScene();
+      });
+
+      window.inspectHotspot = (i) => {
+        const hs = tourRooms[activeRoomKey].hs[i];
+        showToast(`${hs.label}: ${hs.detail}`);
+      };
+
+      window.selectOnlineVisit = () => {
+        document.querySelectorAll('.slot-chip').forEach(b => b.classList.remove('active'));
+        const onlineChip = document.querySelector('.slot-chip[data-slot="۱۶:۴۵"]');
+        if (onlineChip) { onlineChip.classList.add('active'); selectedSlot = '۱۶:۴۵ (ویزیت آنلاین)'; }
+        document.getElementById('booking-card').scrollIntoView({ behavior: 'smooth' });
+        showToast('حالت ویزیت آنلاین در فرم نوبت‌دهی انتخاب شد.');
+      };
+
+      window.addEventListener('resize', resizeTour);
+      setTimeout(resizeTour, 120);
+
+      /* --- 8. Consolidated 4-Role Ecosystem Console Tabs --- */
+      window.openPortalTab = (tabName) => {
+        document.querySelectorAll('.console-tab').forEach(t => {
+          const isMatch = t.dataset.tab === tabName;
+          t.classList.toggle('active', isMatch);
+          t.setAttribute('aria-selected', String(isMatch));
+        });
+        document.querySelectorAll('.console-panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${tabName}`);
+        });
+        document.getElementById('ecosystem').scrollIntoView({ behavior: 'smooth' });
+      };
+
+      document.querySelectorAll('.console-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const name = tab.dataset.tab;
+          document.querySelectorAll('.console-tab').forEach(t => {
+            t.classList.toggle('active', t === tab);
+            t.setAttribute('aria-selected', String(t === tab));
+          });
+          document.querySelectorAll('.console-panel').forEach(p => {
+            p.classList.toggle('active', p.id === `panel-${name}`);
+          });
+        });
+      });
+
+      window.triggerDoctorOtp = () => {
+        const num = document.getElementById('doc-login-phone').value.trim();
+        if (num.replace(/\D/g, '').length < 10) {
+          showToast('شماره موبایل پزشک را کامل وارد کنید.');
+          return;
+        }
+        showToast(`کد ورود یک‌بارمصرف به موبایل پزشک (${toFa(num)}) ارسال شد.`);
+      };
+
+      /* --- 9. Scroll Reveal + Kinetic Farsi Stat Counters --- */
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          entry.target.querySelectorAll('[data-count]').forEach(el => {
+            if (el.dataset.counted) return;
+            el.dataset.counted = '1';
+            const target = parseFloat(el.dataset.count);
+            const dec = parseInt(el.dataset.decimal || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1200;
+            const start = performance.now();
+            function tick(now) {
+              const p = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - p, 3);
+              const val = target * eased;
+              const formatted = dec
+                ? val.toFixed(dec)
+                : Math.round(val).toLocaleString('en-US');
+              el.textContent = toFa(formatted) + suffix;
+              if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      /* --- 10. Floating Corner Online Chat Widget --- */
+      const chatPanel = document.getElementById('chat-panel');
+      const chatLauncher = document.getElementById('chat-launcher');
+      const chatMessages = document.getElementById('chat-messages');
+      const chatInput = document.getElementById('chat-input');
+
+      chatLauncher.addEventListener('click', () => {
+        chatPanel.classList.toggle('open');
+        document.getElementById('chat-badge').style.display = 'none';
+        if (chatPanel.classList.contains('open')) chatInput.focus();
+      });
+      document.getElementById('chat-close').addEventListener('click', () => chatPanel.classList.remove('open'));
+
+      function appendMsg(text, role) {
+        const div = document.createElement('div');
+        div.className = `msg ${role}`;
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function botReply(userText) {
+        let reply = 'پیام شما دریافت شد. کارشناسان پذیرش بیمارستان امید آماده پاسخگویی هستند؛ همچنین می‌توانید از فرم نوبت‌دهی شمسی بالای صفحه نوبت فوری ثبت کنید.';
+        if (userText.includes('نوبت') || userText.includes('شمسی')) {
+          reply = 'برای نوبت‌دهی شمسی، کافی است بخش و تاریخ دلخواه را در کارت بالای صفحه انتخاب کنید و کد ۵ رقمی پیامکی را وارد نمایید. نوبت بلافاصله در پروفایل شما ثبت می‌شود.';
+        } else if (userText.includes('ویزیت') || userText.includes('آنلاین')) {
+          reply = 'ویزیت آنلاین به‌صورت تماس تصویری امن با پزشکان متخصص همراه با صدور نسخه الکترونیک انجام می‌شود. در بخش «ویزیت آنلاین» می‌توانید زمان مشاوره را انتخاب کنید.';
+        } else if (userText.includes('بیمه') || userText.includes('ملاقات')) {
+          reply = 'بیمارستان امید با بیمه‌های پایه و اکثر بیمه‌های تکمیلی قرارداد دارد. ساعات ملاقات همه‌روزه ۱۵ تا ۱۷ و اورژانس به‌صورت ۲۴ ساعته فعال است.';
+        } else if (userText.includes('پزشک') || userText.includes('پنل') || userText.includes('منشی')) {
+          reply = 'در بخش «پرتال‌ها و پنل‌ها» می‌توانید به پروفایل بیمار، ورود پزشک با شماره موبایل، پنل منشی و داشبورد مدیر کلینیک دسترسی داشته باشید.';
+        }
+        setTimeout(() => appendMsg(reply, 'bot'), 420);
+      }
+
+      window.quickChat = (text) => {
+        appendMsg(text, 'user');
+        botReply(text);
+      };
+
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = chatInput.value.trim();
+        if (!val) return;
+        appendMsg(val, 'user');
+        chatInput.value = '';
+        botReply(val);
+      });
+
+      /* Escape closes overlays */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeStory();
+          chatPanel.classList.remove('open');
+        }
+      });
+
+      bindTiltCards();
+    })();
+  </script>
+</body>
+</html>
