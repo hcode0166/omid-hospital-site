@@ -19,6 +19,7 @@ while ( have_posts() ) :
 		'gallery'         => '/wp-content/uploads/omid-real/royal-14.jpg',
 	);
 	$hero_bg     = '' !== $feat_photo ? $feat_photo : ( $slug_bg[ $slug ] ?? '/wp-content/uploads/omid-real/hospital-exterior.jpg' );
+	$hero_bg     = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve_local_media_url( $hero_bg ) : $hero_bg;
 	$floors_data = ( 'patient-guide' === $slug && class_exists( 'Omid_Portal_Manager' ) )
 		? Omid_Portal_Manager::get_floor_guide()
 		: array();
@@ -26,7 +27,9 @@ while ( have_posts() ) :
 
 	<!-- CINEMATIC PAGE HERO (Lovable v10.1) -->
 	<section class="lux-inner-hero">
-		<div class="lux-inner-hero-bg" style="background-image:url('<?php echo esc_url( $hero_bg ); ?>');" aria-hidden="true"></div>
+		<?php if ( '' !== $hero_bg ) : ?>
+			<div class="lux-inner-hero-bg" style="background-image:url('<?php echo esc_url( $hero_bg ); ?>');" aria-hidden="true"></div>
+		<?php endif; ?>
 		<div class="lux-inner-hero-overlay" aria-hidden="true"></div>
 		<div class="v8-hero-grid-overlay" aria-hidden="true"></div>
 		<div class="container">
@@ -50,7 +53,7 @@ while ( have_posts() ) :
 				</div>
 
 				<div style="display:flex;gap:10px;flex-wrap:wrap;">
-					<a href="<?php echo esc_url( home_url( '/#appointment' ) ); ?>" class="btn btn-gold">
+					<a href="<?php echo esc_url( home_url( '/nobat/' ) ); ?>" class="btn btn-gold">
 						<?php echo omid_icon( 'calendar', 16 ); ?>
 						<span>نوبت‌دهی آنلاین</span>
 					</a>
@@ -63,12 +66,13 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+	<?php $is_clinic_app = in_array( $slug, array( 'nobat', 'patient-panel', 'staff-panel', 'doctor-panel', 'developer-panel' ), true ); ?>
 	<main class="lux-inner-shell">
 		<div class="container">
-			<div class="lux-article-layout">
+			<div class="lux-article-layout"<?php echo $is_clinic_app ? ' style="grid-template-columns:minmax(0,1fr);"' : ''; ?>>
 				<!-- Main Frosted-Glass Page Content -->
-				<article class="lux-glass-article">
-					<div class="lux-article-prose">
+				<article class="lux-glass-article"<?php echo $is_clinic_app ? ' style="min-width:0;max-width:100%;padding:clamp(8px,2vw,20px) 0;background:transparent;border:0;box-shadow:none;"' : ''; ?>>
+					<div class="lux-article-prose" style="min-width:0;max-width:100%;">
 						<?php the_content(); ?>
 					</div>
 
@@ -157,6 +161,7 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</article>
 
+				<?php if ( ! $is_clinic_app ) : ?>
 				<!-- Executive Clinical Sidebar -->
 				<aside class="lux-inner-sidebar">
 					<div class="lux-side-card is-dark v8-spotlight">
@@ -188,7 +193,7 @@ while ( have_posts() ) :
 							<li><a href="<?php echo esc_url( home_url( '/patient-guide/' ) ); ?>"><span>راهنمای مراجعین و طبقات</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
 							<li><a href="<?php echo esc_url( home_url( '/patients-rights/' ) ); ?>"><span>منشور حقوق بیمار</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
 							<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><span>تماس با ما و نشانی</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
-							<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_doctor' ) ); ?>"><span>فهرست ۱۹۷ پزشک</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
+							<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_doctor' ) ); ?>"><span>فهرست پزشکان</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
 						</ul>
 					</div>
 
@@ -201,6 +206,7 @@ while ( have_posts() ) :
 						</div>
 					</div>
 				</aside>
+				<?php endif; ?>
 			</div>
 		</div>
 	</main>

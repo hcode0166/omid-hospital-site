@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OMID_THEME_VERSION', '13.3.0' );
+define( 'OMID_THEME_VERSION', '15.0.0' );
 
 // Security, Head Hygiene & NPROC-Friendly PHP/WP Throttling
 remove_action( 'wp_head', 'wp_generator' );
@@ -157,6 +157,13 @@ function omid_hospital_enqueue_assets() {
 			OMID_THEME_VERSION
 		);
 
+		wp_enqueue_style(
+			'omid-v14-flagship-ipd',
+			get_template_directory_uri() . '/assets/css/omid-v14-flagship.css',
+			array( 'omid-v13-anatomy-ipd' ),
+			OMID_THEME_VERSION
+		);
+
 		wp_enqueue_script(
 			'omid-ipd-app',
 			get_template_directory_uri() . '/assets/js/ipd.js',
@@ -220,6 +227,13 @@ function omid_hospital_enqueue_assets() {
 			OMID_THEME_VERSION
 		);
 
+		wp_enqueue_style(
+			'omid-v14-flagship-style',
+			get_template_directory_uri() . '/assets/css/omid-v14-flagship.css',
+			array( 'omid-v13-anatomy-style' ),
+			OMID_THEME_VERSION
+		);
+
 		wp_enqueue_script(
 			'omid-jalali-js',
 			get_template_directory_uri() . '/assets/js/omid-jalali.js',
@@ -256,6 +270,14 @@ function omid_hospital_enqueue_assets() {
 			'omid-nocturne-v9-js',
 			get_template_directory_uri() . '/assets/js/nocturne-v9.js',
 			array( 'omid-lovable-v8-js' ),
+			OMID_THEME_VERSION,
+			true
+		);
+
+		wp_enqueue_script(
+			'omid-flagship-v14-js',
+			get_template_directory_uri() . '/assets/js/omid-flagship-v14.js',
+			array(),
 			OMID_THEME_VERSION,
 			true
 		);
@@ -706,3 +728,19 @@ function omid_optimize_content_images( $content ) {
 }
 add_filter( 'the_content', 'omid_optimize_content_images', 20 );
 
+/**
+ * Format a WordPress post date in Jalali (Shamsi) calendar everywhere in the theme.
+ */
+function omid_jalali_post_date( $post_id = null ) {
+	$ymd = get_the_date( 'Y-m-d', $post_id );
+	if ( ! $ymd ) {
+		return '';
+	}
+	if ( class_exists( 'Omid_Clinic' ) ) {
+		return Omid_Clinic::jdate( $ymd );
+	}
+	if ( class_exists( 'Omid_Jalali' ) ) {
+		return Omid_Jalali::format_from_gregorian( $ymd, false, true );
+	}
+	return $ymd;
+}

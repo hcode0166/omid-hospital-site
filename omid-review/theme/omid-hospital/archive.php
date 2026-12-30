@@ -397,7 +397,7 @@ if ( 'omid_doctor' === $ptype ) {
 								<?php else : ?>
 									<img src="/wp-content/uploads/omid-real/lobby-5.jpg" alt="<?php the_title_attribute(); ?>" loading="lazy" />
 								<?php endif; ?>
-								<span class="v6-dept-floor-pill"><?php echo omid_icon( 'calendar', 12 ); ?> <?php echo esc_html( get_the_date( 'Y/m/d' ) ); ?></span>
+								<span class="v6-dept-floor-pill"><?php echo omid_icon( 'calendar', 12 ); ?> <?php echo esc_html( omid_jalali_post_date() ); ?></span>
 							</a>
 							<div class="v6-dept-body">
 								<h3><a href="<?php the_permalink(); ?>" style="color:inherit;"><?php the_title(); ?></a></h3>

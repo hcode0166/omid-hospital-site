@@ -273,32 +273,22 @@ function omid_get_clinical_icon_name( $title ) {
 }
 
 /**
- * Official Navigation & Brand App Icons (Self-hosted from official websites: Balad, Neshan, Google Maps).
+ * Navigation & Map Brand Icons (Inline SVG — zero missing-file risk, instant render).
  */
 function omid_brand_icon( $brand, $size = 18, $class = '' ) {
 	$s   = absint( $size ) ?: 18;
 	$key = sanitize_key( (string) $brand );
-	$uri = get_template_directory_uri() . '/assets/img/brands/';
+	$cls = trim( 'omid-brand-ico omid-brand-ico--' . $key . ' ' . $class );
 
-	$map = array(
-		'balad'       => array( 'file' => 'balad.svg', 'alt' => 'بلد' ),
-		'neshan'      => array( 'file' => 'neshan.png', 'alt' => 'نشان' ),
-		'google-maps' => array( 'file' => 'google-maps.svg', 'alt' => 'گوگل مپ' ),
+	$svgs = array(
+		'balad'       => '<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" class="%2$s" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#2962FF"/><path d="M12 5.2c-2.9 0-5.2 2.2-5.2 5 0 3.7 4.4 7.7 4.7 8 .3.3.7.3 1 0 .3-.3 4.7-4.3 4.7-8 0-2.8-2.3-5-5.2-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="#fff"/></svg>',
+		'neshan'      => '<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" class="%2$s" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#0F4C81"/><path d="M12 4.8L17.6 18l-5.6-2.7L6.4 18 12 4.8z" fill="#38BDF8"/><path d="M12 4.8L17.6 18l-5.6-2.7V4.8z" fill="#ffffff"/></svg>',
+		'google-maps' => '<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" class="%2$s" aria-hidden="true" focusable="false"><path d="M12 2.5C7.9 2.5 4.5 5.8 4.5 9.9c0 5.3 6.5 11.1 7 11.5.3.2.7.2 1 0 .5-.4 7-6.2 7-11.5 0-4.1-3.4-7.4-7.5-7.4z" fill="#EA4335"/><circle cx="12" cy="9.8" r="3.1" fill="#ffffff"/><path d="M12 2.5a7.5 7.5 0 0 1 6.7 4.2l-4.2 3.1a3.1 3.1 0 0 0-2.5-3.1V2.5z" fill="#4285F4"/><path d="M18.7 6.7c.5 1 .8 2.1.8 3.2 0 2.7-1.7 5.5-3.6 7.8l-3.9-4.8a3.1 3.1 0 0 0 2.5-3.1l4.2-3.1z" fill="#34A853"/><path d="M12 12.9a3.1 3.1 0 0 1-2.5-1.2l-3.8 3.8c1.6 2.3 3.9 4.4 5.8 5.9.3.2.7.2 1 0 1-.8 2.2-2.1 3.4-3.7l-3.9-4.8z" fill="#FBBC05"/></svg>',
 	);
 
-	if ( ! isset( $map[ $key ] ) ) {
+	if ( ! isset( $svgs[ $key ] ) ) {
 		return omid_icon( 'map-pin', $s, $class );
 	}
 
-	$item = $map[ $key ];
-	$cls  = trim( 'omid-brand-ico omid-brand-ico--' . $key . ' ' . $class );
-
-	return sprintf(
-		'<img src="%s" alt="%s" width="%d" height="%d" class="%s" loading="lazy" decoding="async" />',
-		esc_url( $uri . $item['file'] ),
-		esc_attr( $item['alt'] ),
-		$s,
-		$s,
-		esc_attr( $cls )
-	);
+	return sprintf( $svgs[ $key ], $s, esc_attr( $cls ) );
 }

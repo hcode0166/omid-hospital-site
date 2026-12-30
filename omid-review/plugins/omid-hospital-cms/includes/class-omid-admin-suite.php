@@ -299,30 +299,21 @@ class Omid_Admin_Suite {
 		$phone = preg_replace( '/[^0-9]/', '', self::normalize_digits( sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) ) ) );
 		$nid   = preg_replace( '/[^0-9]/', '', self::normalize_digits( sanitize_text_field( wp_unslash( $_POST['national_code'] ?? '' ) ) ) );
 
-		if ( ! preg_match( '/^09[0-9]{9}$/', $phone ) ) {
-			wp_send_json_error( array( 'message' => 'برای مشاهده سوابق نوبت، شماره موبایل ۱۱ رقمی با شروع 09 الزامی است.' ) );
+		if ( ! preg_match( '/^09[0-9]{9}$/', $phone ) || ! preg_match( '/^[0-9]{10}$/', $nid ) ) {
+			wp_send_json_error( array( 'message' => 'برای حفظ محرمانگی و مشاهده سوابق نوبت، وارد کردن شماره موبایل ۱۱ رقمی و کد ملی ۱۰ رقمی الزامی است.' ) );
 		}
 
 		$table = $wpdb->prefix . 'omid_appointments';
-		if ( '' !== $nid ) {
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					"SELECT * FROM {$table} WHERE phone = %s AND national_code = %s ORDER BY id DESC LIMIT 12",
-					$phone,
-					$nid
-				)
-			);
-		} else {
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					"SELECT * FROM {$table} WHERE phone = %s ORDER BY id DESC LIMIT 12",
-					$phone
-				)
-			);
-		}
+		$rows  = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$table} WHERE phone = %s AND national_code = %s ORDER BY id DESC LIMIT 12",
+				$phone,
+				$nid
+			)
+		);
 
 		if ( empty( $rows ) ) {
-			wp_send_json_error( array( 'message' => 'سابقه نوبتی با این شماره موبایل ثبت نشده است.' ) );
+			wp_send_json_error( array( 'message' => 'سابقه نوبتی با تطابق این شماره موبایل و کد ملی ثبت نشده است.' ) );
 		}
 
 		$status_map = array(

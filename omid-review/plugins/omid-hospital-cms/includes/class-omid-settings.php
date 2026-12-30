@@ -251,10 +251,10 @@ class Omid_Settings {
 							<input type="text" dir="ltr" name="pacs_portal_url" value="<?php echo esc_attr( $s['pacs_portal_url'] ); ?>" />
 						</div>
 						<div class="omid-field">
-							<label>آدرس API سامانه CRM (ارسال شکایت و صدای بیمار)</label>
-							<input type="text" dir="ltr" name="crm_feedback_api_url" value="<?php echo esc_attr( $s['crm_feedback_api_url'] ?? 'https://hsssn.ir/crm/api/feedback' ); ?>" placeholder="https://hsssn.ir/crm/api/feedback" />
+							<label>آدرس API سامانه CRM (ارسال شکایت و صدای بیمار — اختیاری)</label>
+							<input type="text" dir="ltr" name="crm_feedback_api_url" value="<?php echo esc_attr( $s['crm_feedback_api_url'] ?? '' ); ?>" placeholder="https://example.local/crm/api/feedback" />
 							<label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:500;">
-								<input type="checkbox" name="crm_sync_enabled" value="1" <?php checked( (string) ( $s['crm_sync_enabled'] ?? '1' ), '1' ); ?> />
+								<input type="checkbox" name="crm_sync_enabled" value="1" <?php checked( (string) ( $s['crm_sync_enabled'] ?? '0' ), '1' ); ?> />
 								<span>ارسال خودکار شکایات و صدای بیمار به CRM</span>
 							</label>
 						</div>

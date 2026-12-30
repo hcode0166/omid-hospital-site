@@ -86,17 +86,17 @@ class Omid_Hospital_CMS {
 			'accreditation_year'  => '۱۴۰۵',
 			'lab_portal_url'      => '#patient-portal',
 			'pacs_portal_url'     => '#patient-portal',
-			'crm_feedback_api_url'=> 'https://hsssn.ir/crm/api/feedback',
-			'crm_sync_enabled'    => '1',
+			'crm_feedback_api_url'=> '',
+			'crm_sync_enabled'    => '0',
 			'map_url'             => 'https://maps.app.goo.gl/CPXZLBDfWECzEXa69',
 			'balad_url'           => 'https://balad.ir/p/2ZleUxrwWwggKY',
 			'neshan_url'          => 'https://neshan.org/maps/@35.765315,51.316083,21z,0p/places/eba9d2f904d271bcbc164c128379ae38',
 			'google_maps_url'     => 'https://maps.app.goo.gl/CPXZLBDfWECzEXa69',
-			'custom_logo_url'     => '/omid/wp-content/uploads/omid-github/logo-no-bg@2x.png',
-			'hero_image_url'      => '/omid/wp-content/uploads/omid-real/hospital-exterior.jpg',
-			'showcase_lobby_url'  => '/omid/wp-content/uploads/omid-real/lobby-6.jpg',
-			'showcase_royal_url'  => '/omid/wp-content/uploads/omid-real/royal-13.jpg',
-			'showcase_nicu_url'   => '/omid/wp-content/uploads/omid-real/dept-nicu.jpg',
+			'custom_logo_url'     => content_url( '/uploads/omid-github/logo-no-bg@2x.png' ),
+			'hero_image_url'      => content_url( '/uploads/omid-real/hospital-exterior.jpg' ),
+			'showcase_lobby_url'  => content_url( '/uploads/omid-real/lobby-6.jpg' ),
+			'showcase_royal_url'  => content_url( '/uploads/omid-real/royal-13.jpg' ),
+			'showcase_nicu_url'   => content_url( '/uploads/omid-real/dept-nicu.jpg' ),
 			'source_site_url'     => 'https://omid.hospital',
 			'insurances'          => 'تامین اجتماعی، بیمه سلامت ایرانیان، نیروهای مسلح، بیمه ایران، بیمه آسیا، بیمه دانا، بیمه سامان، بیمه البرز، بیمه پاسارگاد، بیمه کوثر، بانک ملی، بانک ملت، شرکت نفت',
 			'show_bento'          => '1',
@@ -256,8 +256,10 @@ class Omid_Hospital_CMS {
 		$depts   = (int) ( wp_count_posts( 'omid_department' )->publish ?? 0 );
 		$appt_t  = $wpdb->prefix . 'omid_appointments';
 		$inq_t   = $wpdb->prefix . 'omid_inquiries';
-		$pending = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$appt_t} WHERE status = 'pending'" );
-		$new_inq = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$inq_t} WHERE status = 'new'" );
+		$has_a   = (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $appt_t ) );
+		$has_i   = (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $inq_t ) );
+		$pending = $has_a ? (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$appt_t} WHERE status = 'pending'" ) : 0;
+		$new_inq = $has_i ? (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$inq_t} WHERE status = 'new'" ) : 0;
 		?>
 		<div style="direction:rtl;font-family:'OmidSans','Vazirmatn',Tahoma,sans-serif;">
 			<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">

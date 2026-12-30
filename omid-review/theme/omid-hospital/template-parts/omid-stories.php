@@ -21,16 +21,24 @@ $omid_story_imgs = array( 'dept-icu.jpg', 'dept-nicu.jpg', 'dept-imaging.jpg', '
 			<?php foreach ( $omid_story_depts as $i => $dept ) :
 				$photo = function_exists( 'omid_get_real_post_photo' ) ? omid_get_real_post_photo( $dept->ID ) : '';
 				if ( '' === $photo ) {
-					$photo = content_url( '/uploads/omid-real/' . $omid_story_imgs[ $i % count( $omid_story_imgs ) ] );
+					$cand  = content_url( '/uploads/omid-real/' . $omid_story_imgs[ $i % count( $omid_story_imgs ) ] );
+					$photo = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve_local_media_url( $cand ) : '';
 				}
-				$short = mb_strlen( $dept->post_title, 'UTF-8' ) > 22 ? mb_substr( $dept->post_title, 0, 22, 'UTF-8' ) . '…' : $dept->post_title;
+				$ico_name = function_exists( 'omid_get_clinical_icon_name' ) ? omid_get_clinical_icon_name( $dept->post_title ) : 'building';
+				$short    = mb_strlen( $dept->post_title, 'UTF-8' ) > 22 ? mb_substr( $dept->post_title, 0, 22, 'UTF-8' ) . '…' : $dept->post_title;
 				?>
 				<button type="button" class="omid-story" data-story-open
 					data-title="<?php echo esc_attr( $dept->post_title ); ?>"
 					data-text="<?php echo esc_attr( wp_trim_words( get_the_excerpt( $dept->ID ), 28, '…' ) ); ?>"
-					data-img="<?php echo esc_url( $photo ); ?>"
+					data-img="<?php echo esc_url( $photo ?: ( function_exists( 'omid_get_logo_url' ) ? omid_get_logo_url() : '' ) ); ?>"
 					data-href="<?php echo esc_url( get_permalink( $dept->ID ) ); ?>">
-					<span class="omid-story-ring"><img src="<?php echo esc_url( $photo ); ?>" alt="" loading="lazy" /></span>
+					<span class="omid-story-ring">
+						<?php if ( '' !== $photo ) : ?>
+							<img src="<?php echo esc_url( $photo ); ?>" alt="" loading="lazy" />
+						<?php else : ?>
+							<span class="omid-story-emblem" aria-hidden="true"><?php echo function_exists( 'omid_icon' ) ? omid_icon( $ico_name, 26 ) : '🏥'; ?></span>
+						<?php endif; ?>
+					</span>
 					<span class="omid-story-label"><?php echo esc_html( $short ); ?></span>
 				</button>
 			<?php endforeach; ?>

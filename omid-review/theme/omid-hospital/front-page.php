@@ -69,84 +69,61 @@ $depts_url   = get_post_type_archive_link( 'omid_department' );
 $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 ?>
 
-<!-- 1. LOVABLE PRECISION HERO + 3D PERSPECTIVE SHOWCASE SLIDER -->
+<!-- 1. FLAGSHIP ARCHITECTURAL HERO SLIDER + FROSTED GLASS PANEL (v15.0) -->
 <?php get_template_part( 'template-parts/hero-lovable-v10' ); ?>
 
-<!-- 1b. INSTAGRAM-HIGHLIGHT STORIES (DEPARTMENTS) -->
-<?php get_template_part( 'template-parts/omid-stories' ); ?>
-
-<!-- 2. FLOATING 4-CARD QUICK SERVICES DOCK (EXACT LOVABLE GEOMETRY) -->
+<!-- 2. FLOATING 4-CARD QUICK SERVICES DOCK -->
 <div class="v10-dock-wrap">
 	<div class="v10-dock-grid">
-		<a href="#appointment" class="v10-dock-card v8-spotlight" data-open-portal-tab="book">
+		<a href="<?php echo esc_url( home_url( '/nobat/' ) ); ?>" class="v10-dock-card v8-spotlight">
 			<span class="v10-dock-ico"><?php echo omid_icon( 'calendar', 24 ); ?></span>
-			<span class="v10-dock-title">نوبت‌دهی اینترنتی</span>
-			<span class="v10-dock-sub">رزرو آنی نوبت کلینیک</span>
+			<span class="v10-dock-title">نوبت‌دهی اینترنتی شمسی</span>
+			<span class="v10-dock-sub">رزرو آنی کلینیک و لیست انتظار</span>
 		</a>
-		<a href="#appointment" class="v10-dock-card v8-spotlight" data-open-portal-tab="track">
+		<a href="<?php echo esc_url( home_url( '/patient-panel/' ) ); ?>" class="v10-dock-card v8-spotlight">
 			<span class="v10-dock-ico"><?php echo omid_icon( 'file-check', 24 ); ?></span>
-			<span class="v10-dock-title">پیگیری نوبت و رسید</span>
-			<span class="v10-dock-sub">با کد پیگیری و چاپ PDF</span>
+			<span class="v10-dock-title">پروفایل و پیگیری نوبت</span>
+			<span class="v10-dock-sub">لغو، جابه‌جایی و رسید دیجیتال</span>
 		</a>
 		<button type="button" class="v10-dock-card v8-spotlight" data-open-lab-modal>
 			<span class="v10-dock-ico"><?php echo omid_icon( 'flask', 24 ); ?></span>
 			<span class="v10-dock-title">جواب آزمایش و PACS</span>
-			<span class="v10-dock-sub">آزمایش، MRI و CT</span>
+			<span class="v10-dock-sub">مشاهده آنلاین آزمایش، MRI و CT</span>
 		</button>
 		<a href="#insurances" class="v10-dock-card v8-spotlight">
 			<span class="v10-dock-ico"><?php echo omid_icon( 'shield', 24 ); ?></span>
 			<span class="v10-dock-title">بیمه‌های طرف قرارداد</span>
-			<span class="v10-dock-sub">بیمه‌های پایه و تکمیلی</span>
+			<span class="v10-dock-sub">پذیرش الکترونیک پایه و تکمیلی</span>
 		</a>
 	</div>
 </div>
 
-<!-- 3. SINGLE ROUNDED-FULL GLASS MARQUEE -->
-<div class="v10-marquee-shell" aria-label="خدمات و افتخارات بیمارستان امید">
-	<div class="v10-marquee-track">
-		<?php
-		$marquee_items = array(
-			array( 'emergency', 'اورژانس ۲۴ ساعته' ),
-			array( 'heart', 'آنژیوگرافی و CCU قلب' ),
-			array( 'scan', 'MRI و CT اسکن' ),
-			array( 'flask', 'آزمایشگاه پیشرفته' ),
-			array( 'baby', 'NICU مجهز نوزادان' ),
-			array( 'award', 'اعتباربخشی درجه یک ملی' ),
-			array( 'shield', 'بخش رویال VIP' ),
-			array( 'activity', 'مراقبت ویژه ICU' ),
-			array( 'globe', 'واحد بیماران بین‌الملل IPD' ),
-		);
-		for ( $rep = 0; $rep < 2; $rep++ ) :
-			foreach ( $marquee_items as $mi ) : ?>
-				<span class="v10-marquee-item">
-					<?php echo omid_icon( $mi[0], 19 ); ?>
-					<span><?php echo esc_html( $mi[1] ); ?></span>
-				</span>
-			<?php endforeach;
-		endfor;
-		?>
-	</div>
-</div>
-
-<!-- 4. SMART PATIENT HUB (5-TAB CONSOLE: SYMPTOMS / SCHEDULE / CHECKLIST / FLOORS / HOURS) -->
-<?php get_template_part( 'template-parts/world-class-features' ); ?>
-
-<!-- 5. CLINICAL DEPARTMENTS & SPECIALIZED WARDS (3-COL LOVABLE CARDS) -->
-<section id="departments" class="section lux-reveal">
+<!-- 3. CLINICAL DEPARTMENTS & SPECIALIZED WARDS (INTERACTIVE CAROUSEL) -->
+<section id="departments" class="section lux-reveal" data-v15-carousel>
 	<div class="container">
 		<div class="section-head">
 			<div>
 				<span class="section-kicker">بخش‌ها و کلینیک‌ها</span>
 				<h2><?php echo esc_html( $settings['departments_count'] ); ?> بخش و کلینیک فعال</h2>
-				<p>از مراقبت‌های ویژه تا توانبخشی و جراحی‌های کم‌تهاجمی، با تیم متخصص و تجهیزات روز</p>
+				<p>از مراقبت‌های ویژه و جراحی‌های کم‌تهاجمی تا کلینیک‌های تخصصی با تجهیزات روز</p>
 			</div>
-			<a href="<?php echo esc_url( $depts_url ); ?>" class="btn btn-outline btn-sm">
-				<span>مشاهده همه <?php echo esc_html( $settings['departments_count'] ); ?> بخش و کلینیک</span>
-				<?php echo omid_icon( 'arrow-l', 15 ); ?>
-			</a>
+			<div class="v15-head-tools">
+				<div class="v15-carousel-nav">
+					<button type="button" class="v15-cbtn" data-v15-cprev aria-label="قبلی">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+					</button>
+					<button type="button" class="v15-cbtn" data-v15-cnext aria-label="بعدی">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+					</button>
+				</div>
+				<a href="<?php echo esc_url( $depts_url ); ?>" class="btn btn-outline btn-sm">
+					<span>همه <?php echo esc_html( $settings['departments_count'] ); ?> بخش</span>
+					<?php echo omid_icon( 'arrow-l', 15 ); ?>
+				</a>
+			</div>
 		</div>
 
-		<div class="v6-dept-grid">
+		<div class="v15-carousel-track v15-dept-track" data-v15-track>
 			<?php foreach ( array_slice( $departments, 0, 9 ) as $dept ) :
 				$ico_name  = omid_get_clinical_icon_name( $dept->post_title );
 				$organ_key = function_exists( 'omid_get_organ_key_for_title' ) ? omid_get_organ_key_for_title( $dept->post_title ) : 'heart';
@@ -154,7 +131,7 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 				$phone     = get_post_meta( $dept->ID, '_omid_dept_phone', true );
 				$photo     = omid_get_real_post_photo( $dept->ID );
 				?>
-				<article class="v6-dept-card v8-spotlight">
+				<article class="v6-dept-card v15-slide-item v8-spotlight">
 					<?php if ( '' !== $photo ) : ?>
 						<a href="<?php echo esc_url( get_permalink( $dept->ID ) ); ?>" class="v6-dept-img-wrap">
 							<img src="<?php echo esc_url( $photo ); ?>" alt="<?php echo esc_attr( $dept->post_title ); ?>" loading="lazy" />
@@ -164,14 +141,8 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 						</a>
 					<?php else : ?>
 						<a href="<?php echo esc_url( get_permalink( $dept->ID ) ); ?>" class="v6-dept-icon-stage">
-							<span class="v8-stage-ecg" aria-hidden="true">
-								<svg viewBox="0 0 420 50" preserveAspectRatio="none" fill="none">
-									<path d="M0 26 H125 L138 26 L148 10 L160 42 L172 6 L184 36 L195 26 H420" stroke="rgba(242,210,139,0.22)" stroke-width="1.5"/>
-									<path class="v8-ecg-glow-path" d="M0 26 H125 L138 26 L148 10 L160 42 L172 6 L184 36 L195 26 H420" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
-								</svg>
-							</span>
 							<span class="omid-dept-organ-stage" aria-hidden="true">
-								<?php echo function_exists( 'omid_render_organ_svg' ) ? omid_render_organ_svg( $organ_key, 72 ) : omid_icon( $ico_name, 38 ); ?>
+								<?php echo function_exists( 'omid_render_organ_svg' ) ? omid_render_organ_svg( $organ_key, 64 ) : omid_icon( $ico_name, 34 ); ?>
 							</span>
 							<?php if ( $floor ) : ?>
 								<span class="v6-dept-floor-pill"><?php echo esc_html( $floor ); ?></span>
@@ -182,7 +153,7 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 					<div class="v6-dept-body">
 						<h3 style="display:flex;align-items:center;gap:10px;">
 							<span class="omid-dept-organ-wrap" aria-hidden="true">
-								<?php echo function_exists( 'omid_render_organ_svg' ) ? omid_render_organ_svg( $organ_key, 40 ) : omid_icon( $ico_name, 19 ); ?>
+								<?php echo function_exists( 'omid_render_organ_svg' ) ? omid_render_organ_svg( $organ_key, 36 ) : omid_icon( $ico_name, 18 ); ?>
 							</span>
 							<a href="<?php echo esc_url( get_permalink( $dept->ID ) ); ?>" style="color:inherit;"><?php echo esc_html( $dept->post_title ); ?></a>
 						</h3>
@@ -199,26 +170,36 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 	</div>
 </section>
 
-<!-- 6. DOCTORS DIRECTORY (LOVABLE EDITORIAL SQUARE-PORTRAIT CARDS) -->
-<section id="doctors" class="section lux-reveal">
+<!-- 4. DOCTORS DIRECTORY (INTERACTIVE SLIDER CAROUSEL) -->
+<section id="doctors" class="section lux-reveal" data-v15-carousel>
 	<div class="container">
 		<div class="section-head">
 			<div>
-				<span class="section-kicker">پزشکان</span>
-				<h2>تیم پزشکی بیمارستان امید</h2>
-				<p>جستجو بر اساس نام یا تخصص و ثبت مستقیم نوبت ویزیت از میان <?php echo esc_html( $settings['doctors_count'] ); ?> پزشک متخصص</p>
+				<span class="section-kicker">تیم پزشکی</span>
+				<h2>پزشکان متخصص و فوق‌تخصص امید</h2>
+				<p>انتخاب تخصص و رزرو آنلاین نوبت از میان <?php echo esc_html( $settings['doctors_count'] ); ?> پزشک فعال</p>
 			</div>
-			<a href="<?php echo esc_url( $doctors_url ); ?>" class="btn btn-outline btn-sm">
-				<span>همه <?php echo esc_html( $settings['doctors_count'] ); ?> پزشک بیمارستان</span>
-				<?php echo omid_icon( 'arrow-l', 15 ); ?>
-			</a>
+			<div class="v15-head-tools">
+				<div class="v15-carousel-nav">
+					<button type="button" class="v15-cbtn" data-v15-cprev aria-label="قبلی">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+					</button>
+					<button type="button" class="v15-cbtn" data-v15-cnext aria-label="بعدی">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+					</button>
+				</div>
+				<a href="<?php echo esc_url( $doctors_url ); ?>" class="btn btn-outline btn-sm">
+					<span>همه <?php echo esc_html( $settings['doctors_count'] ); ?> پزشک</span>
+					<?php echo omid_icon( 'arrow-l', 15 ); ?>
+				</a>
+			</div>
 		</div>
 
 		<div class="filter-bar">
 			<div id="omid-doc-filters" class="filter-pills">
 				<button type="button" class="pill-btn active" data-filter="all">همه تخصص‌ها</button>
 				<?php if ( ! is_wp_error( $spec_terms ) && ! empty( $spec_terms ) ) : ?>
-					<?php foreach ( array_slice( $spec_terms, 0, 8 ) as $sp ) : ?>
+					<?php foreach ( array_slice( $spec_terms, 0, 7 ) as $sp ) : ?>
 						<button type="button" class="pill-btn" data-filter="<?php echo esc_attr( $sp->slug ); ?>"><?php echo esc_html( $sp->name ); ?></button>
 					<?php endforeach; ?>
 				<?php endif; ?>
@@ -236,7 +217,7 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 			<button type="button" id="omid-doc-reset" class="btn btn-outline btn-sm" style="display:none;">پاک کردن فیلترها</button>
 		</div>
 
-		<div id="omid-home-doc-grid" class="v10-doc-grid">
+		<div id="omid-home-doc-grid" class="v15-carousel-track v15-doc-track" data-v15-track>
 			<?php foreach ( $featured_doctors as $doc ) :
 				$degree    = get_post_meta( $doc->ID, '_omid_degree', true );
 				$code      = get_post_meta( $doc->ID, '_omid_medical_code', true );
@@ -498,13 +479,7 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 	</div>
 </section>
 
-<!-- 8b. ONLINE VISIT (VIDEO / AUDIO / CHAT) + VIRTUAL TOUR STRIP -->
-<?php get_template_part( 'template-parts/omid-online-visit' ); ?>
-
-<!-- 9. MOHEB-INSPIRED ADMISSION JOURNEY, AMENITIES, WHY OMID & 5-STAR SURVEY -->
-<?php get_template_part( 'template-parts/moheb-inspired-sections' ); ?>
-
-<!-- 10. BENTO ARCHITECTURAL SPACES (FLOATING GLASS CAPTIONS — LOVABLE SIGNATURE) -->
+<!-- 8. ARCHITECTURAL SPACES (REAL DAYLIGHT PHOTOGRAPHY + FROSTED GLASS CAPTIONS) -->
 <?php if ( '0' !== (string) ( $settings['show_bento'] ?? '1' ) ) : ?>
 <section id="omid-experience" class="section lux-reveal">
 	<div class="container">
@@ -520,35 +495,56 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 			</a>
 		</div>
 
+		<?php
+		$bento_tiles = array(
+			array(
+				'href'  => home_url( '/departments/royal-ward/' ),
+				'cls'   => 'is-big',
+				'key'   => 'royal',
+				'img'   => '/wp-content/uploads/omid-real/royal-14.jpg',
+				'title' => 'بخش رویال VIP',
+				'sub'   => 'سوئیت‌های اختصاصی با آرامش هتلی و پرستاری اختصاصی',
+			),
+			array(
+				'href'  => home_url( '/about/' ),
+				'cls'   => '',
+				'key'   => 'atrium',
+				'img'   => '/wp-content/uploads/omid-real/lobby-1.jpg',
+				'title' => 'لابی و پذیرش هوشمند',
+				'sub'   => 'فضایی روشن، آفتاب‌گیر و راهنمای پذیرش الکترونیک',
+			),
+			array(
+				'href'  => $depts_url,
+				'cls'   => '',
+				'key'   => 'clinic',
+				'img'   => '/wp-content/uploads/omid-real/dept-icu.jpg',
+				'title' => 'کلینیک‌های تخصصی و ویژه',
+				'sub'   => 'اتاق‌های مشاوره مدرن، پایش شبانه‌روزی و تیم متخصص',
+			),
+			array(
+				'href'  => $depts_url,
+				'cls'   => 'is-wide',
+				'key'   => 'imaging',
+				'img'   => '/wp-content/uploads/omid-real/dept-imaging.jpg',
+				'title' => 'تصویربرداری MRI و CT',
+				'sub'   => 'تشخیص دقیق و سریع با دسترسی آنلاین تصاویر PACS',
+			),
+		);
+		?>
 		<div class="v10-bento-grid">
-			<a href="<?php echo esc_url( home_url( '/departments/royal-ward/' ) ); ?>" class="v10-bento-tile is-big">
-				<img src="/wp-content/uploads/omid-real/royal-14.jpg" alt="بخش رویال VIP" loading="lazy" />
-				<div class="v10-bento-cap">
-					<strong>بخش رویال VIP</strong>
-					<span>سوئیت‌های اختصاصی با آرامش هتلی در طبقه چهارم</span>
-				</div>
-			</a>
-			<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="v10-bento-tile">
-				<img src="/wp-content/uploads/omid-real/lobby-1.jpg" alt="لابی و پذیرش" loading="lazy" />
-				<div class="v10-bento-cap">
-					<strong>لابی و پذیرش</strong>
-					<span>فضایی روشن و آرام</span>
-				</div>
-			</a>
-			<a href="<?php echo esc_url( $depts_url ); ?>" class="v10-bento-tile">
-				<img src="/wp-content/uploads/omid-real/dept-icu.jpg" alt="مراقبت‌های ویژه ICU" loading="lazy" />
-				<div class="v10-bento-cap">
-					<strong>مراقبت‌های ویژه ICU</strong>
-					<span>پایش مرکزی شبانه‌روزی</span>
-				</div>
-			</a>
-			<a href="<?php echo esc_url( $depts_url ); ?>" class="v10-bento-tile is-wide">
-				<img src="/wp-content/uploads/omid-real/dept-imaging.jpg" alt="تصویربرداری MRI و CT" loading="lazy" />
-				<div class="v10-bento-cap">
-					<strong>تصویربرداری MRI و CT</strong>
-					<span>تشخیص دقیق و سریع با دسترسی آنلاین PACS</span>
-				</div>
-			</a>
+			<?php foreach ( $bento_tiles as $tile ) :
+				$tile_img = function_exists( 'omid_get_showcase_photo' ) ? omid_get_showcase_photo( $tile['key'], $tile['img'] ) : '';
+				?>
+				<a href="<?php echo esc_url( $tile['href'] ); ?>" class="v10-bento-tile <?php echo esc_attr( $tile['cls'] ); ?>">
+					<?php if ( '' !== $tile_img ) : ?>
+						<img src="<?php echo esc_url( $tile_img ); ?>" alt="<?php echo esc_attr( $tile['title'] ); ?>" loading="lazy" />
+					<?php endif; ?>
+					<div class="v10-bento-cap">
+						<strong><?php echo esc_html( $tile['title'] ); ?></strong>
+						<span><?php echo esc_html( $tile['sub'] ); ?></span>
+					</div>
+				</a>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
@@ -584,12 +580,23 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 
 <!-- 12. ACCREDITATION & CLINICAL QUALITY (EXACT LOVABLE FRAMED CERTIFICATE) -->
 <?php if ( '0' !== (string) ( $settings['show_accreditation'] ?? '1' ) ) : ?>
+<?php $cert_img = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve_local_media_url( '/wp-content/uploads/omid-real/cert-accreditation.jpeg' ) : ''; ?>
 <section id="accreditation" class="section lux-reveal">
 	<div class="container">
 		<div class="v10-accred-card v8-spotlight">
-			<a href="/wp-content/uploads/omid-real/cert-accreditation.jpeg" data-omid-lightbox>
-				<img src="/wp-content/uploads/omid-real/cert-accreditation.jpeg" alt="گواهی اعتباربخشی ملی بیمارستان امید" class="v10-accred-cert" loading="lazy" />
-			</a>
+			<?php if ( '' !== $cert_img ) : ?>
+				<a href="<?php echo esc_url( $cert_img ); ?>" data-omid-lightbox>
+					<img src="<?php echo esc_url( $cert_img ); ?>" alt="گواهی اعتباربخشی ملی بیمارستان امید" class="v10-accred-cert" loading="lazy" />
+				</a>
+			<?php else : ?>
+				<div class="v14-cert-fallback" aria-label="گواهی اعتباربخشی ملی درجه یک وزارت بهداشت">
+					<div class="v14-cert-seal"><?php echo omid_icon( 'award', 34 ); ?></div>
+					<span class="v14-cert-tag">وزارت بهداشت، درمان و آموزش پزشکی</span>
+					<strong>گواهی اعتباربخشی <?php echo esc_html( $settings['accreditation_grade'] ); ?></strong>
+					<div class="v14-cert-score"><?php echo esc_html( $acc_stats['avg_score'] ); ?>% <span>انطباق سنجه‌های ایمنی</span></div>
+					<small>دوره <?php echo esc_html( $settings['accreditation_year'] ); ?> · بیمارستان تخصصی و فوق‌تخصصی امید</small>
+				</div>
+			<?php endif; ?>
 			<div>
 				<span class="section-kicker">کیفیت و ایمنی بیمار — دوره <?php echo esc_html( $settings['accreditation_year'] ); ?></span>
 				<h2 style="margin:0 0 12px;font-size:clamp(24px,2.8vw,34px);font-weight:900;">گواهی اعتباربخشی <?php echo esc_html( $settings['accreditation_grade'] ); ?> وزارت بهداشت</h2>
@@ -611,6 +618,7 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 
 <!-- 13. HOSPITAL NEWS & PATIENT EDUCATION -->
 <?php if ( ! empty( $news ) ) : ?>
+<?php $news_fallback_img = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve_local_media_url( content_url( '/uploads/omid-real/lobby-5.jpg' ) ) : ''; ?>
 <section id="news" class="section lux-reveal">
 	<div class="container">
 		<div class="section-head">
@@ -632,15 +640,19 @@ $doctors_url = get_post_type_archive_link( 'omid_doctor' );
 		<div class="v6-dept-grid">
 			<?php foreach ( $news as $n ) :
 				$n_photo = omid_get_real_post_photo( $n->ID, 'medium_large' );
+				$n_src   = '' !== $n_photo ? $n_photo : $news_fallback_img;
 				?>
 				<article class="v6-dept-card v8-spotlight">
 					<a href="<?php echo esc_url( get_permalink( $n->ID ) ); ?>" class="v6-dept-img-wrap" style="height:200px;">
-						<?php if ( '' !== $n_photo ) : ?>
-							<img src="<?php echo esc_url( $n_photo ); ?>" alt="<?php echo esc_attr( $n->post_title ); ?>" loading="lazy" />
+						<?php if ( '' !== $n_src ) : ?>
+							<img src="<?php echo esc_url( $n_src ); ?>" alt="<?php echo esc_attr( $n->post_title ); ?>" loading="lazy" />
 						<?php else : ?>
-							<img src="<?php echo esc_url( content_url( '/uploads/omid-real/lobby-5.jpg' ) ); ?>" alt="<?php echo esc_attr( $n->post_title ); ?>" loading="lazy" />
+							<div class="v14-news-fallback" aria-hidden="true">
+								<span class="v14-news-fallback-ico"><?php echo omid_icon( 'stethoscope', 28 ); ?></span>
+								<small>آموزش سلامت · بیمارستان امید</small>
+							</div>
 						<?php endif; ?>
-						<span class="v6-dept-floor-pill"><?php echo omid_icon( 'calendar', 12 ); ?> <?php echo esc_html( get_the_date( 'Y/m/d', $n->ID ) ); ?></span>
+						<span class="v6-dept-floor-pill"><?php echo omid_icon( 'calendar', 12 ); ?> <?php echo esc_html( omid_jalali_post_date( $n->ID ) ); ?></span>
 					</a>
 					<div class="v6-dept-body">
 						<h3><a href="<?php echo esc_url( get_permalink( $n->ID ) ); ?>" style="color:inherit;"><?php echo esc_html( $n->post_title ); ?></a></h3>

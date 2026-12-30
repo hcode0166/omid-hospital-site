@@ -1,0 +1,668 @@
+/**
+ * Omid Hospital — Flagship v15.0 Luminous Architectural Glass System
+ * Real full-bleed daylight photography + deep frosted glassmorphism + subtle 3D elevation + editorial pacing
+ */
+
+:root {
+	--v15-canvas: #f8fafb;
+	--v15-canvas-alt: #f0f5f8;
+	--v15-ink: #0c233c;
+	--v15-muted: #526980;
+	--v15-teal: #0b7b92;
+	--v15-ocean: #0e527c;
+	--v15-gold: #b8893c;
+	--v15-gold-soft: #d6ab5e;
+	--v15-glass-bg: rgba(255, 255, 255, 0.74);
+	--v15-glass-strong: rgba(255, 255, 255, 0.88);
+	--v15-glass-border: rgba(255, 255, 255, 0.76);
+	--v15-glass-hairline: rgba(12, 35, 60, 0.08);
+	--v15-shadow-lg: 0 28px 64px -26px rgba(12, 35, 60, 0.24), 0 4px 16px -6px rgba(12, 35, 60, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+	--v15-shadow-md: 0 18px 42px -22px rgba(12, 35, 60, 0.16), 0 2px 8px rgba(12, 35, 60, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+	--v15-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+	background: linear-gradient(180deg, var(--v15-canvas) 0%, var(--v15-canvas-alt) 52%, var(--v15-canvas) 100%) !important;
+	color: var(--v15-ink);
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+/* 1. Floating Frosted-Glass Navbar (Zero Search, Zero Language Switcher) */
+.site-header {
+	background: rgba(255, 255, 255, 0.82) !important;
+	backdrop-filter: blur(22px) saturate(180%) !important;
+	-webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+	border-bottom: 1px solid rgba(12, 35, 60, 0.07) !important;
+	box-shadow: 0 10px 30px -22px rgba(12, 35, 60, 0.2) !important;
+}
+.site-header .nav-links a {
+	color: var(--v15-ink) !important;
+	font-weight: 700 !important;
+	font-size: 13.8px !important;
+	padding: 8px 13px !important;
+	border-radius: 12px !important;
+	transition: background 0.2s var(--v15-ease), color 0.2s var(--v15-ease);
+}
+.site-header .nav-links a:hover,
+.site-header .nav-links a.active {
+	background: rgba(11, 123, 146, 0.09) !important;
+	color: var(--v15-teal) !important;
+}
+.site-header .brand-mark {
+	background: #ffffff !important;
+	border: 1px solid rgba(12, 35, 60, 0.08) !important;
+	box-shadow: 0 8px 20px -12px rgba(12, 35, 60, 0.22) !important;
+}
+
+/* 2. Full-Bleed Architectural Photography Hero Slider (v15.0) */
+.v15-hero {
+	position: relative;
+	min-height: 670px;
+	display: flex;
+	align-items: center;
+	padding: 46px 0 38px;
+	overflow: hidden;
+	isolation: isolate;
+	background: #e9f0f4;
+}
+.v15-hero-media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+.v15-hero-slide {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transform: scale(1.045);
+	transition: opacity 1s var(--v15-ease), transform 6.8s ease-out;
+	pointer-events: none;
+}
+.v15-hero-slide.is-active {
+	opacity: 1;
+	transform: scale(1);
+}
+.v15-hero-slide img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.v15-hero-scrim {
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(95deg, rgba(248, 250, 251, 0.14) 0%, rgba(12, 35, 60, 0.18) 48%, rgba(248, 250, 251, 0.36) 100%),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 35, 60, 0.08) 65%, rgba(248, 250, 251, 0.85) 100%);
+}
+.v15-hero-inner {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+}
+.v15-hero-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	gap: 28px;
+	align-items: end;
+}
+
+/* Primary Translucent Frosted-Glass Editorial Card */
+.v15-glass-editorial {
+	background: var(--v15-glass-bg);
+	backdrop-filter: blur(26px) saturate(185%);
+	-webkit-backdrop-filter: blur(26px) saturate(185%);
+	border: 1px solid var(--v15-glass-border);
+	border-radius: 30px;
+	padding: clamp(26px, 3.4vw, 42px);
+	box-shadow: var(--v15-shadow-lg);
+}
+.v15-eyebrow-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 12.6px;
+	font-weight: 800;
+	color: var(--v15-teal);
+	letter-spacing: -0.01em;
+	padding-bottom: 14px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid rgba(12, 35, 60, 0.09);
+}
+.v15-sep { color: rgba(12, 35, 60, 0.28); }
+.v15-em-inline {
+	color: var(--v15-ink);
+	text-decoration: none;
+	font-weight: 700;
+}
+.v15-em-inline b { color: #b91c1c; font-weight: 900; }
+
+.v15-hero-h1 {
+	margin: 0 0 14px;
+	font-size: clamp(28px, 3.4vw, 46px);
+	font-weight: 900;
+	line-height: 1.24;
+	letter-spacing: -0.02em;
+	color: var(--v15-ink);
+}
+.v15-hero-subaccent {
+	display: block;
+	margin-top: 6px;
+	color: var(--v15-teal);
+	font-size: 0.78em;
+	font-weight: 800;
+}
+.v15-hero-lead {
+	margin: 0 0 24px;
+	font-size: 15px;
+	line-height: 1.9;
+	color: #31485f;
+	max-width: 56ch;
+}
+.v15-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+.v15-btn-primary,
+.v15-btn-glass,
+.v15-btn-gold {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 22px;
+	border-radius: 15px;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 800;
+	text-decoration: none;
+	cursor: pointer;
+	border: 0;
+	transition: transform 0.22s var(--v15-ease), box-shadow 0.22s var(--v15-ease), filter 0.22s ease;
+}
+.v15-btn-primary {
+	background: linear-gradient(135deg, #0b7b92 0%, #0e527c 100%);
+	color: #ffffff;
+	box-shadow: 0 16px 30px -14px rgba(11, 123, 146, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.v15-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); color: #fff; }
+.v15-btn-glass {
+	background: rgba(255, 255, 255, 0.82);
+	color: var(--v15-ink);
+	border: 1px solid rgba(12, 35, 60, 0.14);
+	box-shadow: 0 10px 24px -16px rgba(12, 35, 60, 0.22);
+}
+.v15-btn-glass:hover { transform: translateY(-2px); background: #ffffff; color: var(--v15-ink); }
+.v15-btn-gold {
+	background: linear-gradient(135deg, #d6ab5e 0%, #b8893c 100%);
+	color: #0c233c;
+	width: 100%;
+	box-shadow: 0 16px 28px -14px rgba(184, 137, 60, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.v15-btn-gold:hover { transform: translateY(-2px); filter: brightness(1.03); }
+
+.v15-hero-metrics {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+.v15-metric {
+	padding: 12px 14px;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.72);
+	border: 1px solid rgba(255, 255, 255, 0.88);
+	box-shadow: inset 0 1px 0 #ffffff;
+}
+.v15-metric strong {
+	display: block;
+	font-size: 21px;
+	font-weight: 900;
+	color: var(--v15-ink);
+	line-height: 1.2;
+}
+.v15-metric span {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--v15-muted);
+}
+
+/* Floating Frosted-Glass Slide Story Card */
+.v15-slide-deck {
+	display: flex;
+	justify-content: flex-end;
+}
+.v15-slide-card {
+	width: 100%;
+	max-width: 430px;
+	background: rgba(255, 255, 255, 0.72);
+	backdrop-filter: blur(26px) saturate(185%);
+	-webkit-backdrop-filter: blur(26px) saturate(185%);
+	border: 1px solid rgba(255, 255, 255, 0.82);
+	border-radius: 26px;
+	padding: 20px 22px;
+	box-shadow: var(--v15-shadow-lg);
+}
+.v15-slide-card-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+.v15-slide-tag {
+	font-size: 11.8px;
+	font-weight: 800;
+	color: var(--v15-teal);
+}
+.v15-slide-counter {
+	font-size: 12px;
+	font-weight: 800;
+	color: var(--v15-muted);
+	font-variant-numeric: tabular-nums;
+}
+.v15-slide-title {
+	display: block;
+	font-size: 17px;
+	font-weight: 900;
+	color: var(--v15-ink);
+	margin-bottom: 6px;
+}
+.v15-slide-sub {
+	margin: 0 0 14px;
+	font-size: 13px;
+	line-height: 1.78;
+	color: #3a526a;
+}
+.v15-slide-progress {
+	height: 3px;
+	border-radius: 999px;
+	background: rgba(12, 35, 60, 0.12);
+	overflow: hidden;
+	margin-bottom: 14px;
+}
+.v15-slide-progress span {
+	display: block;
+	height: 100%;
+	width: 100%;
+	background: linear-gradient(90deg, var(--v15-teal), var(--v15-gold));
+	transform-origin: right center;
+	transform: scaleX(0);
+}
+.v15-slide-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+.v15-slide-thumbs {
+	display: flex;
+	gap: 7px;
+}
+.v15-thumb-btn {
+	width: 52px;
+	height: 36px;
+	padding: 0;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 2px solid rgba(255, 255, 255, 0.85);
+	background: #dce7ee;
+	cursor: pointer;
+	opacity: 0.65;
+	transition: opacity 0.2s ease, transform 0.2s var(--v15-ease), border-color 0.2s ease;
+}
+.v15-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v15-thumb-btn.is-active,
+.v15-thumb-btn:hover {
+	opacity: 1;
+	border-color: var(--v15-teal);
+	transform: translateY(-2px);
+}
+.v15-slide-arrows {
+	display: flex;
+	gap: 6px;
+}
+.v15-arrow-btn,
+.v15-cbtn {
+	width: 38px;
+	height: 38px;
+	border-radius: 12px;
+	border: 1px solid rgba(12, 35, 60, 0.12);
+	background: rgba(255, 255, 255, 0.9);
+	color: var(--v15-ink);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 8px 18px -12px rgba(12, 35, 60, 0.35);
+	transition: transform 0.18s var(--v15-ease), background 0.18s ease, color 0.18s ease;
+}
+.v15-arrow-btn:hover,
+.v15-cbtn:hover {
+	background: var(--v15-teal);
+	border-color: var(--v15-teal);
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+/* Floating Frosted-Glass Quick-Book Bar */
+.v15-quick-bar {
+	margin-top: 24px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(220px, 0.85fr);
+	gap: 14px;
+	align-items: end;
+	padding: 18px 22px;
+	border-radius: 24px;
+	background: rgba(255, 255, 255, 0.84);
+	backdrop-filter: blur(26px) saturate(185%);
+	-webkit-backdrop-filter: blur(26px) saturate(185%);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	box-shadow: var(--v15-shadow-lg);
+}
+.v15-qb-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+.v15-qb-field label {
+	font-size: 12px;
+	font-weight: 800;
+	color: var(--v15-muted);
+}
+.v15-qb-field select {
+	width: 100%;
+	min-height: 46px;
+	padding: 0 14px;
+	border-radius: 14px;
+	border: 1px solid rgba(12, 35, 60, 0.14);
+	background: rgba(255, 255, 255, 0.96);
+	color: var(--v15-ink);
+	font: inherit;
+	font-size: 13.8px;
+	font-weight: 700;
+}
+.v15-qb-field select:focus {
+	outline: none;
+	border-color: var(--v15-teal);
+	box-shadow: 0 0 0 3px rgba(11, 123, 146, 0.15);
+}
+
+/* 3. Interactive Horizontal Carousels (Departments & Doctors) */
+.v15-head-tools {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.v15-carousel-nav {
+	display: inline-flex;
+	gap: 6px;
+}
+.v15-carousel-track {
+	display: flex !important;
+	gap: 18px !important;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	-webkit-overflow-scrolling: touch;
+	padding: 6px 4px 18px;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(11, 123, 146, 0.35) transparent;
+}
+.v15-dept-track > .v6-dept-card {
+	flex: 0 0 min(335px, 84vw);
+	scroll-snap-align: start;
+}
+.v15-doc-track > .v10-doc-card {
+	flex: 0 0 min(286px, 80vw);
+	scroll-snap-align: start;
+}
+
+/* 4. Elevated Frosted-Glass Surfaces Across All Sections */
+.v10-dock-wrap {
+	margin-top: 26px !important;
+	position: relative;
+	z-index: 5;
+}
+.v10-dock-card,
+.v6-dept-card,
+.v10-doc-card,
+.v10-diag-card,
+.v10-accred-card,
+.v10-booking-card {
+	background: var(--v15-glass-strong) !important;
+	backdrop-filter: blur(18px) saturate(155%) !important;
+	-webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+	border: 1px solid rgba(12, 35, 60, 0.08) !important;
+	box-shadow: var(--v15-shadow-md) !important;
+	border-radius: 24px !important;
+	transition: transform 0.28s var(--v15-ease), box-shadow 0.28s var(--v15-ease), border-color 0.25s ease !important;
+}
+.v10-dock-card:hover,
+.v6-dept-card:hover,
+.v10-doc-card:hover,
+.v10-diag-card:hover {
+	transform: translateY(-5px) !important;
+	border-color: rgba(11, 123, 146, 0.28) !important;
+	box-shadow: 0 26px 52px -24px rgba(12, 35, 60, 0.24), inset 0 1px 0 #ffffff !important;
+}
+.v10-dock-ico {
+	background: linear-gradient(135deg, #0b7b92 0%, #0e527c 100%) !important;
+	color: #ffffff !important;
+	box-shadow: 0 12px 24px -10px rgba(11, 123, 146, 0.5) !important;
+}
+
+/* Section Rhythm & Editorial Spacing */
+.section {
+	padding: clamp(54px, 6.2vw, 84px) 0 !important;
+}
+.section-kicker {
+	display: inline-block !important;
+	padding: 0 0 6px !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-bottom: 2px solid var(--v15-gold) !important;
+	border-radius: 0 !important;
+	color: var(--v15-teal) !important;
+	font-size: 12px !important;
+	font-weight: 800 !important;
+	margin-bottom: 10px !important;
+}
+.section-head h2 {
+	color: var(--v15-ink) !important;
+	font-weight: 900 !important;
+	letter-spacing: -0.02em;
+}
+.section-head p {
+	color: var(--v15-muted) !important;
+}
+
+/* 5. Architectural Spaces Bento (Real Sunlit Photography + Floating Frosted Captions) */
+.v10-bento-tile {
+	position: relative;
+	border-radius: 26px !important;
+	overflow: hidden !important;
+	border: 1px solid rgba(255, 255, 255, 0.85) !important;
+	box-shadow: var(--v15-shadow-lg) !important;
+	min-height: 270px;
+}
+.v10-bento-tile img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.7s var(--v15-ease);
+}
+.v10-bento-tile:hover img {
+	transform: scale(1.05);
+}
+.v10-bento-tile .v10-bento-cap {
+	position: absolute !important;
+	right: 16px !important;
+	left: 16px !important;
+	bottom: 16px !important;
+	top: auto !important;
+	background: rgba(255, 255, 255, 0.78) !important;
+	backdrop-filter: blur(22px) saturate(185%) !important;
+	-webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+	border: 1px solid rgba(255, 255, 255, 0.88) !important;
+	border-radius: 18px !important;
+	padding: 14px 16px !important;
+	color: var(--v15-ink) !important;
+	box-shadow: 0 14px 32px -18px rgba(12, 35, 60, 0.32) !important;
+}
+.v10-bento-tile .v10-bento-cap strong {
+	display: block;
+	color: var(--v15-ink) !important;
+	font-size: 16px !important;
+	font-weight: 900 !important;
+}
+.v10-bento-tile .v10-bento-cap span {
+	display: block;
+	margin-top: 3px;
+	color: #3a526a !important;
+	font-size: 12.8px !important;
+}
+
+/* Accreditation Framed Card & News Fallback */
+.v14-cert-fallback {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 8px;
+	padding: 28px 22px;
+	min-height: 240px;
+	border-radius: 22px;
+	background:
+		radial-gradient(circle at 50% 0%, rgba(184, 137, 60, 0.16), transparent 62%),
+		linear-gradient(155deg, #ffffff 0%, #f3f8fb 100%);
+	border: 1px solid rgba(184, 137, 60, 0.34);
+	box-shadow: var(--v15-shadow-md);
+	color: var(--v15-ink);
+}
+.v14-cert-seal {
+	width: 64px;
+	height: 64px;
+	border-radius: 20px;
+	background: linear-gradient(135deg, #d6ab5e 0%, #b8893c 100%);
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 12px 24px -10px rgba(184, 137, 60, 0.55);
+}
+.v14-cert-tag { font-size: 11.5px; font-weight: 800; color: var(--v15-teal); }
+.v14-cert-fallback strong { font-size: 17px; font-weight: 900; color: var(--v15-ink); }
+.v14-cert-score {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: rgba(13, 138, 122, 0.1);
+	color: #065f46;
+	font-size: 16px;
+	font-weight: 900;
+}
+.v14-cert-score span { font-size: 11.5px; font-weight: 700; }
+.v14-cert-fallback small { color: var(--v15-muted); font-size: 11.5px; }
+
+.v14-news-fallback {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	background: linear-gradient(145deg, #f3fafd 0%, #e4f2f8 100%);
+	color: var(--v15-ink);
+}
+.v14-news-fallback-ico {
+	width: 54px;
+	height: 54px;
+	border-radius: 16px;
+	background: linear-gradient(135deg, #0b7b92, #0e527c);
+	color: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.v14-news-fallback small { font-size: 12px; font-weight: 800; color: var(--v15-teal); }
+
+/* Inner App Layout Containment (Zero Mobile Overflow) */
+.lux-article-layout,
+.lux-glass-article,
+.lux-article-prose {
+	min-width: 0;
+	max-width: 100%;
+}
+
+/* Pre-Footer */
+.v10-prefooter-box {
+	background: linear-gradient(135deg, #0c233c 0%, #0e476e 55%, #0b7b92 100%) !important;
+	border-radius: 28px !important;
+}
+
+/* Responsive (Tablet & Mobile 390px) */
+@media (max-width: 1024px) {
+	.v15-hero-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+	}
+	.v15-slide-deck {
+		justify-content: stretch;
+	}
+	.v15-slide-card {
+		max-width: 100%;
+	}
+	.v15-quick-bar {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.v15-qb-cta {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 768px) {
+	.v15-hero {
+		min-height: auto;
+		padding: 24px 0 28px;
+	}
+	.v15-glass-editorial {
+		padding: 22px 18px;
+		border-radius: 22px;
+	}
+	.v15-hero-h1 {
+		font-size: clamp(23px, 6.4vw, 30px);
+	}
+	.v15-hero-metrics {
+		gap: 8px;
+	}
+	.v15-metric {
+		padding: 10px 8px;
+		text-align: center;
+	}
+	.v15-metric strong { font-size: 18px; }
+	.v15-quick-bar {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 16px;
+		border-radius: 20px;
+	}
+	.v15-thumb-btn {
+		width: 44px;
+		height: 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.v15-hero-slide, .v10-dock-card, .v6-dept-card, .v10-doc-card, .v10-bento-tile img {
+		transition: none !important;
+		transform: none !important;
+	}
+}

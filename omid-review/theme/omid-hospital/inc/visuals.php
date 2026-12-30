@@ -8,11 +8,28 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Uses real local/uploaded photography when available; returns empty string otherwise
  * so templates render refined clinical cards/monograms instead of cartoon illustrations.
  */
+function omid_resolve_local_media_url( $url ) {
+	$url = trim( (string) $url );
+	if ( '' === $url ) {
+		return '';
+	}
+	$url = preg_replace( '#^/omid(?=/wp-content/)#', '', $url );
+	if ( preg_match( '#/wp-content/uploads/(.+)$#', $url, $m ) ) {
+		$disk = WP_CONTENT_DIR . '/uploads/' . $m[1];
+		if ( ! file_exists( $disk ) ) {
+			return '';
+		}
+	}
+	return $url;
+}
+
 function omid_get_logo_url() {
 	$settings = omid_get_settings();
 	if ( ! empty( $settings['custom_logo_url'] ) && false === stripos( $settings['custom_logo_url'], 'omid.hospital' ) && false === stripos( $settings['custom_logo_url'], 'logo-placeholder' ) ) {
-		// Old installs stored /omid/wp-content/... paths; normalise to site root.
-		return preg_replace( '#^/omid(?=/wp-content/)#', '', $settings['custom_logo_url'] );
+		$resolved = omid_resolve_local_media_url( $settings['custom_logo_url'] );
+		if ( '' !== $resolved ) {
+			return $resolved;
+		}
 	}
 	return get_template_directory_uri() . '/assets/img/omid-hospital-logo.svg';
 }
@@ -21,12 +38,41 @@ function omid_get_favicon_url() {
 	return get_template_directory_uri() . '/assets/img/omid-hospital-favicon.svg';
 }
 
+function omid_get_showcase_photo( $key, $preferred_upload = '' ) {
+	if ( '' !== $preferred_upload ) {
+		$resolved = omid_resolve_local_media_url( $preferred_upload );
+		if ( '' !== $resolved ) {
+			return $resolved;
+		}
+	}
+	$map = array(
+		'atrium'   => 'atrium-lobby.jpg',
+		'lobby'    => 'atrium-lobby.jpg',
+		'royal'    => 'royal-vip.jpg',
+		'vip'      => 'royal-vip.jpg',
+		'imaging'  => 'imaging-mri.jpg',
+		'mri'      => 'imaging-mri.jpg',
+		'clinic'   => 'specialist-clinic.jpg',
+		'icu'      => 'specialist-clinic.jpg',
+		'nicu'     => 'royal-vip.jpg',
+	);
+	$file = $map[ sanitize_key( (string) $key ) ] ?? 'atrium-lobby.jpg';
+	$disk = get_template_directory() . '/assets/img/showcase/' . $file;
+	if ( file_exists( $disk ) ) {
+		return get_template_directory_uri() . '/assets/img/showcase/' . $file;
+	}
+	return '';
+}
+
 function omid_get_real_hero_photo() {
 	$settings = omid_get_settings();
 	if ( ! empty( $settings['hero_image_url'] ) && false === stripos( $settings['hero_image_url'], 'omid.hospital' ) ) {
-		return $settings['hero_image_url'];
+		$resolved = omid_resolve_local_media_url( $settings['hero_image_url'] );
+		if ( '' !== $resolved ) {
+			return $resolved;
+		}
 	}
-	return '';
+	return omid_get_showcase_photo( 'atrium' );
 }
 
 function omid_get_real_post_photo( $post_id, $size = 'medium_large' ) {

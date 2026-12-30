@@ -30,6 +30,14 @@ class Omid_Appointments {
 		add_action( 'admin_post_omid_export_inquiries_csv', array( __CLASS__, 'handle_export_inquiries_csv' ) );
 	}
 
+	private static function csv_cell( $v ) {
+		$s = (string) $v;
+		if ( '' !== $s && in_array( $s[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+			$s = "'" . $s;
+		}
+		return $s;
+	}
+
 	public static function handle_export_appointments_csv() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'دسترسی غیرمجاز' );
@@ -41,12 +49,13 @@ class Omid_Appointments {
 
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="omid-appointments-' . gmdate( 'Y-m-d' ) . '.csv"' );
+		header( 'Content-Disposition: attachment; filename="omid-appointments-' . wp_date( 'Y-m-d' ) . '.csv"' );
 		echo "\xEF\xBB\xBF";
 		$out = fopen( 'php://output', 'w' );
-		fputcsv( $out, array( 'کد پیگیری', 'نام بیمار', 'کد ملی', 'موبایل', 'بخش', 'پزشک', 'تاریخ پیشنهادی', 'شیفت', 'بیمه', 'وضعیت', 'توضیحات', 'یادداشت پذیرش', 'تاریخ ثبت' ) );
+		fputcsv( $out, array( 'کد پیگیری', 'نام بیمار', 'کد ملی', 'موبایل', 'بخش', 'پزشک', 'تاریخ پیشنهادی', 'شیفت', 'بیمه', 'وضعیت', 'توضیحات', 'یادداشت پذیرش', 'تاریخ ثبت (شمسی)' ) );
 		foreach ( $rows as $r ) {
-			fputcsv( $out, array(
+			$created_j = ( ! empty( $r->created_at ) && class_exists( 'Omid_Jalali' ) ) ? Omid_Jalali::format_from_gregorian( $r->created_at, false, true ) : (string) $r->created_at;
+			fputcsv( $out, array_map( array( __CLASS__, 'csv_cell' ), array(
 				$r->tracking_code ?: ( '#' . $r->id ),
 				$r->patient_name,
 				$r->national_code,
@@ -59,8 +68,8 @@ class Omid_Appointments {
 				$r->status,
 				$r->notes,
 				$r->admin_note,
-				$r->created_at,
-			) );
+				$created_j,
+			) ) );
 		}
 		fclose( $out );
 		exit;
@@ -77,12 +86,13 @@ class Omid_Appointments {
 
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="omid-inquiries-' . gmdate( 'Y-m-d' ) . '.csv"' );
+		header( 'Content-Disposition: attachment; filename="omid-inquiries-' . wp_date( 'Y-m-d' ) . '.csv"' );
 		echo "\xEF\xBB\xBF";
 		$out = fopen( 'php://output', 'w' );
-		fputcsv( $out, array( 'کد رهگیری', 'نوع پیام', 'بخش مرتبط', 'نام', 'تماس', 'موضوع', 'شرح پیام', 'وضعیت', 'پاسخ مدیریت', 'تاریخ ثبت' ) );
+		fputcsv( $out, array( 'کد رهگیری', 'نوع پیام', 'بخش مرتبط', 'نام', 'تماس', 'موضوع', 'شرح پیام', 'وضعیت', 'پاسخ مدیریت', 'تاریخ ثبت (شمسی)' ) );
 		foreach ( $rows as $r ) {
-			fputcsv( $out, array(
+			$created_j = ( ! empty( $r->created_at ) && class_exists( 'Omid_Jalali' ) ) ? Omid_Jalali::format_from_gregorian( $r->created_at, false, true ) : (string) ( $r->created_at ?? '' );
+			fputcsv( $out, array_map( array( __CLASS__, 'csv_cell' ), array(
 				$r->tracking_code ?? ( '#' . $r->id ),
 				$r->inquiry_type ?? '',
 				$r->department_name ?? '',
@@ -92,8 +102,8 @@ class Omid_Appointments {
 				$r->message ?? '',
 				$r->status ?? '',
 				$r->admin_reply ?? '',
-				$r->created_at ?? '',
-			) );
+				$created_j,
+			) ) );
 		}
 		fclose( $out );
 		exit;
@@ -143,10 +153,10 @@ class Omid_Appointments {
 
 	private static function sync_inquiry_to_crm( $data ) {
 		$settings = class_exists( 'Omid_Hospital_CMS' ) ? Omid_Hospital_CMS::get_hospital_settings() : array();
-		if ( '1' !== (string) ( $settings['crm_sync_enabled'] ?? '1' ) ) {
+		if ( '1' !== (string) ( $settings['crm_sync_enabled'] ?? '0' ) ) {
 			return array( 'synced' => false, 'reason' => 'disabled' );
 		}
-		$url = trim( (string) ( $settings['crm_feedback_api_url'] ?? 'https://hsssn.ir/crm/api/feedback' ) );
+		$url = trim( (string) ( $settings['crm_feedback_api_url'] ?? '' ) );
 		if ( '' === $url || ! preg_match( '#^https?://#i', $url ) ) {
 			return array( 'synced' => false, 'reason' => 'no_url' );
 		}
@@ -435,15 +445,16 @@ class Omid_Appointments {
 		$code  = strtoupper( trim( self::normalize_digits( sanitize_text_field( wp_unslash( $_POST['tracking_code'] ?? '' ) ) ) ) );
 		$phone = trim( self::normalize_digits( sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) ) ) );
 
-		if ( '' === $code && '' === $phone ) {
-			wp_send_json_error( array( 'message' => 'لطفاً کد پیگیری یا شماره موبایل ثبت‌شده را وارد کنید.' ) );
+		if ( '' === $code ) {
+			wp_send_json_error( array( 'message' => 'برای حفظ محرمانگی بیمار، وارد کردن کد پیگیری الزامی است.' ) );
 		}
 
 		$table = $wpdb->prefix . 'omid_appointments';
-		if ( '' !== $code ) {
-			$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE tracking_code = %s ORDER BY id DESC LIMIT 1", $code ) );
+		if ( '' !== $phone ) {
+			$phone_digits = self::normalize_iran_mobile( $phone ) ?: preg_replace( '/[^0-9]/', '', $phone );
+			$row          = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE tracking_code = %s AND phone = %s ORDER BY id DESC LIMIT 1", $code, $phone_digits ) );
 		} else {
-			$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE phone = %s ORDER BY id DESC LIMIT 1", $phone ) );
+			$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE tracking_code = %s ORDER BY id DESC LIMIT 1", $code ) );
 		}
 
 		if ( ! $row ) {

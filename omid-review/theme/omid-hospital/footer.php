@@ -86,10 +86,16 @@ $clinic_tel  = preg_replace( '/[^0-9+]/', '', (string) $clinic_ph );
 	</div>
 </div>
 
-<!-- Pre-Footer Architectural Glass CTA Banner (Lovable v10.0) -->
+<!-- Pre-Footer Architectural Glass CTA Banner (Flagship v14.0) -->
+<?php
+$prefooter_bg = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve_local_media_url( content_url( '/uploads/omid-real/lobby-5.jpg' ) ) : '';
+$footer_bg    = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve_local_media_url( content_url( '/uploads/omid-real/hospital-exterior.jpg' ) ) : '';
+?>
 <section class="v10-prefooter-wrap">
 	<div class="v10-prefooter-box">
-		<img src="<?php echo esc_url( content_url( '/uploads/omid-real/lobby-5.jpg' ) ); ?>" alt="" loading="lazy" class="v10-prefooter-bg" />
+		<?php if ( '' !== $prefooter_bg ) : ?>
+			<img src="<?php echo esc_url( $prefooter_bg ); ?>" alt="" loading="lazy" class="v10-prefooter-bg" />
+		<?php endif; ?>
 		<div class="v10-prefooter-veil" aria-hidden="true"></div>
 		<div class="v10-prefooter-inner">
 			<div>
@@ -97,9 +103,9 @@ $clinic_tel  = preg_replace( '/[^0-9+]/', '', (string) $clinic_ph );
 				<p>همین حالا نوبت کلینیک تخصصی خود را آنلاین ثبت کنید یا با واحد پذیرش و اورژانس تماس بگیرید.</p>
 			</div>
 			<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-				<a href="<?php echo esc_url( home_url( '/#appointment' ) ); ?>" class="btn btn-gold btn-lg" data-open-portal-tab="book">
+				<a href="<?php echo esc_url( home_url( '/nobat/' ) ); ?>" class="btn btn-gold btn-lg">
 					<?php echo omid_icon( 'calendar', 17 ); ?>
-					<span>دریافت نوبت آنلاین</span>
+					<span>دریافت نوبت آنلاین (شمسی)</span>
 				</a>
 				<a href="tel:<?php echo esc_attr( $appt_tel ); ?>" class="btn btn-glass-dark btn-lg" dir="ltr">
 					<?php echo omid_icon( 'phone', 17 ); ?>
@@ -116,9 +122,11 @@ $clinic_tel  = preg_replace( '/[^0-9+]/', '', (string) $clinic_ph );
 	</div>
 </section>
 
-<!-- Architectural Lovable v10 Hospital Footer -->
+<!-- Architectural Hospital Footer -->
 <footer id="about" class="site-footer v10-footer">
-	<img src="<?php echo esc_url( content_url( '/uploads/omid-real/hospital-exterior.jpg' ) ); ?>" alt="" loading="lazy" class="v10-footer-bg" />
+	<?php if ( '' !== $footer_bg ) : ?>
+		<img src="<?php echo esc_url( $footer_bg ); ?>" alt="" loading="lazy" class="v10-footer-bg" />
+	<?php endif; ?>
 	<div class="v10-footer-veil" aria-hidden="true"></div>
 	<div class="container v10-footer-inner">
 		<div class="v10-footer-top-cards">
@@ -206,8 +214,16 @@ $clinic_tel  = preg_replace( '/[^0-9+]/', '', (string) $clinic_ph );
 
 			<div>
 				<h4>اعتباربخشی <?php echo esc_html( $settings['accreditation_grade'] ); ?></h4>
+				<?php $cert_img = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve_local_media_url( content_url( '/uploads/omid-real/cert-accreditation.jpeg' ) ) : ''; ?>
 				<a href="<?php echo esc_url( home_url( '/about/#about-certs' ) ); ?>" class="v10-footer-cert-frame">
-					<img src="<?php echo esc_url( content_url( '/uploads/omid-real/cert-accreditation.jpeg' ) ); ?>" alt="گواهینامه اعتباربخشی ملی بیمارستان امید" loading="lazy" />
+					<?php if ( '' !== $cert_img ) : ?>
+						<img src="<?php echo esc_url( $cert_img ); ?>" alt="گواهینامه اعتباربخشی ملی بیمارستان امید" loading="lazy" />
+					<?php else : ?>
+						<div style="padding:18px 14px;text-align:center;background:linear-gradient(145deg,#ffffff,#eef7fa);border-radius:14px;color:#0a2239;">
+							<div style="font-weight:900;font-size:15px;color:#0a7e96;"><?php echo esc_html( $settings['accreditation_grade'] ); ?></div>
+							<div style="font-size:12px;color:#526b84;margin-top:4px;">گواهینامه ملی اعتباربخشی وزارت بهداشت · <?php echo esc_html( $settings['accreditation_year'] ); ?></div>
+						</div>
+					<?php endif; ?>
 				</a>
 				<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;">
 					<?php foreach ( $insurances as $ins ) : ?>

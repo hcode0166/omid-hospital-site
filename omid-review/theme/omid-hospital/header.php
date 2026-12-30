@@ -75,7 +75,7 @@ $short_name  = ! empty( $settings['short_name'] ) ? $settings['short_name'] : '�
 				<?php echo omid_icon( 'flask', 15 ); ?>
 				<span>جواب آزمایش</span>
 			</button>
-			<a href="<?php echo esc_url( home_url( '/#appointment' ) ); ?>" class="btn btn-primary btn-sm header-book-btn" data-open-portal-tab="book">
+			<a href="<?php echo esc_url( home_url( '/nobat/' ) ); ?>" class="btn btn-primary btn-sm header-book-btn">
 				<?php echo omid_icon( 'calendar', 15 ); ?>
 				<span>نوبت‌دهی آنلاین</span>
 			</a>
@@ -114,6 +114,8 @@ $short_name  = ! empty( $settings['short_name'] ) ? $settings['short_name'] : '�
 
 	<nav class="mobile-drawer-links">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo omid_icon( 'building', 17 ); ?> صفحه اصلی</a>
+		<a href="<?php echo esc_url( home_url( '/nobat/' ) ); ?>"><?php echo omid_icon( 'calendar', 17 ); ?> رزرو نوبت آنلاین (شمسی)</a>
+		<a href="<?php echo esc_url( home_url( '/patient-panel/' ) ); ?>"><?php echo omid_icon( 'user', 17 ); ?> پروفایل و نوبت‌های بیمار</a>
 		<a href="<?php echo esc_url( home_url( '/#departments' ) ); ?>"><?php echo omid_icon( 'cross', 17 ); ?> بخش‌ها و کلینیک‌های تخصصی</a>
 		<a href="<?php echo esc_url( home_url( '/#doctors' ) ); ?>"><?php echo omid_icon( 'stethoscope', 17 ); ?> پزشکان و برنامه حضور</a>
 		<a href="<?php echo esc_url( home_url( '/#services' ) ); ?>"><?php echo omid_icon( 'flask', 17 ); ?> خدمات پاراکلینیک و تصویربرداری</a>
@@ -137,9 +139,9 @@ $short_name  = ! empty( $settings['short_name'] ) ? $settings['short_name'] : '�
 			<span aria-hidden="true" style="font-weight:900;">A+</span>
 			<span>تنظیمات خوانایی و دسترس‌پذیری</span>
 		</button>
-		<a href="<?php echo esc_url( home_url( '/#appointment' ) ); ?>" class="btn btn-primary" style="width:100%;" data-open-portal-tab="book">
+		<a href="<?php echo esc_url( home_url( '/nobat/' ) ); ?>" class="btn btn-primary" style="width:100%;">
 			<?php echo omid_icon( 'calendar', 16 ); ?>
-			<span>دریافت و پیگیری نوبت آنلاین</span>
+			<span>دریافت نوبت آنلاین (شمسی)</span>
 		</a>
 	</div>
 </aside>

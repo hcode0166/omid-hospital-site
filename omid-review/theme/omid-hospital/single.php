@@ -104,7 +104,7 @@ while ( have_posts() ) :
 						<?php if ( $dept_phone ) : ?><span class="lux-hero-chip"><?php echo omid_icon( 'phone', 14 ); ?> <span dir="ltr"><?php echo esc_html( $dept_phone ); ?></span></span><?php endif; ?>
 						<?php if ( $dept_hours ) : ?><span class="lux-hero-chip"><?php echo omid_icon( 'clock', 14 ); ?> <?php echo esc_html( $dept_hours ); ?></span><?php endif; ?>
 					<?php elseif ( 'post' === $ptype ) : ?>
-						<span class="lux-hero-chip is-gold"><?php echo omid_icon( 'calendar', 14 ); ?> تاریخ انتشار: <?php echo esc_html( get_the_date( 'Y/m/d' ) ); ?></span>
+						<span class="lux-hero-chip is-gold"><?php echo omid_icon( 'calendar', 14 ); ?> تاریخ انتشار: <?php echo esc_html( omid_jalali_post_date() ); ?></span>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
