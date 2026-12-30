@@ -1,0 +1,1026 @@
+/* ==========================================================================
+   OMID HOSPITAL FLAGSHIP REDESIGN (v6.0.0)
+   Bespoke Editorial Typography · Calm Architectural Luxury · Zero Clutter
+   ========================================================================== */
+
+:root {
+	--f-body: "OmidSans", "Vazirmatn", system-ui, -apple-system, sans-serif;
+	--f-display: "OmidDisplay", "OmidSans", "Vazirmatn", system-ui, sans-serif;
+
+	--bg: #f6f7fa;
+	--surface: #ffffff;
+	--ink: #1e293b;
+	--navy: #071726;
+	--navy-mid: #102a43;
+	--muted: #64748b;
+	--primary: #0b4f8c;
+	--primary-hover: #083b6b;
+	--primary-soft: #eef5fc;
+	--primary-border: #d0e3f7;
+	--teal: #0e7c7b;
+	--teal-soft: #e6f6f5;
+	--gold: #c6963d;
+	--gold-light: #f2d28b;
+	--border: #e6ecf2;
+	--border-strong: #d2dce6;
+
+	--shadow-subtle: 0 2px 10px rgba(7, 23, 38, 0.04);
+	--shadow-card: 0 12px 32px -12px rgba(7, 23, 38, 0.09), 0 2px 6px rgba(7, 23, 38, 0.03);
+	--shadow-elev: 0 28px 60px -18px rgba(7, 23, 38, 0.18), 0 8px 20px -8px rgba(7, 23, 38, 0.08);
+}
+
+/* ---------- Global Typography Perfection ---------- */
+html {
+	font-size: 16px;
+	-webkit-text-size-adjust: 100%;
+	text-rendering: optimizeLegibility;
+}
+body, button, input, select, textarea {
+	font-family: var(--f-body) !important;
+	font-feature-settings: "ss01" 1, "tnum" 1;
+}
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font-size: 15.5px;
+	font-weight: 400;
+	line-height: 1.9;
+	letter-spacing: -0.004em;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, .brand-title, .lux-metric-pill strong, .v6-stat-num {
+	font-family: var(--f-display) !important;
+	letter-spacing: -0.018em;
+}
+p {
+	color: var(--muted);
+	line-height: 1.95;
+}
+.container {
+	max-width: 1260px;
+	padding: 0 26px;
+}
+
+/* ---------- Ultra-Clean Top Ribbon & Floating Header ---------- */
+.top-bar {
+	background: #061320;
+	padding: 7px 0;
+	font-size: 12.2px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.site-header {
+	height: auto;
+	background: rgba(255, 255, 255, 0.86) !important;
+	backdrop-filter: blur(24px) saturate(180%);
+	-webkit-backdrop-filter: blur(24px) saturate(180%);
+	border-bottom: 1px solid rgba(7, 23, 38, 0.07);
+	transition: all 0.25s ease;
+}
+.header-inner {
+	height: 78px;
+	gap: 20px;
+}
+.brand {
+	gap: 12px;
+}
+.brand-mark img {
+	height: 40px;
+	width: auto;
+}
+.brand-title {
+	font-size: 15.5px;
+	font-weight: 800;
+	color: var(--navy);
+	line-height: 1.3;
+}
+.brand-sub {
+	font-size: 11.4px;
+	color: var(--muted);
+	font-weight: 500;
+}
+.main-nav {
+	gap: 24px;
+}
+.main-nav a {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--navy);
+	padding: 8px 0;
+}
+.main-nav a:hover,
+.main-nav a.is-active {
+	color: var(--primary);
+}
+
+/* ---------- Refined Editorial Buttons ---------- */
+.btn {
+	border-radius: 13px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	padding: 11px 22px;
+	font-size: 14px;
+}
+.btn-lg {
+	padding: 14px 28px;
+	font-size: 14.8px;
+	border-radius: 15px;
+}
+.btn-sm {
+	padding: 8px 16px;
+	font-size: 13px;
+	border-radius: 11px;
+}
+
+/* ==========================================================================
+   1. FLAGSHIP ARCHITECTURAL HERO (v6.0)
+   ========================================================================== */
+.v6-hero {
+	position: relative;
+	padding: 76px 0 132px;
+	background: #061320;
+	color: #ffffff;
+	overflow: hidden;
+	isolation: isolate;
+}
+.v6-hero-media {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	background-size: cover;
+	background-position: center 32%;
+	transform: scale(1.03);
+	filter: saturate(1.06) brightness(0.92);
+}
+.v6-hero-scrim {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		radial-gradient(ellipse 65% 55% at 15% 20%, rgba(198, 150, 61, 0.2), transparent 65%),
+		radial-gradient(ellipse 60% 60% at 88% 12%, rgba(14, 124, 123, 0.28), transparent 65%),
+		linear-gradient(102deg, rgba(6, 19, 32, 0.95) 0%, rgba(8, 28, 48, 0.86) 52%, rgba(6, 19, 32, 0.66) 100%);
+}
+.v6-hero-grid {
+	display: grid;
+	grid-template-columns: 1.12fr 0.88fr;
+	gap: 48px;
+	align-items: center;
+}
+.v6-hero-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 7px 16px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(242, 210, 139, 0.36);
+	color: var(--gold-light);
+	font-size: 12.6px;
+	font-weight: 600;
+	backdrop-filter: blur(12px);
+	margin-bottom: 22px;
+}
+.v6-hero-title {
+	margin: 0 0 18px;
+	font-size: clamp(32px, 4.2vw, 54px);
+	font-weight: 900;
+	line-height: 1.24;
+	color: #ffffff;
+}
+.v6-hero-title .v6-accent {
+	display: block;
+	background: linear-gradient(95deg, #f5d996 0%, #ffffff 55%, #9fd5ff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.v6-hero-desc {
+	margin: 0 0 28px;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.95;
+	color: rgba(226, 236, 248, 0.88);
+	max-width: 560px;
+}
+
+/* Command Search Bar */
+.v6-search-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: rgba(255, 255, 255, 0.97);
+	border: 1px solid rgba(255, 255, 255, 0.8);
+	border-radius: 18px;
+	padding: 7px 16px 7px 7px;
+	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.32);
+	max-width: 580px;
+	margin-bottom: 16px;
+}
+.v6-search-bar svg {
+	color: var(--primary);
+	flex-shrink: 0;
+}
+.v6-search-bar input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	font-size: 14.8px;
+	color: var(--navy);
+	padding: 8px 4px;
+}
+.v6-search-bar input::placeholder {
+	color: #7b8a9b;
+}
+.v6-quick-chips {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 28px;
+	font-size: 12.6px;
+	color: rgba(215, 229, 244, 0.82);
+}
+.v6-quick-chips .hero-tag-btn {
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	color: #ffffff;
+	border-radius: 999px;
+	padding: 5px 13px;
+	font-size: 12.4px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+.v6-quick-chips .hero-tag-btn:hover {
+	background: rgba(242, 210, 139, 0.2);
+	border-color: var(--gold-light);
+}
+
+/* Right Side Editorial Photographic Frame */
+.v6-hero-stage {
+	position: relative;
+}
+.v6-stage-frame {
+	position: relative;
+	border-radius: 28px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	box-shadow: 0 36px 80px rgba(0, 0, 0, 0.48);
+	background: #0b2239;
+}
+.v6-stage-main-img {
+	width: 100%;
+	height: 360px;
+	object-fit: cover;
+	display: block;
+}
+.v6-stage-thumbs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px;
+	background: rgba(255, 255, 255, 0.12);
+}
+.v6-stage-thumb {
+	position: relative;
+	height: 118px;
+	overflow: hidden;
+	display: block;
+}
+.v6-stage-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v6-stage-thumb:hover img {
+	transform: scale(1.07);
+}
+.v6-stage-thumb span {
+	position: absolute;
+	inset: auto 0 0 0;
+	padding: 18px 12px 8px;
+	background: linear-gradient(180deg, transparent, rgba(6, 19, 32, 0.9));
+	color: #ffffff;
+	font-size: 12.4px;
+	font-weight: 700;
+}
+.v6-floating-emergency {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	left: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 15px;
+	border-radius: 16px;
+	background: rgba(6, 19, 32, 0.72);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	color: #ffffff;
+}
+.v6-floating-emergency:hover { color: #ffffff; }
+.v6-live-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12.2px;
+	font-weight: 700;
+	color: #fecaca;
+}
+.v6-stage-stats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	margin-top: 14px;
+}
+.v6-stat-box {
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(14px);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 16px;
+	padding: 12px 10px;
+	text-align: center;
+}
+.v6-stat-num {
+	display: block;
+	font-size: 22px;
+	font-weight: 900;
+	color: var(--gold-light);
+	line-height: 1.2;
+}
+.v6-stat-lbl {
+	font-size: 12px;
+	color: rgba(226, 236, 248, 0.84);
+}
+
+/* ==========================================================================
+   2. GENEROUS SECTION RHYTHM & HEADINGS
+   ========================================================================== */
+.section {
+	padding: 84px 0;
+}
+.section-white {
+	background: #ffffff;
+}
+.section-head {
+	margin-bottom: 38px;
+	gap: 20px;
+}
+.section-kicker {
+	font-size: 12.8px;
+	font-weight: 700;
+	color: var(--teal);
+	margin-bottom: 8px;
+}
+.section-kicker::before {
+	width: 22px;
+	height: 2.5px;
+	background: linear-gradient(90deg, var(--gold), var(--teal));
+}
+.section-head h2 {
+	font-size: clamp(24px, 2.7vw, 34px);
+	font-weight: 900;
+	line-height: 1.32;
+	color: var(--navy);
+	margin: 0 0 8px;
+}
+.section-head p {
+	font-size: 15px;
+	color: var(--muted);
+	margin: 0;
+	max-width: 640px;
+}
+
+/* ==========================================================================
+   3. UNIFIED INTERACTIVE PATIENT HUB (TABS: PATHWAY / SCHEDULE / PREP / FLOORS)
+   ========================================================================== */
+.v6-hub-card {
+	background: #ffffff;
+	border: 1px solid var(--border);
+	border-radius: 26px;
+	box-shadow: var(--shadow-elev);
+	overflow: hidden;
+}
+.v6-hub-nav {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	background: #f1f5f9;
+	padding: 8px;
+	gap: 8px;
+	border-bottom: 1px solid var(--border);
+}
+.v6-hub-tab {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	padding: 14px 16px;
+	border: 0;
+	border-radius: 16px;
+	background: transparent;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.22s ease;
+}
+.v6-hub-tab:hover {
+	color: var(--navy);
+	background: rgba(255, 255, 255, 0.65);
+}
+.v6-hub-tab.active {
+	background: #ffffff;
+	color: var(--primary);
+	box-shadow: 0 8px 20px -8px rgba(7, 23, 38, 0.14);
+}
+.v6-hub-body {
+	padding: 32px;
+}
+.v6-hub-pane {
+	display: none;
+}
+.v6-hub-pane.active {
+	display: block;
+	animation: v6FadeIn 0.3s ease;
+}
+@keyframes v6FadeIn {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   4. EDITORIAL DEPARTMENT & DOCTOR CARDS (3-COL BREATHABLE GRID)
+   ========================================================================== */
+.v6-dept-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+.v6-dept-card {
+	background: #ffffff;
+	border: 1px solid var(--border);
+	border-radius: 22px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	box-shadow: var(--shadow-card);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.v6-dept-card:hover {
+	transform: translateY(-6px);
+	box-shadow: var(--shadow-elev);
+}
+.v6-dept-img-wrap {
+	position: relative;
+	height: 210px;
+	overflow: hidden;
+	display: block;
+	background: var(--navy);
+}
+.v6-dept-img-wrap img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v6-dept-card:hover .v6-dept-img-wrap img {
+	transform: scale(1.07);
+}
+.v6-dept-floor-pill {
+	position: absolute;
+	bottom: 12px;
+	right: 12px;
+	background: rgba(6, 19, 32, 0.78);
+	backdrop-filter: blur(10px);
+	color: #ffffff;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 11.8px;
+	font-weight: 600;
+}
+.v6-dept-body {
+	padding: 22px 24px 24px;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+.v6-dept-body h3 {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 800;
+	color: var(--navy);
+	line-height: 1.4;
+}
+.v6-dept-body p {
+	margin: 0 0 18px;
+	font-size: 14px;
+	color: var(--muted);
+	line-height: 1.8;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.v6-dept-foot {
+	margin-top: auto;
+	padding-top: 14px;
+	border-top: 1px solid var(--border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 13.4px;
+	font-weight: 700;
+	color: var(--primary);
+}
+
+/* Magazine-Style Doctor Cards */
+.v6-doc-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 22px;
+}
+.v6-doc-card {
+	background: #ffffff;
+	border: 1px solid var(--border);
+	border-radius: 22px;
+	padding: 22px 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	box-shadow: var(--shadow-card);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.v6-doc-card:hover {
+	transform: translateY(-6px);
+	box-shadow: var(--shadow-elev);
+	border-color: rgba(198, 150, 61, 0.45);
+}
+.v6-doc-portrait {
+	width: 104px;
+	height: 104px;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: top center;
+	border: 3px solid var(--primary-soft);
+	box-shadow: 0 10px 24px rgba(7, 23, 38, 0.12);
+	margin-bottom: 14px;
+	transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.v6-doc-card:hover .v6-doc-portrait {
+	border-color: var(--gold);
+	transform: scale(1.05);
+}
+.v6-doc-spec {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--teal-soft);
+	color: var(--teal);
+	font-size: 12px;
+	font-weight: 700;
+	margin-bottom: 10px;
+}
+.v6-doc-name {
+	margin: 0 0 6px;
+	font-size: 16px;
+	font-weight: 800;
+	color: var(--navy);
+	line-height: 1.4;
+}
+.v6-doc-deg {
+	font-size: 13px;
+	color: var(--muted);
+	margin-bottom: 16px;
+	line-height: 1.6;
+}
+.v6-doc-actions {
+	margin-top: auto;
+	width: 100%;
+	display: flex;
+	gap: 8px;
+}
+
+/* Cleaner Form Controls Everywhere */
+.form-field label {
+	font-size: 13.4px;
+	font-weight: 700;
+	color: var(--navy);
+	margin-bottom: 6px;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+	border-radius: 13px;
+	border: 1.5px solid var(--border-strong);
+	padding: 12px 14px;
+	font-size: 14.4px;
+	background: #fafcff;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+	background: #ffffff;
+	border-color: var(--primary);
+	box-shadow: 0 0 0 4px rgba(11, 79, 140, 0.1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+	.v6-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+	.v6-dept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.v6-doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.v6-hub-nav { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+	.container { padding: 0 18px; }
+	.section { padding: 56px 0; }
+	.v6-hero { padding: 40px 0 92px; }
+	.v6-stage-main-img { height: 240px; }
+	.v6-dept-grid,
+	.v6-doc-grid { grid-template-columns: 1fr; }
+	.v6-hub-nav { grid-template-columns: 1fr; }
+	.v6-hub-body { padding: 20px 16px; }
+}
+
+
+/* ==========================================================================
+   5. TRUE LUXURY GLASSMORPHISM & RIGHT-SIDE MOBILE MENU (v6.1.0)
+   ========================================================================== */
+
+/* Subtle Ambient Mesh Canvas so Frosted-Glass Cards Truly Glow */
+body {
+	background-color: #eef3f9;
+	background-image:
+		radial-gradient(ellipse 70% 45% at 8% 12%, rgba(11, 79, 140, 0.085), transparent 62%),
+		radial-gradient(ellipse 65% 40% at 92% 28%, rgba(14, 124, 123, 0.08), transparent 60%),
+		radial-gradient(ellipse 60% 45% at 18% 68%, rgba(198, 150, 61, 0.075), transparent 60%),
+		radial-gradient(ellipse 70% 50% at 88% 85%, rgba(11, 79, 140, 0.07), transparent 64%);
+	background-attachment: fixed;
+}
+
+.section {
+	position: relative;
+	background: transparent;
+}
+.section-white {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(244, 248, 254, 0.44) 100%);
+	border-top: 1px solid rgba(255, 255, 255, 0.75);
+	border-bottom: 1px solid rgba(11, 79, 140, 0.06);
+}
+
+/* Universal Premium Frosted-Glass Card Surface */
+.card,
+.portal-card,
+.v6-dept-card,
+.v6-doc-card,
+.v6-hub-card,
+.v6-glass-panel,
+.wc-panel,
+.wc-pathway-card,
+.wc-step-card,
+.faq-item,
+.lux-glass-article,
+.lux-side-card,
+.lux-archive-filter-glass {
+	background: rgba(255, 255, 255, 0.76) !important;
+	backdrop-filter: blur(22px) saturate(185%);
+	-webkit-backdrop-filter: blur(22px) saturate(185%);
+	border: 1px solid rgba(255, 255, 255, 0.88) !important;
+	box-shadow:
+		0 18px 42px -18px rgba(7, 23, 38, 0.14),
+		0 4px 14px -4px rgba(7, 23, 38, 0.05),
+		inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+.card:hover,
+.v6-dept-card:hover,
+.v6-doc-card:hover,
+.wc-step-card:hover {
+	background: rgba(255, 255, 255, 0.9) !important;
+	border-color: rgba(11, 79, 140, 0.24) !important;
+	box-shadow:
+		0 26px 56px -18px rgba(7, 23, 38, 0.2),
+		0 6px 18px -6px rgba(11, 79, 140, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+/* Glass Panels for Insurances & IPD Section */
+.v6-glass-panel {
+	border-radius: 26px;
+	padding: 30px 32px;
+	display: flex;
+	flex-direction: column;
+}
+.v6-glass-panel.is-dark-glass,
+.lux-side-card.is-dark {
+	background: linear-gradient(148deg, rgba(6, 19, 32, 0.92) 0%, rgba(11, 56, 102, 0.88) 65%, rgba(14, 102, 106, 0.84) 100%) !important;
+	border: 1px solid rgba(242, 210, 139, 0.34) !important;
+	box-shadow:
+		0 28px 60px -18px rgba(6, 19, 32, 0.45),
+		inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+	color: #ffffff;
+}
+.v6-ipd-highlights {
+	display: grid;
+	gap: 10px;
+	margin: 4px 0 8px;
+}
+.v6-ipd-hl-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 14px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	color: #f1f5f9;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+.v6-ipd-hl-item svg {
+	color: var(--gold-light);
+	flex-shrink: 0;
+}
+
+/* Sleek Glass Icon Stage for Photo-Free Departments (e.g. Cardiology) */
+.v6-dept-icon-stage {
+	position: relative;
+	height: 210px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background:
+		radial-gradient(circle at 22% 24%, rgba(242, 210, 139, 0.24), transparent 52%),
+		radial-gradient(circle at 80% 78%, rgba(14, 124, 123, 0.34), transparent 55%),
+		linear-gradient(135deg, #07192c 0%, #0d437a 100%);
+	overflow: hidden;
+}
+.v6-dept-icon-orb {
+	width: 78px;
+	height: 78px;
+	border-radius: 24px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 255, 255, 0.14);
+	backdrop-filter: blur(14px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+	color: #f5d996;
+	box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+.v6-dept-card:hover .v6-dept-icon-orb {
+	transform: scale(1.09) translateY(-3px);
+	background: rgba(255, 255, 255, 0.22);
+}
+
+/* Glass FAQ & Insurance Tags */
+.faq-item {
+	border-radius: 16px !important;
+	margin-bottom: 12px;
+	overflow: hidden;
+}
+.insurance-tag {
+	background: rgba(255, 255, 255, 0.85);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(11, 79, 140, 0.14);
+	box-shadow: 0 4px 12px rgba(7, 23, 38, 0.04);
+}
+.v6-hub-nav {
+	background: rgba(241, 245, 249, 0.72);
+	backdrop-filter: blur(12px);
+}
+.v6-hub-tab.active {
+	background: rgba(255, 255, 255, 0.96);
+	box-shadow: 0 10px 24px -8px rgba(7, 23, 38, 0.16);
+}
+
+/* ==========================================================================
+   6. RIGHT-ALIGNED MOBILE MENU BUTTON & FROSTED-GLASS DRAWER
+   ========================================================================== */
+.mobile-toggle-right {
+	display: none;
+	order: -1;
+	width: 42px;
+	height: 42px;
+	border-radius: 13px;
+	border: 1px solid rgba(11, 79, 140, 0.18);
+	background: rgba(255, 255, 255, 0.86);
+	backdrop-filter: blur(12px);
+	color: var(--navy);
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	flex-shrink: 0;
+	box-shadow: 0 6px 16px rgba(7, 23, 38, 0.08);
+	transition: all 0.2s ease;
+}
+.mobile-toggle-right:hover {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: #ffffff;
+}
+
+.mobile-drawer {
+	right: 0 !important;
+	left: auto !important;
+	transform: translateX(105%) !important;
+	background: rgba(255, 255, 255, 0.92) !important;
+	backdrop-filter: blur(26px) saturate(190%);
+	-webkit-backdrop-filter: blur(26px) saturate(190%);
+	border-left: 1px solid rgba(255, 255, 255, 0.85);
+	box-shadow: -20px 0 54px rgba(6, 19, 32, 0.24) !important;
+}
+.mobile-drawer.open {
+	transform: translateX(0) !important;
+}
+.mobile-drawer-head {
+	background: rgba(255, 255, 255, 0.72) !important;
+	backdrop-filter: blur(16px);
+}
+.mobile-drawer-links a {
+	border-radius: 12px;
+	margin: 2px 0;
+	padding: 11px 12px !important;
+	border-bottom: 1px solid rgba(11, 79, 140, 0.07) !important;
+	transition: background 0.18s ease, color 0.18s ease;
+}
+.mobile-drawer-links a:hover {
+	background: rgba(11, 79, 140, 0.08);
+	color: var(--primary);
+}
+.mobile-drawer-footer {
+	background: rgba(255, 255, 255, 0.78) !important;
+}
+
+@media (max-width: 1060px) {
+	.mobile-toggle-right {
+		display: inline-flex;
+	}
+	.header-inner {
+		justify-content: flex-start;
+	}
+	.header-cta {
+		margin-right: auto;
+	}
+}
+@media (max-width: 768px) {
+	.v6-glass-panel {
+		padding: 22px 18px;
+		border-radius: 20px;
+	}
+}
+
+
+/* ==========================================================================
+   7. FLAGSHIP v7.0 COMPLETE POLISH (RECEPTION, ACCREDITATION, FAQ, GALLERY)
+   ========================================================================== */
+
+/* Reception & Online Appointment Glass Console */
+.reception-grid {
+	gap: 24px;
+	align-items: stretch;
+}
+.reception-aside {
+	border-radius: 26px !important;
+	padding: 34px 32px !important;
+	border: 1px solid rgba(242, 210, 139, 0.28) !important;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.portal-card {
+	border-radius: 26px !important;
+	padding: 30px 32px !important;
+}
+.portal-tabs {
+	background: rgba(241, 245, 249, 0.8);
+	padding: 6px;
+	border-radius: 16px;
+	gap: 6px;
+	border: 1px solid var(--border);
+	margin-bottom: 22px;
+}
+.portal-tab-btn {
+	border-radius: 12px;
+	padding: 11px 16px;
+	font-weight: 700;
+}
+.portal-tab-btn.active {
+	background: linear-gradient(135deg, #0b4f8c 0%, #083b6b 100%);
+	color: #ffffff;
+	box-shadow: 0 8px 20px -6px rgba(11, 79, 140, 0.45);
+}
+
+/* Accreditation KPI Cards */
+#accreditation .quality-banner {
+	padding: 30px 34px;
+	margin-bottom: 24px;
+}
+#accreditation .card {
+	border-radius: 20px;
+	padding: 20px 22px;
+}
+.acc-progress-track {
+	height: 8px;
+	border-radius: 999px;
+	background: rgba(11, 79, 140, 0.1);
+	overflow: hidden;
+	margin: 12px 0 10px;
+}
+.acc-progress-fill {
+	background: linear-gradient(90deg, var(--primary), var(--teal));
+	border-radius: 999px;
+}
+
+/* FAQ Accordion & Patient Voice Glass Polish */
+.faq-q {
+	padding: 16px 20px;
+	font-size: 14.6px;
+	font-weight: 700;
+	color: var(--navy);
+}
+.faq-item.open {
+	border-color: rgba(11, 79, 140, 0.26) !important;
+}
+.faq-item.open .faq-q {
+	color: var(--primary);
+}
+.faq-icon {
+	width: 28px;
+	height: 28px;
+	border-radius: 9px;
+	background: var(--primary-soft);
+	color: var(--primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 800;
+	flex-shrink: 0;
+}
+.faq-item.open .faq-icon {
+	background: var(--primary);
+	color: #ffffff;
+	transform: rotate(45deg);
+}
+.faq-a {
+	padding: 0 20px 18px;
+	font-size: 14px;
+	color: var(--muted);
+	line-height: 1.9;
+}
+
+/* Real Hospital Gallery Architectural Tiles */
+#gallery .gallery-tile {
+	position: relative;
+	height: 215px;
+	border-radius: 20px;
+	overflow: hidden;
+	display: block;
+	background: var(--navy);
+	border: 1px solid rgba(255, 255, 255, 0.75);
+	box-shadow: var(--shadow-card);
+}
+#gallery .gallery-tile img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+#gallery .gallery-tile-cap {
+	position: absolute;
+	inset: auto 0 0 0;
+	padding: 26px 14px 11px;
+	background: linear-gradient(180deg, transparent 0%, rgba(6, 19, 32, 0.9) 100%);
+	color: #ffffff;
+	font-size: 12.6px;
+	font-weight: 700;
+}
+#gallery .gallery-tile:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-elev);
+}
+
+/* IPD Page Luxury Alignment */
+body.omid-ipd-body {
+	font-family: "OmidSans", "Vazirmatn", system-ui, sans-serif;
+}
+body.omid-ipd-body .ipd-topbar {
+	background: #061320;
+	border-bottom: 1px solid rgba(242, 210, 139, 0.2);
+}
+body.omid-ipd-body .ipd-header {
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(22px) saturate(180%);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	border-bottom: 1px solid rgba(7, 23, 38, 0.08);
+}

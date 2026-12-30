@@ -1,0 +1,840 @@
+/* ============================================================================
+   Omid Hospital v11.1 — Complete Mobile UX & Muse Audit Fixes:
+   1) Real Hamburger Toggle + Mobile Drawer + Hidden Desktop Nav (<= 1060px)
+   2) Zero Overlap on Floating Quick-Action Dock & Accessibility Panel
+   3) Accessibility Dialog Mobile Sizing & >= 44px Touch Targets
+   4) Hero VIP/NICU Badges Strictly Inside Container (Zero Protrusion)
+   5) >= 44x44px Touch Targets (Language, Chips, Slider Dots/Arrows, Filters)
+   6) Single-Column Stacking for Booking Form & 4-Filter Doctors Row
+   7) Unified 3D Glossy SVG/CSS Icon System
+   ============================================================================ */
+
+/* 1. GLOBAL OVERFLOW PROTECTION (Zero Horizontal Scroll Across 320-1440px) */
+html,
+body {
+	max-width: 100% !important;
+	overflow-x: clip !important;
+}
+
+main,
+section,
+header,
+footer,
+article,
+aside,
+.container,
+.site-header,
+.header-inner,
+.top-bar,
+.top-lang-only-inner {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+iframe,
+canvas {
+	max-width: 100%;
+}
+
+/* 2. PRONOUNCED 3D GLOSSY SVG/CSS ICON SYSTEM (v11.2) */
+.omid-ico.omid-ico-3d {
+	display: inline-block;
+	vertical-align: middle;
+	flex-shrink: 0;
+	overflow: visible;
+	filter:
+		drop-shadow(0 1px 0 rgba(255, 255, 255, 0.42))
+		drop-shadow(0 2.5px 2px rgba(2, 10, 22, 0.56))
+		drop-shadow(0 6px 10px rgba(2, 10, 22, 0.44));
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+a:hover > .omid-ico-3d,
+button:hover > .omid-ico-3d,
+.v10-dock-card:hover .omid-ico-3d,
+.clinical-ico-box:hover .omid-ico-3d,
+.v10-diag-ico:hover .omid-ico-3d {
+	transform: translateY(-2px) scale(1.08);
+	filter:
+		drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.58))
+		drop-shadow(0 4px 3px rgba(2, 10, 22, 0.65))
+		drop-shadow(0 9px 14px rgba(14, 165, 233, 0.38));
+}
+
+.v10-dock-ico,
+.v6-dept-icon-orb,
+.clinical-ico-box,
+.v10-diag-ico,
+.v10-footer-contact-ico,
+.v10-why-ico,
+.moheb-step-ico,
+.omid-ico-badge-3d {
+	position: relative !important;
+	overflow: hidden !important;
+	background:
+		radial-gradient(circle at 26% 18%, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 48%),
+		linear-gradient(155deg, rgba(56, 189, 248, 0.34) 0%, rgba(14, 124, 123, 0.42) 48%, rgba(15, 23, 42, 0.92) 100%) !important;
+	border: 1.5px solid rgba(253, 230, 138, 0.52) !important;
+	box-shadow:
+		inset 0 2px 1.5px rgba(255, 255, 255, 0.68),
+		inset 0 -4px 7px rgba(2, 6, 23, 0.68),
+		0 4px 0 rgba(4, 18, 34, 0.82),
+		0 14px 26px -6px rgba(2, 10, 22, 0.78) !important;
+	transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.v10-dock-ico::after,
+.v6-dept-icon-orb::after,
+.clinical-ico-box::after,
+.v10-diag-ico::after,
+.v10-footer-contact-ico::after,
+.omid-ico-badge-3d::after {
+	content: "";
+	position: absolute;
+	inset: 2px 4px 48% 4px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.04) 100%);
+	pointer-events: none;
+	border-radius: inherit;
+}
+
+/* 3. TOUCH TARGETS >= 44x44px (Global + Mobile: Date Inputs, Profile/Account, Language, Chips, Slider, Filters) */
+.btn,
+.btn-sm,
+a.btn,
+button.btn,
+input[type="date"],
+.v10-doc-card .btn,
+.v10-doc-card a.btn,
+.v10-doc-foot a,
+.v6-dept-foot,
+.v10-diag-link,
+.lux-side-links a,
+.v10-footer-links a,
+.omid-navapp-pill,
+.wc-nav-app-btn,
+.v10-stage-emergency,
+#btn-patient-history,
+#omid-doc-reset,
+#omid-dept-reset,
+button[data-close-modal],
+.omid-lightbox-close,
+.omid-lightbox-prev,
+.omid-lightbox-next {
+	min-height: 44px !important;
+	min-width: 44px !important;
+	box-sizing: border-box !important;
+}
+
+.lux-side-links a,
+.v10-footer-links a,
+.v6-dept-foot,
+.v10-diag-link,
+.omid-navapp-pill,
+.wc-nav-app-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+}
+
+input[type="date"] {
+	min-height: 46px !important;
+	padding: 10px 12px !important;
+	font-size: 15px !important;
+	line-height: 1.4 !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+	width: 30px;
+	height: 30px;
+	padding: 6px;
+	cursor: pointer;
+	filter: invert(0.92) sepia(0.25) saturate(2.4) hue-rotate(5deg);
+}
+.omid-lang-switcher {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.omid-lang-btn,
+.ipd-lang-btn {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	padding: 8px 12px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box;
+}
+
+.omid-top-search-form {
+	min-height: 44px;
+	box-sizing: border-box;
+}
+
+.omid-top-search-form input {
+	min-height: 40px;
+}
+
+.omid-top-search-form button {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+	flex-shrink: 0 !important;
+}
+
+.v10-tags-row .hero-tag-btn,
+.pill-btn,
+.v10-check-pill,
+.wc-tab-btn,
+.v10-portal-tab {
+	min-height: 44px !important;
+	min-width: 44px !important;
+	padding: 8px 14px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+}
+
+/* Hero Slider Controls: 44x44px accessible hit areas while preserving sleek 5px visual bar */
+.v10-stage-arrow {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+	flex-shrink: 0;
+}
+
+.v10-stage-dots {
+	gap: 6px !important;
+}
+
+.v10-stage-dot {
+	min-height: 44px !important;
+	min-width: 44px !important;
+	height: 44px !important;
+	background: transparent !important;
+	border: 0 !important;
+	padding: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	overflow: visible !important;
+	position: relative;
+}
+
+.v10-stage-dot::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 5px;
+	transform: translateY(-50%);
+	border-radius: 999px;
+	background: oklch(1 0 0 / 18%);
+}
+
+.v10-stage-dot i {
+	position: relative;
+	z-index: 1;
+	height: 5px !important;
+	border-radius: 999px;
+}
+
+/* 4. HERO VIP / NICU FLOATING BADGES — STRICTLY INSIDE CONTAINER (ZERO PROTRUSION) */
+.v10-stage-card {
+	overflow: hidden !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+.v10-float-mini--tl {
+	top: 18px !important;
+	left: 18px !important;
+	transform: none !important;
+}
+
+.v10-float-mini--br {
+	bottom: 18px !important;
+	right: 18px !important;
+	transform: none !important;
+}
+
+@media (max-width: 960px) {
+	.v10-float-mini,
+	.v10-float-mini--tl,
+	.v10-float-mini--br {
+		position: static !important;
+		top: auto !important;
+		right: auto !important;
+		bottom: auto !important;
+		left: auto !important;
+		transform: none !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		margin-top: 10px !important;
+		box-sizing: border-box !important;
+	}
+
+	.v10-stage-emergency {
+		top: 12px !important;
+		right: 12px !important;
+		max-width: calc(100% - 24px) !important;
+		transform: none !important;
+	}
+
+	.v10-stage-nav {
+		margin-top: 14px !important;
+	}
+}
+
+/* 5. FLOATING DOCK & ACCESSIBILITY DIALOG — ZERO OVERLAP + >= 44px TARGETS */
+.omid-fab-dock {
+	z-index: 900 !important;
+}
+
+.omid-fab-btn {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+}
+
+/* Desktop: place accessibility panel neatly BESIDE the dock (never overlapping it) */
+.omid-a11y-panel {
+	position: fixed !important;
+	bottom: 24px !important;
+	left: 84px !important;
+	right: auto !important;
+	width: 296px !important;
+	max-width: calc(100vw - 104px) !important;
+	box-sizing: border-box !important;
+	z-index: 1200 !important;
+}
+
+[dir="ltr"] .omid-a11y-panel {
+	left: auto !important;
+	right: 84px !important;
+}
+
+.omid-a11y-close {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	border-radius: 10px !important;
+	padding: 0 !important;
+}
+
+.omid-a11y-btns {
+	display: flex !important;
+	gap: 6px !important;
+	flex-wrap: wrap;
+}
+
+.omid-a11y-btns button,
+.omid-a11y-switch {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	padding: 8px 12px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+}
+
+@media (max-width: 1060px) {
+	/* Hide desktop floating rail completely on tablet/mobile so zero overlap can occur */
+	.omid-fab-dock {
+		display: none !important;
+		visibility: hidden !important;
+		pointer-events: none !important;
+	}
+
+	/* Mobile accessibility panel docks cleanly above mobile bottom bar */
+	.omid-a11y-panel,
+	[dir="ltr"] .omid-a11y-panel {
+		bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+		left: 12px !important;
+		right: 12px !important;
+		width: auto !important;
+		max-width: calc(100vw - 24px) !important;
+	}
+}
+
+/* 6. HEADER HAMBURGER + HIDDEN DESKTOP NAV + OFF-CANVAS MOBILE DRAWER */
+@media (max-width: 1060px) {
+	.main-nav {
+		display: none !important;
+	}
+
+	#omid-mobile-toggle,
+	.mobile-toggle,
+	.mobile-toggle-right {
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		min-width: 44px !important;
+		min-height: 44px !important;
+		width: 44px !important;
+		height: 44px !important;
+		flex-shrink: 0 !important;
+	}
+
+	.site-header .header-inner {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: space-between !important;
+		flex-wrap: nowrap !important;
+		gap: 8px !important;
+		min-height: 62px;
+	}
+
+	.brand {
+		min-width: 0 !important;
+		flex: 1 1 auto !important;
+		overflow: hidden;
+	}
+
+	.brand-title-full {
+		display: none !important;
+	}
+
+	.brand-title-short {
+		display: block !important;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+.mobile-drawer,
+.ipd-mobile-drawer {
+	position: fixed !important;
+	top: 0 !important;
+	right: 0 !important;
+	left: auto !important;
+	bottom: 0 !important;
+	width: min(84vw, 304px) !important;
+	max-width: calc(100vw - 24px) !important;
+	box-sizing: border-box !important;
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+	-webkit-overflow-scrolling: touch;
+	transform: translate3d(105%, 0, 0) !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+	transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s ease !important;
+	z-index: 980 !important;
+}
+
+.mobile-drawer.open,
+.ipd-mobile-drawer.open {
+	transform: translate3d(0, 0, 0) !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+}
+
+.mobile-drawer-backdrop {
+	z-index: 970 !important;
+}
+
+.mobile-drawer-head {
+	gap: 8px;
+	padding: 12px 14px !important;
+}
+
+.mobile-drawer-close {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+	flex-shrink: 0;
+}
+
+.mobile-drawer-links a,
+.mobile-drawer-links button,
+.ipd-mobile-drawer a {
+	min-height: 44px !important;
+	padding: 10px 12px !important;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	box-sizing: border-box;
+}
+
+.mobile-drawer-emergency {
+	margin: 12px 12px 6px !important;
+	padding: 10px 12px !important;
+	flex-wrap: wrap;
+	gap: 8px;
+	max-width: calc(100% - 24px);
+	box-sizing: border-box;
+}
+
+.mobile-drawer-footer {
+	padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+	display: grid;
+	gap: 8px;
+}
+
+.mobile-drawer-footer .btn {
+	width: 100%;
+	min-height: 46px;
+	justify-content: center;
+}
+
+.omid-mobile-bottom-bar {
+	left: 0 !important;
+	right: 0 !important;
+	width: 100% !important;
+	max-width: 100vw !important;
+	box-sizing: border-box !important;
+	padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+	z-index: 950 !important;
+}
+
+.omid-mobile-bottom-bar .mob-bar-item {
+	min-height: 48px !important;
+	min-width: 44px !important;
+}
+
+/* 7. LIVE CAPACITY PILL & PATIENT SELF-SERVICE CONTROLS */
+.omid-capacity-pill {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin: 12px 0 14px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	border: 1px solid rgba(242, 210, 139, 0.3);
+	background: rgba(14, 124, 123, 0.14);
+	color: var(--fg, #f8fafc);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.omid-capacity-pill.is-full {
+	background: rgba(239, 68, 68, 0.16);
+	border-color: rgba(248, 113, 113, 0.45);
+	color: #fecaca;
+}
+
+.omid-capacity-pill.is-low {
+	background: rgba(245, 158, 11, 0.16);
+	border-color: rgba(251, 191, 36, 0.45);
+	color: #fde68a;
+}
+
+.omid-capacity-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 800;
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.omid-track-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.omid-track-actions .btn {
+	min-height: 44px;
+	font-size: 12.6px;
+	padding: 8px 12px;
+}
+
+.omid-reschedule-panel {
+	margin-top: 12px;
+	padding: 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(242, 210, 139, 0.28);
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.omid-history-list {
+	display: grid;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.omid-history-item {
+	padding: 11px 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(255, 255, 255, 0.04);
+	font-size: 12.8px;
+	line-height: 1.75;
+}
+
+/* 8. RESPONSIVE MOBILE STACKING (<= 768px, 430px, 390px, 360px, 320px) */
+@media (max-width: 768px) {
+	body {
+		padding-bottom: 76px;
+	}
+
+	.container {
+		padding-left: 14px !important;
+		padding-right: 14px !important;
+	}
+
+	.site-header .header-inner {
+		padding-left: 12px !important;
+		padding-right: 12px !important;
+	}
+
+	/* Keep header single-row and clean on mobile: hide Lab CTA, compact Book CTA */
+	.header-cta {
+		display: inline-flex !important;
+		align-items: center;
+		gap: 6px !important;
+		flex-shrink: 0 !important;
+		margin-right: 0 !important;
+	}
+
+	.header-cta .header-lab-btn {
+		display: none !important;
+	}
+
+	.header-cta .header-book-btn {
+		min-height: 44px !important;
+		padding: 0 12px !important;
+		font-size: 12px !important;
+		white-space: nowrap;
+	}
+
+	/* Top bar stacks cleanly on mobile without overflow */
+	.top-lang-only-inner {
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 8px !important;
+		padding: 8px 12px !important;
+	}
+
+	.omid-top-search-form {
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 0 !important;
+		padding: 2px 10px 2px 2px !important;
+	}
+
+	.omid-top-search-form input {
+		min-width: 0 !important;
+		width: 100% !important;
+		flex: 1 1 auto !important;
+	}
+
+	.omid-lang-switcher {
+		justify-content: center !important;
+		width: 100%;
+	}
+
+	/* Single-column stacking for Appointment Form, 4-Filter Doctors Row & All Grids */
+	.v10-hero-grid,
+	.v10-dock-grid,
+	.v10-booking-grid,
+	.v10-bento-grid,
+	.v10-diag-grid,
+	.v6-dept-grid,
+	.v10-doc-grid,
+	.v10-accred-card,
+	.v10-footer-top-cards,
+	.v10-footer-main,
+	.lux-article-layout,
+	.reception-grid,
+	.form-grid,
+	.doctors-grid,
+	.depts-grid,
+	.cards-grid,
+	.footer-grid,
+	.hero-grid,
+	.ipd-hero-grid,
+	.ipd-grid-2,
+	.ipd-grid-3 {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 14px !important;
+	}
+
+	.v10-booking-grid > *,
+	.v10-bento-grid > *,
+	.form-grid > *,
+	.doctors-grid > *,
+	.depts-grid > *,
+	.cards-grid > *,
+	.footer-grid > *,
+	.v10-doc-grid > *,
+	.v6-dept-grid > *,
+	.lux-article-layout > * {
+		min-width: 0 !important;
+		max-width: 100% !important;
+	}
+
+	/* Force 4-Filter Doctors Row & Department Filter Bar into clean 1-column stack */
+	.filter-bar {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 10px !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+
+	.filter-bar > *,
+	.filter-bar .search-box,
+	.filter-bar select,
+	.filter-bar .v10-glass-select,
+	.filter-bar .v10-check-pill,
+	.filter-bar .btn {
+		width: 100% !important;
+		min-width: 0 !important;
+		max-width: 100% !important;
+		flex: none !important;
+		box-sizing: border-box !important;
+	}
+
+	.v10-booking-card,
+	.card,
+	.doctor-card,
+	.dept-card,
+	.tariff-card,
+	.lux-archive-filter-glass {
+		padding: 18px 14px !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+
+	/* Touch-friendly controls >= 44px */
+	input[type="text"],
+	input[type="tel"],
+	input[type="email"],
+	input[type="date"],
+	input[type="search"],
+	select,
+	textarea,
+	.btn,
+	button.btn {
+		min-height: 44px !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+
+	.v10-search-bar {
+		flex-wrap: wrap !important;
+		border-radius: 20px !important;
+		padding: 8px 12px !important;
+	}
+
+	.v10-search-bar .btn {
+		width: 100% !important;
+		justify-content: center;
+	}
+
+	/* Tables scroll safely inside container without widening page */
+	table {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	/* Hero & filter chips wrap cleanly */
+	.hero-actions,
+	.hero-cta-row,
+	.v10-hero-ctas,
+	.v10-tags-row,
+	.filter-chips,
+	.specialty-chips,
+	#omid-doc-filters,
+	.ipd-lang-switch {
+		flex-wrap: wrap !important;
+		max-width: 100% !important;
+	}
+}
+
+@media (max-width: 430px) {
+	.container {
+		padding-left: 12px !important;
+		padding-right: 12px !important;
+	}
+
+	.hero-title,
+	.v10-hero-title,
+	h1 {
+		font-size: clamp(22px, 6.2vw, 29px) !important;
+		line-height: 1.35 !important;
+		overflow-wrap: break-word;
+	}
+
+	h2 {
+		font-size: clamp(19px, 5.2vw, 24px) !important;
+		line-height: 1.4 !important;
+	}
+
+	.v10-hero-counters {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+		gap: 8px !important;
+	}
+
+	.v10-counter-card {
+		padding: 12px 6px !important;
+	}
+
+	.header-cta .header-book-btn {
+		padding: 0 10px !important;
+		font-size: 11.4px !important;
+	}
+}
+
+@media (max-width: 360px) {
+	.container {
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+
+	.site-header .header-inner {
+		padding-left: 8px !important;
+		padding-right: 8px !important;
+		gap: 6px !important;
+	}
+
+	/* At <= 360px (including 320px), hide header CTA since bottom bar + drawer carry it */
+	.header-cta {
+		display: none !important;
+	}
+
+	.brand-mark img {
+		width: 32px !important;
+		height: 32px !important;
+	}
+
+	.v10-hero-counters {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.omid-mobile-bottom-bar .mob-bar-item {
+		font-size: 10.2px !important;
+		padding: 6px 2px !important;
+	}
+
+	.v10-booking-card {
+		padding: 14px 12px !important;
+	}
+}

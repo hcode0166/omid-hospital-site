@@ -1,0 +1,77 @@
+/* ==========================================================================
+   OMID HOSPITAL TYPOGRAPHY SYSTEM (v6.0.0)
+   100% Self-Hosted Static WOFF2 · Farsi Digits (FD) + Round-Dots Display (RD-FD)
+   ========================================================================== */
+
+@font-face {
+	font-family: "OmidSans";
+	src: url("../fonts/Vazirmatn-FD-Light.woff2") format("woff2");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidSans";
+	src: url("../fonts/Vazirmatn-FD-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidSans";
+	src: url("../fonts/Vazirmatn-FD-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidSans";
+	src: url("../fonts/Vazirmatn-FD-SemiBold.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidSans";
+	src: url("../fonts/Vazirmatn-FD-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidSans";
+	src: url("../fonts/Vazirmatn-FD-ExtraBold.woff2") format("woff2");
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidSans";
+	src: url("../fonts/Vazirmatn-FD-Black.woff2") format("woff2");
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Display Headings Font: Round-Dots Farsi Digits for Editorial Luxury Look */
+@font-face {
+	font-family: "OmidDisplay";
+	src: url("../fonts/Vazirmatn-RD-FD-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidDisplay";
+	src: url("../fonts/Vazirmatn-RD-FD-ExtraBold.woff2") format("woff2");
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "OmidDisplay";
+	src: url("../fonts/Vazirmatn-RD-FD-Black.woff2") format("woff2");
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}

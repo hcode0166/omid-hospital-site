@@ -1,0 +1,691 @@
+/* Omid Hospital — Virtual Tour & 3D Building Explorer (v1.0.0) */
+
+.omid-vx-section {
+	position: relative;
+	padding: 28px 0 56px;
+}
+
+.omid-vx-shell {
+	display: grid;
+	gap: 22px;
+}
+
+.omid-vx-topbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 18px;
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(14px);
+	border: 1px solid rgba(13, 37, 63, 0.10);
+	box-shadow: 0 12px 30px rgba(13, 37, 63, 0.06);
+}
+
+.omid-vx-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.omid-vx-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 12.2px;
+	font-weight: 700;
+	background: rgba(11, 132, 158, 0.10);
+	color: #0b6e84;
+	border: 1px solid rgba(11, 132, 158, 0.22);
+}
+
+.omid-vx-pill.is-gold {
+	background: rgba(200, 150, 46, 0.14);
+	color: #8c6411;
+	border-color: rgba(200, 150, 46, 0.30);
+}
+
+.omid-vx-pill.is-live {
+	background: rgba(16, 185, 129, 0.12);
+	color: #047857;
+	border-color: rgba(16, 185, 129, 0.28);
+}
+
+.omid-vx-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.omid-vx-btn {
+	appearance: none;
+	border: 1px solid rgba(13, 37, 63, 0.14);
+	background: #ffffff;
+	color: #0d253f;
+	font-family: inherit;
+	font-size: 12.6px;
+	font-weight: 700;
+	padding: 8px 13px;
+	border-radius: 12px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.omid-vx-btn:hover {
+	border-color: #0b849e;
+	color: #0b849e;
+	transform: translateY(-1px);
+}
+
+.omid-vx-btn.is-active {
+	background: #0d253f;
+	border-color: #0d253f;
+	color: #ffffff;
+}
+
+/* =========================================================
+   1. VIRTUAL TOUR STAGE
+   ========================================================= */
+.omid-vt-stage-wrap {
+	position: relative;
+	border-radius: 24px;
+	overflow: hidden;
+	background: #071626;
+	border: 1px solid rgba(13, 37, 63, 0.18);
+	box-shadow: 0 24px 60px rgba(7, 22, 38, 0.22);
+}
+
+.omid-vt-viewport {
+	position: relative;
+	width: 100%;
+	height: clamp(360px, 60vh, 620px);
+	overflow: hidden;
+	cursor: grab;
+	user-select: none;
+	touch-action: pan-y;
+	background: radial-gradient(circle at 50% 35%, #123354 0%, #071626 100%);
+}
+
+.omid-vt-viewport.is-dragging {
+	cursor: grabbing;
+}
+
+.omid-vt-canvas-layer {
+	position: absolute;
+	inset: 0;
+	will-change: transform;
+	transform-origin: center center;
+	transition: opacity 0.28s ease;
+}
+
+.omid-vt-canvas-layer.is-switching {
+	opacity: 0.28;
+}
+
+.omid-vt-pano-bg {
+	position: absolute;
+	inset: -12% -25%;
+	background-size: cover;
+	background-position: 50% 50%;
+	background-repeat: repeat-x;
+	will-change: background-position, transform;
+}
+
+.omid-vt-vignette {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(180deg, rgba(7, 22, 38, 0.54) 0%, rgba(7, 22, 38, 0.04) 24%, rgba(7, 22, 38, 0.08) 70%, rgba(7, 22, 38, 0.78) 100%);
+}
+
+.omid-vt-hotspots {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.omid-vt-hotspot {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	pointer-events: auto;
+	border: 0;
+	background: rgba(7, 22, 38, 0.78);
+	color: #ffffff;
+	backdrop-filter: blur(10px);
+	border: 1.5px solid rgba(255, 255, 255, 0.45);
+	border-radius: 999px;
+	padding: 7px 14px 7px 10px;
+	font-family: inherit;
+	font-size: 12.2px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+	transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+	white-space: nowrap;
+}
+
+.omid-vt-hotspot:hover {
+	transform: translate(-50%, -54%) scale(1.04);
+	background: #0b849e;
+	border-color: #ffffff;
+}
+
+.omid-vt-hotspot-dot {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	background: #e3b144;
+	box-shadow: 0 0 0 5px rgba(227, 177, 68, 0.28);
+	flex-shrink: 0;
+}
+
+.omid-vt-hud-top {
+	position: absolute;
+	top: 16px;
+	inset-inline: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	z-index: 4;
+	pointer-events: none;
+}
+
+.omid-vt-hud-top > * {
+	pointer-events: auto;
+}
+
+.omid-vt-compass {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 13px;
+	border-radius: 999px;
+	background: rgba(7, 22, 38, 0.70);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	color: #f8fafc;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.omid-vt-hud-bottom {
+	position: absolute;
+	bottom: 0;
+	inset-inline: 0;
+	padding: 18px 20px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 14px;
+	z-index: 4;
+	color: #ffffff;
+}
+
+.omid-vt-scene-info h2 {
+	margin: 0 0 5px;
+	font-size: clamp(18px, 2.2vw, 24px);
+	font-weight: 900;
+	color: #ffffff;
+}
+
+.omid-vt-scene-info p {
+	margin: 0;
+	max-width: 660px;
+	font-size: 13.4px;
+	line-height: 1.75;
+	color: rgba(248, 250, 252, 0.88);
+}
+
+.omid-vt-embed-frame {
+	width: 100%;
+	height: clamp(360px, 60vh, 620px);
+	border: 0;
+	display: block;
+	background: #071626;
+}
+
+.omid-vt-thumbs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	gap: 12px;
+}
+
+.omid-vt-thumb {
+	appearance: none;
+	border: 1.5px solid rgba(13, 37, 63, 0.10);
+	border-radius: 16px;
+	overflow: hidden;
+	background: #ffffff;
+	padding: 0;
+	text-align: right;
+	cursor: pointer;
+	font-family: inherit;
+	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.omid-vt-thumb:hover {
+	transform: translateY(-2px);
+	border-color: rgba(11, 132, 158, 0.45);
+	box-shadow: 0 12px 24px rgba(13, 37, 63, 0.08);
+}
+
+.omid-vt-thumb.is-active {
+	border-color: #0b849e;
+	box-shadow: 0 0 0 3px rgba(11, 132, 158, 0.16), 0 14px 28px rgba(11, 132, 158, 0.14);
+}
+
+.omid-vt-thumb-img {
+	position: relative;
+	height: 94px;
+	overflow: hidden;
+	background: #0d253f;
+}
+
+.omid-vt-thumb-img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.35s ease;
+}
+
+.omid-vt-thumb:hover .omid-vt-thumb-img img {
+	transform: scale(1.06);
+}
+
+.omid-vt-thumb-floor {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: rgba(7, 22, 38, 0.78);
+	color: #ffffff;
+	font-size: 10.6px;
+	font-weight: 700;
+}
+
+.omid-vt-thumb-body {
+	padding: 10px 12px;
+}
+
+.omid-vt-thumb-body strong {
+	display: block;
+	font-size: 13px;
+	font-weight: 800;
+	color: #0d253f;
+	line-height: 1.45;
+}
+
+.omid-vt-thumb-body span {
+	display: block;
+	margin-top: 3px;
+	font-size: 11.4px;
+	color: #64748b;
+}
+
+/* =========================================================
+   2. 3D BUILDING EXPLORER
+   ========================================================= */
+.omid-b3d-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+	gap: 22px;
+	align-items: start;
+}
+
+.omid-b3d-stage {
+	position: relative;
+	min-height: 540px;
+	border-radius: 24px;
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 22% 18%, rgba(11, 132, 158, 0.26), transparent 46%),
+		radial-gradient(circle at 82% 82%, rgba(200, 150, 46, 0.22), transparent 45%),
+		linear-gradient(160deg, #071626 0%, #0d253f 56%, #091d33 100%);
+	border: 1px solid rgba(13, 37, 63, 0.20);
+	box-shadow: 0 24px 60px rgba(7, 22, 38, 0.22);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 18px;
+	cursor: grab;
+	user-select: none;
+	touch-action: pan-y;
+}
+
+.omid-b3d-stage.is-dragging {
+	cursor: grabbing;
+}
+
+.omid-b3d-stage-grid {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+	background-size: 36px 36px;
+}
+
+.omid-b3d-scene {
+	position: relative;
+	flex: 1;
+	min-height: 410px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	perspective: 1150px;
+	z-index: 2;
+}
+
+.omid-b3d-tower {
+	position: relative;
+	width: min(320px, 76vw);
+	height: 300px;
+	transform-style: preserve-3d;
+	transition: transform 0.22s ease-out;
+}
+
+.omid-b3d-slab {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 240px;
+	height: 150px;
+	margin-left: -120px;
+	margin-top: -75px;
+	border-radius: 18px;
+	border: 1.5px solid rgba(255, 255, 255, 0.28);
+	background: linear-gradient(135deg, rgba(20, 93, 160, 0.56), rgba(11, 132, 158, 0.44));
+	backdrop-filter: blur(6px);
+	color: #ffffff;
+	cursor: pointer;
+	transform-style: preserve-3d;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 14px 16px;
+	text-align: right;
+	font-family: inherit;
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+}
+
+.omid-b3d-slab[data-accent="gold"] {
+	background: linear-gradient(135deg, rgba(200, 150, 46, 0.62), rgba(140, 100, 17, 0.52));
+}
+
+.omid-b3d-slab[data-accent="ruby"] {
+	background: linear-gradient(135deg, rgba(212, 43, 74, 0.60), rgba(138, 16, 38, 0.52));
+}
+
+.omid-b3d-slab:hover {
+	border-color: rgba(255, 255, 255, 0.85);
+}
+
+.omid-b3d-slab.is-active {
+	border-color: #fef08a;
+	box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.45), 0 22px 46px rgba(11, 132, 158, 0.48);
+}
+
+.omid-b3d-slab-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.omid-b3d-slab-code {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 24px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: rgba(7, 22, 38, 0.65);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.4px;
+	direction: ltr;
+}
+
+.omid-b3d-slab-title {
+	font-size: 14px;
+	font-weight: 900;
+	color: #ffffff;
+}
+
+.omid-b3d-slab-sub {
+	font-size: 12px;
+	color: rgba(248, 250, 252, 0.90);
+	line-height: 1.5;
+}
+
+.omid-b3d-stage-foot {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	color: rgba(248, 250, 252, 0.82);
+	font-size: 12px;
+}
+
+.omid-b3d-inspector {
+	border-radius: 24px;
+	background: rgba(255, 255, 255, 0.94);
+	border: 1px solid rgba(13, 37, 63, 0.10);
+	box-shadow: 0 16px 40px rgba(13, 37, 63, 0.08);
+	overflow: hidden;
+}
+
+.omid-b3d-floor-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 14px 16px;
+	background: #f8fafc;
+	border-bottom: 1px solid rgba(13, 37, 63, 0.08);
+}
+
+.omid-b3d-floor-pill {
+	appearance: none;
+	border: 1px solid rgba(13, 37, 63, 0.12);
+	background: #ffffff;
+	color: #0d253f;
+	border-radius: 10px;
+	padding: 7px 11px;
+	font-family: inherit;
+	font-size: 12.2px;
+	font-weight: 800;
+	cursor: pointer;
+	transition: all 0.18s ease;
+}
+
+.omid-b3d-floor-pill.is-active {
+	background: #0b849e;
+	border-color: #0b849e;
+	color: #ffffff;
+}
+
+.omid-b3d-preview {
+	position: relative;
+	height: 180px;
+	background: #0d253f;
+	overflow: hidden;
+}
+
+.omid-b3d-preview img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.omid-b3d-preview-badge {
+	position: absolute;
+	bottom: 12px;
+	right: 12px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: rgba(7, 22, 38, 0.82);
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 800;
+}
+
+.omid-b3d-inspector-body {
+	padding: 18px;
+}
+
+.omid-b3d-inspector-body h2 {
+	margin: 0 0 6px;
+	font-size: 20px;
+	font-weight: 900;
+	color: #0d253f;
+}
+
+.omid-b3d-units {
+	display: grid;
+	gap: 10px;
+	margin: 14px 0 18px;
+}
+
+.omid-b3d-unit {
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: #f8fafc;
+	border: 1px solid rgba(13, 37, 63, 0.08);
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.omid-b3d-unit.is-red {
+	background: #fff1f2;
+	border-color: rgba(212, 43, 74, 0.25);
+}
+
+.omid-b3d-unit strong {
+	display: block;
+	font-size: 13.8px;
+	font-weight: 800;
+	color: #0d253f;
+}
+
+.omid-b3d-unit p {
+	margin: 4px 0 0;
+	font-size: 12.2px;
+	color: #475569;
+	line-height: 1.65;
+}
+
+.omid-b3d-unit-badge {
+	flex-shrink: 0;
+	padding: 4px 9px;
+	border-radius: 999px;
+	font-size: 11.4px;
+	font-weight: 800;
+	background: rgba(11, 132, 158, 0.12);
+	color: #0b6e84;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.omid-b3d-unit.is-red .omid-b3d-unit-badge {
+	background: #d42b4a;
+	color: #ffffff;
+}
+
+.omid-b3d-actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.omid-vx-asset-note {
+	padding: 14px 16px;
+	border-radius: 16px;
+	background: rgba(248, 250, 252, 0.92);
+	border: 1px dashed rgba(13, 37, 63, 0.18);
+	font-size: 12.6px;
+	color: #475569;
+	line-height: 1.8;
+}
+
+.omid-vx-asset-note code {
+	direction: ltr;
+	unicode-bidi: isolate;
+	background: rgba(13, 37, 63, 0.07);
+	padding: 2px 6px;
+	border-radius: 6px;
+	font-size: 11.8px;
+	color: #0d253f;
+}
+
+@media (max-width: 980px) {
+	.omid-b3d-grid {
+		grid-template-columns: 1fr;
+	}
+	.omid-b3d-stage {
+		min-height: 460px;
+	}
+}
+
+@media (max-width: 600px) {
+	.omid-vx-topbar {
+		padding: 12px 14px;
+	}
+	.omid-vt-viewport {
+		height: 360px;
+	}
+	.omid-vt-hud-bottom {
+		padding: 14px;
+	}
+	.omid-vt-thumbs {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.omid-b3d-slab {
+		width: 210px;
+		height: 126px;
+		margin-left: -105px;
+		margin-top: -63px;
+		padding: 11px 13px;
+	}
+	.omid-b3d-actions {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.omid-b3d-slab,
+	.omid-b3d-tower,
+	.omid-vt-canvas-layer,
+	.omid-vt-thumb-img img {
+		transition: none !important;
+	}
+}

@@ -1,0 +1,1935 @@
+/* ============================================================================
+   OMID HOSPITAL — LUMINOUS CLINICAL LUXURY (v12.0.0)
+   Light-First Premium Medical Design System
+   - Crisp Pure White (#ffffff) & Clinical Ice (#f6fafc) Surfaces
+   - Soft Medical Teal (#0b849e), Calm Sapphire (#145da0) & Warm Gold (#c9972c)
+   - Zero Heavy Dark Sections · High Contrast (>= 4.5:1) · Minimal Top Header
+   - Performant Animated Luminous Mesh/Wave Backdrop (prefers-reduced-motion)
+   - Unified Light-Harmonized 3D Glossy Icon System
+   - Complete Responsive Polish (320 / 360 / 390 / 430 / 1440px)
+   ============================================================================ */
+
+:root {
+	color-scheme: light !important;
+
+	/* Core Luminous Medical Palette */
+	--omid-white: #ffffff;
+	--omid-ice: #f6fafc;
+	--omid-mist: #eef6fa;
+	--omid-teal: #0b849e;
+	--omid-teal-deep: #076378;
+	--omid-teal-soft: #e6f6fa;
+	--omid-teal-border: rgba(11, 132, 158, 0.22);
+	--omid-sapphire: #145da0;
+	--omid-gold: #c9972c;
+	--omid-gold-hi: #dfa938;
+	--omid-gold-soft: #fdf7e9;
+	--omid-gold-border: rgba(201, 151, 44, 0.34);
+	--omid-navy: #0d253f;
+	--omid-ink: #132c47;
+	--omid-muted: #4b6580;
+	--omid-emergency: #d9304f;
+	--omid-emergency-soft: #fff1f4;
+
+	/* Override Legacy v10/v9 Dark Tokens Cleanly */
+	--midnight: #f6fafc !important;
+	--sapphire: #145da0 !important;
+	--teal: #0b849e !important;
+	--gold: #c9972c !important;
+	--gold-hi: #dfa938 !important;
+	--gold-light: #dfa938 !important;
+	--lux-gold-light: #c9972c !important;
+	--glass: rgba(255, 255, 255, 0.92) !important;
+	--glass-dark: rgba(255, 255, 255, 0.94) !important;
+	--glass-border: rgba(13, 37, 63, 0.1) !important;
+	--fg: #0d253f !important;
+	--fg-muted: #4b6580 !important;
+	--destructive: #d9304f !important;
+
+	--bg: #f6fafc !important;
+	--surface: #ffffff !important;
+	--ink: #0d253f !important;
+	--navy: #0d253f !important;
+	--navy-mid: #1a3b5c !important;
+	--muted: #4b6580 !important;
+	--border: rgba(13, 37, 63, 0.09) !important;
+	--border-strong: rgba(11, 132, 158, 0.24) !important;
+	--primary: #0b849e !important;
+	--primary-hover: #076378 !important;
+	--primary-soft: #e6f6fa !important;
+	--primary-border: rgba(11, 132, 158, 0.26) !important;
+	--success: #0d9488 !important;
+	--success-soft: #e6f9f6 !important;
+	--emergency: #d9304f !important;
+	--emergency-soft: #fff1f4 !important;
+	--emergency-border: rgba(217, 48, 79, 0.28) !important;
+
+	--gradient-gold: linear-gradient(135deg, #d7a53b 0%, #c49022 100%) !important;
+	--gradient-teal: linear-gradient(135deg, #0b849e 0%, #145da0 100%) !important;
+	--gradient-hero: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 250, 253, 0.9) 55%, rgba(232, 245, 250, 0.84) 100%) !important;
+	--shadow-glass: 0 1px 2px rgba(13, 37, 63, 0.04), 0 12px 30px -12px rgba(13, 37, 63, 0.09) !important;
+	--shadow-card-hover: 0 6px 16px -6px rgba(11, 132, 158, 0.14), 0 22px 42px -18px rgba(13, 37, 63, 0.14) !important;
+	--shadow-gold: 0 10px 24px -10px rgba(201, 151, 44, 0.45) !important;
+}
+
+/* ============================================================================
+   1. BASE TYPOGRAPHY & LUMINOUS ANIMATED BACKGROUND
+   ============================================================================ */
+html {
+	background: #f6fafc !important;
+	color: #0d253f !important;
+	overflow-x: clip !important;
+}
+
+body {
+	background: transparent !important;
+	color: #132c47 !important;
+	font-family: "OmidSans", "Vazirmatn", system-ui, -apple-system, sans-serif !important;
+	font-size: 15.5px !important;
+	line-height: 1.85 !important;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: #0d253f !important;
+	font-family: "OmidDisplay", "OmidSans", "Vazirmatn", system-ui, sans-serif !important;
+	letter-spacing: -0.01em;
+}
+
+p, li, td, th, label, span {
+	color: inherit;
+}
+
+a {
+	color: #0b849e;
+	transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a:hover {
+	color: #076378;
+}
+
+/* Top Reading Progress Bar */
+.omid-scroll-progress {
+	background: linear-gradient(90deg, #0b849e 0%, #22b8cf 50%, #c9972c 100%) !important;
+	height: 3px !important;
+	z-index: 1000 !important;
+}
+
+/* Performant Subtle Luminous Mesh/Aurora Animated Background */
+.omid-aura-canvas {
+	position: fixed !important;
+	inset: 0 !important;
+	z-index: -1 !important;
+	pointer-events: none !important;
+	overflow: hidden !important;
+	background:
+		radial-gradient(ellipse 90% 60% at 15% 0%, rgba(224, 244, 250, 0.9) 0%, transparent 65%),
+		radial-gradient(ellipse 75% 55% at 88% 12%, rgba(253, 246, 227, 0.72) 0%, transparent 60%),
+		linear-gradient(180deg, #ffffff 0%, #f6fafc 45%, #f2f8fb 100%) !important;
+}
+
+.omid-aura-orb {
+	position: absolute !important;
+	border-radius: 50% !important;
+	will-change: transform;
+	pointer-events: none !important;
+}
+
+.omid-aura-orb--1 {
+	width: 38rem !important;
+	height: 38rem !important;
+	top: -12rem !important;
+	right: -10rem !important;
+	background: radial-gradient(circle, rgba(14, 165, 201, 0.14) 0%, rgba(14, 165, 201, 0) 70%) !important;
+	filter: blur(54px) !important;
+	opacity: 1 !important;
+	animation: omidLuminousDrift1 22s ease-in-out infinite alternate !important;
+}
+
+.omid-aura-orb--2 {
+	width: 34rem !important;
+	height: 34rem !important;
+	top: 32% !important;
+	left: -10rem !important;
+	background: radial-gradient(circle, rgba(20, 184, 166, 0.13) 0%, rgba(20, 184, 166, 0) 70%) !important;
+	filter: blur(58px) !important;
+	opacity: 1 !important;
+	animation: omidLuminousDrift2 26s ease-in-out infinite alternate !important;
+}
+
+.omid-aura-orb--3 {
+	width: 28rem !important;
+	height: 28rem !important;
+	bottom: -6rem !important;
+	right: 26% !important;
+	background: radial-gradient(circle, rgba(201, 151, 44, 0.11) 0%, rgba(201, 151, 44, 0) 70%) !important;
+	filter: blur(56px) !important;
+	opacity: 1 !important;
+	animation: omidLuminousDrift3 24s ease-in-out infinite alternate !important;
+}
+
+.omid-aura-grid {
+	position: absolute !important;
+	inset: 0 !important;
+	background-image: radial-gradient(rgba(11, 132, 158, 0.065) 1px, transparent 1px) !important;
+	background-size: 32px 32px !important;
+	opacity: 0.75 !important;
+}
+
+.omid-aura-cursor {
+	display: none !important;
+}
+
+@keyframes omidLuminousDrift1 {
+	0%   { transform: translate3d(0, 0, 0) scale(1); }
+	100% { transform: translate3d(-44px, 32px, 0) scale(1.08); }
+}
+
+@keyframes omidLuminousDrift2 {
+	0%   { transform: translate3d(0, 0, 0) scale(1); }
+	100% { transform: translate3d(48px, -36px, 0) scale(1.06); }
+}
+
+@keyframes omidLuminousDrift3 {
+	0%   { transform: translate3d(0, 0, 0) scale(1); }
+	100% { transform: translate3d(-32px, -28px, 0) scale(1.09); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.omid-aura-orb,
+	.v8-ecg-glow-path,
+	.v10-text-shine,
+	.omid-luminous-wave path {
+		animation: none !important;
+	}
+	*, *::before, *::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+html.omid-a11y-motion .omid-aura-orb,
+html.omid-a11y-motion .omid-luminous-wave path {
+	animation: none !important;
+}
+
+/* ============================================================================
+   2. MINIMAL, CLEAN FROSTED-WHITE TOP HEADER & NAVIGATION
+   ============================================================================ */
+.top-bar,
+.top-lang-only-bar,
+.ipd-topbar {
+	display: none !important;
+}
+
+.site-header,
+.site-header.is-scrolled {
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 300 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	max-width: 100% !important;
+	width: 100% !important;
+	background: rgba(255, 255, 255, 0.92) !important;
+	backdrop-filter: blur(18px) saturate(160%) !important;
+	-webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+	border: none !important;
+	border-bottom: 1px solid rgba(13, 37, 63, 0.08) !important;
+	box-shadow: 0 4px 20px -10px rgba(13, 37, 63, 0.08) !important;
+}
+
+.site-header .header-inner {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 14px !important;
+	min-height: 74px !important;
+	height: auto !important;
+	padding-top: 8px !important;
+	padding-bottom: 8px !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+}
+
+.site-header .brand {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 11px !important;
+	text-decoration: none !important;
+	flex-shrink: 0 !important;
+	min-width: 0 !important;
+}
+
+.site-header .brand-mark {
+	width: 44px !important;
+	height: 44px !important;
+	border-radius: 13px !important;
+	background: linear-gradient(145deg, #ffffff 0%, #e8f6fa 100%) !important;
+	border: 1px solid rgba(11, 132, 158, 0.2) !important;
+	box-shadow: 0 4px 12px -4px rgba(11, 132, 158, 0.18) !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 5px !important;
+	flex-shrink: 0 !important;
+}
+
+.site-header .brand-mark img {
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: contain !important;
+}
+
+.site-header .brand-divider {
+	display: none !important;
+}
+
+.site-header .brand-title {
+	color: #0d253f !important;
+	font-weight: 850 !important;
+	font-size: 14.5px !important;
+	line-height: 1.3 !important;
+	white-space: nowrap !important;
+}
+
+.site-header .brand-title-full {
+	display: none !important;
+}
+
+.site-header .brand-title-short {
+	display: block !important;
+}
+
+.site-header .brand-sub {
+	color: #4b6580 !important;
+	font-size: 11.4px !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
+}
+
+/* Desktop Navigation */
+.site-header .main-nav {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 4px !important;
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+}
+
+.site-header .main-nav a {
+	color: #1c3a57 !important;
+	font-size: 13.6px !important;
+	font-weight: 700 !important;
+	padding: 9px 12px !important;
+	border-radius: 10px !important;
+	white-space: nowrap !important;
+	text-decoration: none !important;
+	position: relative !important;
+	background: transparent !important;
+	border: 1px solid transparent !important;
+}
+
+.site-header .main-nav a:hover,
+.site-header .main-nav a:focus-visible {
+	color: #076378 !important;
+	background: #eaf7fa !important;
+	border-color: rgba(11, 132, 158, 0.14) !important;
+}
+
+.site-header .main-nav a.is-active,
+.site-header .main-nav a.active,
+.site-header .main-nav a[aria-current="page"] {
+	color: #076378 !important;
+	background: #e6f6fa !important;
+	border-color: rgba(11, 132, 158, 0.22) !important;
+}
+
+/* Header CTAs */
+.site-header .header-cta {
+	display: flex !important;
+	align-items: center !important;
+	gap: 9px !important;
+	flex-shrink: 0 !important;
+}
+
+.site-header .header-lab-btn {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.28) !important;
+	box-shadow: 0 2px 8px -4px rgba(13, 37, 63, 0.1) !important;
+	font-weight: 750 !important;
+	font-size: 13px !important;
+	padding: 0 14px !important;
+	min-height: 42px !important;
+	border-radius: 11px !important;
+	white-space: nowrap !important;
+}
+
+.site-header .header-lab-btn:hover {
+	background: #eaf7fa !important;
+	border-color: #0b849e !important;
+	color: #076378 !important;
+	transform: translateY(-1px);
+}
+
+.site-header .header-book-btn {
+	background: linear-gradient(135deg, #0b849e 0%, #145da0 100%) !important;
+	color: #ffffff !important;
+	border: 1px solid rgba(255, 255, 255, 0.25) !important;
+	box-shadow: 0 8px 20px -8px rgba(11, 132, 158, 0.55) !important;
+	font-weight: 800 !important;
+	font-size: 13px !important;
+	padding: 0 16px !important;
+	min-height: 42px !important;
+	border-radius: 11px !important;
+	white-space: nowrap !important;
+}
+
+.site-header .header-book-btn:hover {
+	background: linear-gradient(135deg, #076378 0%, #0f4c85 100%) !important;
+	color: #ffffff !important;
+	transform: translateY(-1px);
+	box-shadow: 0 12px 24px -8px rgba(11, 132, 158, 0.65) !important;
+}
+
+/* Mobile Hamburger Toggle */
+#omid-mobile-toggle,
+.site-header .mobile-toggle {
+	display: none !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 44px !important;
+	height: 44px !important;
+	min-width: 44px !important;
+	min-height: 44px !important;
+	border-radius: 12px !important;
+	background: #ffffff !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.24) !important;
+	color: #0d253f !important;
+	box-shadow: 0 3px 10px -4px rgba(13, 37, 63, 0.12) !important;
+	cursor: pointer !important;
+	padding: 0 !important;
+}
+
+#omid-mobile-toggle:hover {
+	background: #e6f6fa !important;
+	border-color: #0b849e !important;
+}
+
+/* ============================================================================
+   3. CLEAN LIGHT MOBILE DRAWER & LANGUAGE SWITCHER (DRAWER + FOOTER ONLY)
+   ============================================================================ */
+.mobile-drawer-backdrop {
+	background: rgba(13, 37, 63, 0.38) !important;
+	backdrop-filter: blur(6px) !important;
+}
+
+.mobile-drawer,
+.ipd-mobile-drawer {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border-left: 1px solid rgba(13, 37, 63, 0.1) !important;
+	box-shadow: -16px 0 48px -12px rgba(13, 37, 63, 0.2) !important;
+}
+
+.mobile-drawer-head {
+	background: linear-gradient(135deg, #f4fafc 0%, #ffffff 100%) !important;
+	border-bottom: 1px solid rgba(13, 37, 63, 0.08) !important;
+	padding: 16px 18px !important;
+}
+
+.mobile-drawer-close {
+	background: #f1f7fa !important;
+	color: #0d253f !important;
+	border: 1px solid rgba(13, 37, 63, 0.12) !important;
+	width: 40px !important;
+	height: 40px !important;
+	min-width: 40px !important;
+	min-height: 40px !important;
+	border-radius: 11px !important;
+}
+
+.mobile-drawer-close:hover {
+	background: #e6f6fa !important;
+	color: #076378 !important;
+}
+
+.mobile-drawer-emergency {
+	background: linear-gradient(135deg, #fff5f6 0%, #fff0f3 100%) !important;
+	border: 1px solid rgba(217, 48, 79, 0.22) !important;
+	color: #881337 !important;
+	border-radius: 14px !important;
+	margin: 10px 16px !important;
+	padding: 12px 14px !important;
+}
+
+.mobile-drawer-links {
+	padding: 8px 14px 16px !important;
+	gap: 4px !important;
+}
+
+.mobile-drawer-links a {
+	color: #16324f !important;
+	background: transparent !important;
+	border: 1px solid transparent !important;
+	border-radius: 12px !important;
+	padding: 11px 13px !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	min-height: 44px !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 11px !important;
+}
+
+.mobile-drawer-links a:hover,
+.mobile-drawer-links a:focus-visible,
+.mobile-drawer-links a.active {
+	background: #eaf7fa !important;
+	color: #076378 !important;
+	border-color: rgba(11, 132, 158, 0.2) !important;
+}
+
+.mobile-drawer-footer {
+	background: #f8fbfd !important;
+	border-top: 1px solid rgba(13, 37, 63, 0.08) !important;
+	padding: 14px 16px !important;
+}
+
+/* Language Switcher (Drawer & Footer Only) */
+.omid-lang-switcher.is-drawer,
+.omid-lang-switcher.is-footer,
+.ipd-lang-switcher {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 4px !important;
+	background: #eef6fa !important;
+	border: 1px solid rgba(11, 132, 158, 0.2) !important;
+	border-radius: 999px !important;
+	padding: 4px !important;
+}
+
+.omid-lang-switcher.is-drawer {
+	width: 100% !important;
+	justify-content: space-between !important;
+}
+
+.omid-lang-switcher .omid-lang-btn,
+.ipd-lang-switcher .ipd-lang-btn {
+	background: transparent !important;
+	color: #1c3a57 !important;
+	border: none !important;
+	border-radius: 999px !important;
+	padding: 6px 13px !important;
+	min-height: 36px !important;
+	font-size: 12.6px !important;
+	font-weight: 750 !important;
+	cursor: pointer !important;
+}
+
+.omid-lang-switcher .omid-lang-btn:hover,
+.ipd-lang-switcher .ipd-lang-btn:hover {
+	background: rgba(11, 132, 158, 0.1) !important;
+	color: #076378 !important;
+}
+
+.omid-lang-switcher .omid-lang-btn.active,
+.ipd-lang-switcher .ipd-lang-btn.active {
+	background: linear-gradient(135deg, #0b849e 0%, #145da0 100%) !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 12px -4px rgba(11, 132, 158, 0.45) !important;
+}
+
+/* ============================================================================
+   4. UNIFIED BUTTON SYSTEM (LIGHT LUXURY)
+   ============================================================================ */
+.btn,
+button.btn,
+a.btn {
+	font-family: inherit !important;
+	font-weight: 750 !important;
+	border-radius: 12px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	text-decoration: none !important;
+	cursor: pointer !important;
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #0b849e 0%, #145da0 100%) !important;
+	color: #ffffff !important;
+	border: 1px solid rgba(255, 255, 255, 0.2) !important;
+	box-shadow: 0 8px 22px -8px rgba(11, 132, 158, 0.52) !important;
+}
+
+.btn-primary:hover {
+	background: linear-gradient(135deg, #076378 0%, #0f4c85 100%) !important;
+	color: #ffffff !important;
+	transform: translateY(-2px);
+}
+
+.btn-gold {
+	background: linear-gradient(135deg, #d7a53b 0%, #bd891e 100%) !important;
+	color: #ffffff !important;
+	border: 1px solid rgba(255, 255, 255, 0.25) !important;
+	box-shadow: 0 8px 22px -8px rgba(189, 137, 30, 0.52) !important;
+}
+
+.btn-gold:hover {
+	background: linear-gradient(135deg, #c7952c 0%, #a57515 100%) !important;
+	color: #ffffff !important;
+	transform: translateY(-2px);
+}
+
+.btn-outline,
+.btn-glass,
+.btn-glass-dark {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.28) !important;
+	box-shadow: 0 3px 12px -6px rgba(13, 37, 63, 0.1) !important;
+}
+
+.btn-outline:hover,
+.btn-glass:hover,
+.btn-glass-dark:hover {
+	background: #eaf7fa !important;
+	border-color: #0b849e !important;
+	color: #076378 !important;
+	transform: translateY(-2px);
+}
+
+.btn-emergency {
+	background: linear-gradient(135deg, #e11d48 0%, #be123c 100%) !important;
+	color: #ffffff !important;
+	border: none !important;
+	box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.45) !important;
+}
+
+/* ============================================================================
+   5. LUMINOUS HERO SECTION (AIRY, BRIGHT, ZERO MURKY DARKNESS)
+   ============================================================================ */
+.v10-hero {
+	position: relative !important;
+	background: transparent !important;
+	padding: 52px 0 68px !important;
+	min-height: auto !important;
+	overflow: hidden !important;
+}
+
+.v10-hero-bg-layer {
+	opacity: 0.2 !important;
+	filter: saturate(0.85) brightness(1.08) !important;
+}
+
+.v10-hero-scrim {
+	background:
+		radial-gradient(circle at 80% 20%, rgba(230, 246, 250, 0.88) 0%, transparent 55%),
+		radial-gradient(circle at 18% 75%, rgba(253, 247, 233, 0.78) 0%, transparent 52%),
+		linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 250, 252, 0.9) 55%, rgba(235, 246, 251, 0.84) 100%) !important;
+}
+
+.v10-hero-blob {
+	background: radial-gradient(circle, rgba(11, 132, 158, 0.14) 0%, transparent 70%) !important;
+}
+
+.v10-hero-badge {
+	background: rgba(255, 255, 255, 0.92) !important;
+	color: #076378 !important;
+	border: 1px solid rgba(201, 151, 44, 0.36) !important;
+	box-shadow: 0 6px 18px -8px rgba(13, 37, 63, 0.12) !important;
+	font-weight: 800 !important;
+	padding: 7px 15px !important;
+	border-radius: 999px !important;
+}
+
+.v10-hero-title {
+	color: #0d253f !important;
+	text-shadow: none !important;
+}
+
+.v10-hero-title .v10-text-shine {
+	background: linear-gradient(120deg, #0b849e 0%, #145da0 48%, #c9972c 100%) !important;
+	-webkit-background-clip: text !important;
+	background-clip: text !important;
+	-webkit-text-fill-color: transparent !important;
+}
+
+.v10-hero-lead {
+	color: #3d5670 !important;
+	font-size: 16px !important;
+	font-weight: 500 !important;
+}
+
+/* Hero Search Bar — Clean Elevated Pure White */
+.v10-search-bar {
+	background: #ffffff !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.24) !important;
+	box-shadow: 0 12px 32px -12px rgba(13, 37, 63, 0.14) !important;
+	border-radius: 16px !important;
+	padding: 6px 12px 6px 6px !important;
+}
+
+.v10-search-bar:focus-within {
+	border-color: #0b849e !important;
+	box-shadow: 0 0 0 4px rgba(11, 132, 158, 0.12), 0 14px 32px -12px rgba(13, 37, 63, 0.16) !important;
+}
+
+.v10-search-bar input {
+	color: #0d253f !important;
+	background: transparent !important;
+	font-size: 14.5px !important;
+}
+
+.v10-search-bar input::placeholder {
+	color: #6b8299 !important;
+}
+
+/* Quick Specialty Chips */
+.hero-tag-btn,
+.v10-tags-row .hero-tag-btn {
+	background: #ffffff !important;
+	color: #16324f !important;
+	border: 1px solid rgba(13, 37, 63, 0.12) !important;
+	box-shadow: 0 2px 8px -4px rgba(13, 37, 63, 0.08) !important;
+	font-weight: 700 !important;
+	border-radius: 999px !important;
+}
+
+.hero-tag-btn:hover,
+.hero-tag-btn.active {
+	background: #0b849e !important;
+	color: #ffffff !important;
+	border-color: #0b849e !important;
+}
+
+/* Hero 3D Stage Showcase Card */
+.v10-stage-card {
+	background: #ffffff !important;
+	border: 4px solid #ffffff !important;
+	border-radius: 26px !important;
+	box-shadow: 0 24px 54px -20px rgba(13, 37, 63, 0.22), 0 0 0 1px rgba(11, 132, 158, 0.14) !important;
+}
+
+/* Keep ONLY subtle localized bottom gradient over slide photo so white caption is crisp */
+.v10-stage-slide-cap {
+	background: linear-gradient(180deg, rgba(13, 37, 63, 0) 0%, rgba(13, 37, 63, 0.78) 100%) !important;
+	color: #ffffff !important;
+}
+
+.v10-stage-slide-cap strong {
+	color: #ffffff !important;
+}
+
+.v10-stage-slide-cap span {
+	color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.v10-float-mini {
+	background: rgba(255, 255, 255, 0.96) !important;
+	color: #0d253f !important;
+	border: 1px solid rgba(11, 132, 158, 0.18) !important;
+	box-shadow: 0 12px 28px -10px rgba(13, 37, 63, 0.18) !important;
+}
+
+.v10-float-mini strong {
+	color: #0d253f !important;
+}
+
+.v10-float-mini span {
+	color: #4b6580 !important;
+}
+
+.v10-stage-emergency {
+	background: rgba(255, 255, 255, 0.95) !important;
+	color: #be123c !important;
+	border: 1px solid rgba(217, 48, 79, 0.26) !important;
+	box-shadow: 0 8px 20px -8px rgba(217, 48, 79, 0.24) !important;
+	font-weight: 800 !important;
+}
+
+.v10-stage-arrow {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1px solid rgba(13, 37, 63, 0.14) !important;
+	box-shadow: 0 4px 12px -4px rgba(13, 37, 63, 0.12) !important;
+}
+
+.v10-stage-arrow:hover {
+	background: #0b849e !important;
+	color: #ffffff !important;
+	border-color: #0b849e !important;
+}
+
+.v10-stage-dot {
+	background: rgba(13, 37, 63, 0.16) !important;
+}
+
+.v10-stage-dot.is-active {
+	background: #0b849e !important;
+}
+
+/* Hero Counter Cards */
+.v10-counter-card {
+	background: #ffffff !important;
+	border: 1px solid rgba(13, 37, 63, 0.09) !important;
+	border-top: 3px solid #c9972c !important;
+	border-radius: 16px !important;
+	box-shadow: 0 8px 24px -12px rgba(13, 37, 63, 0.1) !important;
+}
+
+.v10-counter-card strong,
+.v10-counter-card .v6-stat-num {
+	color: #0b849e !important;
+}
+
+.v10-counter-card span {
+	color: #4b6580 !important;
+	font-weight: 700 !important;
+}
+
+/* Gentle Animated ECG Ribbon */
+.v10-ecg-bottom {
+	color: rgba(11, 132, 158, 0.24) !important;
+}
+
+/* ============================================================================
+   6. UNIFIED LIGHT CARDS, SECTIONS, FORMS, DOCTORS, TARIFFS, GALLERY & MODALS
+   ============================================================================ */
+.section,
+.lux-section {
+	background: transparent !important;
+	color: #132c47 !important;
+}
+
+.section:nth-of-type(even) {
+	background: linear-gradient(180deg, rgba(238, 246, 250, 0.55) 0%, rgba(246, 250, 252, 0.35) 100%) !important;
+}
+
+.section-kicker,
+.lux-eyebrow,
+.eyebrow {
+	color: #0b849e !important;
+	background: #e6f6fa !important;
+	border: 1px solid rgba(11, 132, 158, 0.2) !important;
+	font-weight: 800 !important;
+	border-radius: 999px !important;
+	padding: 5px 14px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 7px !important;
+}
+
+.section-head h2 {
+	color: #0d253f !important;
+}
+
+.section-head p {
+	color: #4b6580 !important;
+}
+
+/* All Card Surfaces -> Crisp Pure White with Soft Shadow */
+.v10-glass,
+.card,
+.portal-card,
+.v6-dept-card,
+.v6-doc-card,
+.v6-hub-card,
+.v10-dock-card,
+.v10-doc-card,
+.v10-diag-card,
+.v10-why-card,
+.v10-news-card,
+.v10-acc-card,
+.omid-tariff-card,
+.moheb-step-card,
+.moheb-card,
+.faq-item,
+.lux-card,
+.wc-card,
+.v10-modal-row,
+.omid-content-search-card {
+	background: #ffffff !important;
+	color: #132c47 !important;
+	border: 1px solid rgba(13, 37, 63, 0.09) !important;
+	box-shadow: 0 2px 6px rgba(13, 37, 63, 0.03), 0 12px 28px -14px rgba(13, 37, 63, 0.09) !important;
+}
+
+.v10-dock-card:hover,
+.v10-doc-card:hover,
+.v6-dept-card:hover,
+.v10-diag-card:hover,
+.v10-news-card:hover,
+.omid-tariff-card:hover,
+.moheb-step-card:hover {
+	border-color: rgba(11, 132, 158, 0.3) !important;
+	box-shadow: var(--shadow-card-hover) !important;
+	transform: translateY(-3px);
+}
+
+.v10-dock-card h3,
+.v10-doc-card h3,
+.v6-dept-card h3,
+.v10-diag-card h3,
+.v10-news-card h3,
+.omid-tariff-card h3,
+.v10-why-card h3 {
+	color: #0d253f !important;
+}
+
+.v10-dock-card p,
+.v10-doc-card p,
+.v6-dept-card p,
+.v10-diag-card p,
+.v10-news-card p,
+.omid-tariff-note,
+.v10-why-card p {
+	color: #4b6580 !important;
+}
+
+/* Badges & Chips Inside Cards */
+.omid-tariff-badge,
+.v10-doc-spec,
+.v6-dept-tag,
+.badge,
+.pill {
+	background: #e6f6fa !important;
+	color: #076378 !important;
+	border: 1px solid rgba(11, 132, 158, 0.2) !important;
+	font-weight: 750 !important;
+}
+
+.omid-tariff-cov {
+	background: #fdf7e9 !important;
+	color: #9a6c10 !important;
+	border: 1px solid rgba(201, 151, 44, 0.32) !important;
+}
+
+.omid-tariff-base {
+	color: #0d253f !important;
+}
+
+.omid-tariff-pay {
+	color: #0b849e !important;
+}
+
+/* Tariff & Doctor Filter Buttons */
+.omid-tariff-ins-btn,
+.omid-tariff-cat-btn,
+.filter-chip,
+.portal-tab {
+	background: #ffffff !important;
+	color: #1c3a57 !important;
+	border: 1px solid rgba(13, 37, 63, 0.14) !important;
+	font-weight: 750 !important;
+}
+
+.omid-tariff-ins-btn:hover,
+.omid-tariff-cat-btn:hover,
+.filter-chip:hover,
+.portal-tab:hover {
+	background: #eaf7fa !important;
+	border-color: #0b849e !important;
+	color: #076378 !important;
+}
+
+.omid-tariff-ins-btn.active,
+.omid-tariff-cat-btn.active,
+.filter-chip.active,
+.portal-tab.active {
+	background: linear-gradient(135deg, #0b849e 0%, #145da0 100%) !important;
+	color: #ffffff !important;
+	border-color: transparent !important;
+	box-shadow: 0 6px 16px -6px rgba(11, 132, 158, 0.45) !important;
+}
+
+/* Forms, Inputs, Selects & Textareas — High-Contrast Crisp White */
+input[type="text"],
+input[type="search"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(13, 37, 63, 0.16) !important;
+	border-radius: 12px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	border-color: #0b849e !important;
+	box-shadow: 0 0 0 3.5px rgba(11, 132, 158, 0.14) !important;
+	outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: #6b8299 !important;
+}
+
+.form-field label {
+	color: #16324f !important;
+	font-weight: 750 !important;
+}
+
+/* Tables (Tariffs, Schedules, Patient History) */
+table {
+	background: #ffffff !important;
+	color: #132c47 !important;
+	border-color: rgba(13, 37, 63, 0.1) !important;
+}
+
+thead th {
+	background: #eef6fa !important;
+	color: #0d253f !important;
+	border-bottom: 1.5px solid rgba(11, 132, 158, 0.2) !important;
+}
+
+tbody tr:nth-child(even) {
+	background: #f9fcfe !important;
+}
+
+/* FAQ Accordion */
+.faq-q {
+	color: #0d253f !important;
+	background: transparent !important;
+}
+
+.faq-a {
+	color: #4b6580 !important;
+}
+
+/* Inner Archive & Single Page Heroes (Doctors, Departments, Contact, About, Gallery) */
+.lux-inner-hero {
+	background: linear-gradient(135deg, #ffffff 0%, #eef7fb 58%, #e4f3f8 100%) !important;
+	color: #0d253f !important;
+	border-bottom: 1px solid rgba(11, 132, 158, 0.14) !important;
+}
+
+.lux-inner-hero-bg {
+	opacity: 0.14 !important;
+}
+
+.lux-inner-hero-overlay {
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 248, 252, 0.86) 100%) !important;
+}
+
+.lux-inner-hero h1 {
+	color: #0d253f !important;
+}
+
+.lux-inner-hero-sub,
+.lux-breadcrumb,
+.lux-breadcrumb a {
+	color: #4b6580 !important;
+}
+
+.lux-hero-chip {
+	background: #ffffff !important;
+	color: #16324f !important;
+	border: 1px solid rgba(13, 37, 63, 0.12) !important;
+	box-shadow: 0 3px 10px -4px rgba(13, 37, 63, 0.08) !important;
+}
+
+.lux-hero-chip.is-gold {
+	background: #fdf7e9 !important;
+	color: #9a6c10 !important;
+	border-color: rgba(201, 151, 44, 0.34) !important;
+}
+
+/* Content Site-Wide Search Card */
+.omid-content-search-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: #ffffff;
+	border: 1.5px solid rgba(11, 132, 158, 0.24);
+	border-radius: 14px;
+	padding: 6px 12px 6px 6px;
+	box-shadow: 0 8px 22px -12px rgba(13, 37, 63, 0.12);
+	max-width: 560px;
+	width: 100%;
+}
+
+.omid-content-search-bar input {
+	flex: 1 1 auto !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 8px 4px !important;
+	min-height: 40px !important;
+}
+
+/* Modals & Accessibility Panel */
+.omid-modal-backdrop {
+	background: rgba(13, 37, 63, 0.44) !important;
+	backdrop-filter: blur(8px) !important;
+}
+
+.omid-modal,
+.omid-a11y-panel {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1px solid rgba(13, 37, 63, 0.12) !important;
+	box-shadow: 0 28px 64px -18px rgba(13, 37, 63, 0.28) !important;
+}
+
+.v10-notice-amber {
+	background: #fdf7e9 !important;
+	color: #7c560d !important;
+	border: 1px solid rgba(201, 151, 44, 0.34) !important;
+}
+
+/* ============================================================================
+   7. LIGHT-HARMONIZED 3D GLOSSY ICON SYSTEM
+   ============================================================================ */
+.omid-ico.omid-ico-3d {
+	filter:
+		drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85))
+		drop-shadow(0 2px 3px rgba(13, 59, 86, 0.22)) !important;
+}
+
+a:hover > .omid-ico-3d,
+button:hover > .omid-ico-3d,
+.v10-dock-card:hover .omid-ico-3d,
+.clinical-ico-box:hover .omid-ico-3d,
+.v10-diag-ico:hover .omid-ico-3d {
+	transform: translateY(-2px) scale(1.07);
+	filter:
+		drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95))
+		drop-shadow(0 5px 8px rgba(11, 132, 158, 0.3)) !important;
+}
+
+.v10-dock-ico,
+.v6-dept-icon-orb,
+.clinical-ico-box,
+.v10-diag-ico,
+.v10-footer-contact-ico,
+.v10-why-ico,
+.moheb-step-ico,
+.omid-ico-badge-3d {
+	background:
+		radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 52%),
+		linear-gradient(150deg, #ffffff 0%, #e7f6fa 55%, #d2ecf5 100%) !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.24) !important;
+	box-shadow:
+		inset 0 2px 2px rgba(255, 255, 255, 0.95),
+		inset 0 -3px 6px rgba(11, 132, 158, 0.14),
+		0 4px 0 rgba(11, 132, 158, 0.12),
+		0 10px 20px -8px rgba(13, 37, 63, 0.18) !important;
+	color: #0b849e !important;
+}
+
+.v10-dock-ico::after,
+.v6-dept-icon-orb::after,
+.clinical-ico-box::after,
+.v10-diag-ico::after,
+.v10-footer-contact-ico::after,
+.omid-ico-badge-3d::after {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+}
+
+/* ============================================================================
+   8. LIGHT LUXURY PRE-FOOTER CTA & COMPACT CLEAN FOOTER
+   ============================================================================ */
+.v10-prefooter-box {
+	background: linear-gradient(135deg, #ffffff 0%, #eaf6fa 52%, #fdf7e9 100%) !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.22) !important;
+	box-shadow: 0 20px 48px -20px rgba(13, 37, 63, 0.14) !important;
+}
+
+.v10-prefooter-bg {
+	opacity: 0.12 !important;
+}
+
+.v10-prefooter-veil {
+	background: linear-gradient(125deg, rgba(255, 255, 255, 0.9) 0%, rgba(234, 246, 250, 0.84) 100%) !important;
+}
+
+.v10-prefooter-inner h2 {
+	color: #0d253f !important;
+}
+
+.v10-prefooter-inner p {
+	color: #3d5670 !important;
+}
+
+.site-footer,
+.site-footer.v10-footer {
+	background: linear-gradient(180deg, #f3f9fc 0%, #ebf4f8 100%) !important;
+	color: #1c3a57 !important;
+	border-top: 3px solid #0b849e !important;
+}
+
+.v10-footer-bg {
+	opacity: 0.05 !important;
+}
+
+.v10-footer-veil {
+	background: linear-gradient(180deg, rgba(243, 249, 252, 0.94) 0%, rgba(235, 244, 248, 0.97) 100%) !important;
+}
+
+.v10-footer-contact-card {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1px solid rgba(13, 37, 63, 0.1) !important;
+	box-shadow: 0 8px 22px -12px rgba(13, 37, 63, 0.1) !important;
+}
+
+.v10-footer-contact-card span {
+	color: #4b6580 !important;
+}
+
+.v10-footer-contact-card strong {
+	color: #0d253f !important;
+}
+
+.v10-footer h3,
+.v10-footer h4 {
+	color: #0d253f !important;
+}
+
+.v10-footer-desc,
+.v10-footer-meta-row,
+.v10-footer-hours {
+	color: #4b6580 !important;
+}
+
+.v10-footer-links a {
+	color: #1c3a57 !important;
+}
+
+.v10-footer-links a:hover {
+	color: #0b849e !important;
+}
+
+.v10-footer-ins-chip {
+	background: #ffffff !important;
+	color: #16324f !important;
+	border: 1px solid rgba(13, 37, 63, 0.12) !important;
+}
+
+.omid-newsletter-box {
+	background: #ffffff !important;
+	border: 1px solid rgba(11, 132, 158, 0.18) !important;
+	border-radius: 16px !important;
+	padding: 16px !important;
+	box-shadow: 0 6px 18px -10px rgba(13, 37, 63, 0.08) !important;
+}
+
+.v10-footer-bottom {
+	border-top: 1px solid rgba(13, 37, 63, 0.1) !important;
+	color: #4b6580 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	flex-wrap: wrap !important;
+	gap: 12px !important;
+}
+
+/* Desktop Floating Dock & Mobile Bottom Bar — Bright Frosted White */
+.omid-fab-btn {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.24) !important;
+	box-shadow: 0 8px 20px -8px rgba(13, 37, 63, 0.2) !important;
+}
+
+.omid-fab-btn:hover {
+	background: #e6f6fa !important;
+	border-color: #0b849e !important;
+}
+
+.omid-fab-btn.is-em {
+	background: #fff1f4 !important;
+	border-color: rgba(217, 48, 79, 0.34) !important;
+	color: #be123c !important;
+}
+
+.omid-mobile-bottom-bar {
+	background: rgba(255, 255, 255, 0.96) !important;
+	backdrop-filter: blur(16px) !important;
+	border-top: 1px solid rgba(13, 37, 63, 0.1) !important;
+	box-shadow: 0 -8px 24px -10px rgba(13, 37, 63, 0.14) !important;
+}
+
+.omid-mobile-bottom-bar .mob-bar-item {
+	color: #16324f !important;
+}
+
+.omid-mobile-bottom-bar .mob-bar-item.is-primary,
+.omid-mobile-bottom-bar .mob-bar-item.mob-bar-primary {
+	background: linear-gradient(135deg, #0b849e 0%, #145da0 100%) !important;
+	color: #ffffff !important;
+}
+
+.omid-mobile-bottom-bar .mob-bar-item.is-em,
+.omid-mobile-bottom-bar .mob-bar-item.mob-bar-em {
+	color: #be123c !important;
+	background: #fff1f4 !important;
+}
+
+/* ============================================================================
+   9. IPD LIGHT HARMONIZATION
+   ============================================================================ */
+body.omid-ipd-body {
+	background: #f6fafc !important;
+	color: #132c47 !important;
+}
+
+.ipd-hero {
+	background:
+		radial-gradient(circle at 20% 20%, rgba(11, 132, 158, 0.12), transparent 48%),
+		radial-gradient(circle at 82% 78%, rgba(201, 151, 44, 0.12), transparent 50%),
+		linear-gradient(135deg, #ffffff 0%, #edf7fb 55%, #e5f3f8 100%) !important;
+	color: #0d253f !important;
+	border-bottom: 1px solid rgba(11, 132, 158, 0.14) !important;
+}
+
+.ipd-hero h1 {
+	color: #0d253f !important;
+}
+
+.ipd-hero-lead {
+	color: #4b6580 !important;
+}
+
+.ipd-trust-pill {
+	background: #ffffff !important;
+	color: #076378 !important;
+	border: 1px solid rgba(11, 132, 158, 0.22) !important;
+}
+
+.ipd-desk-card {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.2) !important;
+	box-shadow: 0 20px 44px -18px rgba(13, 37, 63, 0.14) !important;
+}
+
+.ipd-desk-row {
+	background: #f4fafc !important;
+	border: 1px solid rgba(11, 132, 158, 0.14) !important;
+	color: #132c47 !important;
+}
+
+.ipd-desk-row strong {
+	color: #0b849e !important;
+}
+
+.ipd-intake-shell {
+	background: linear-gradient(135deg, #ffffff 0%, #eef7fb 100%) !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.22) !important;
+	box-shadow: 0 20px 46px -18px rgba(13, 37, 63, 0.12) !important;
+}
+
+/* ============================================================================
+   10. RESPONSIVE BREAKPOINTS (320 / 360 / 390 / 430 / 1060 / 1440px)
+   ============================================================================ */
+@media (max-width: 1180px) {
+	.site-header .main-nav a {
+		padding: 8px 9px !important;
+		font-size: 13px !important;
+	}
+}
+
+@media (max-width: 1060px) {
+	.site-header .main-nav {
+		display: none !important;
+	}
+	#omid-mobile-toggle,
+	.site-header .mobile-toggle {
+		display: inline-flex !important;
+	}
+	.site-header .header-inner {
+		min-height: 64px !important;
+		gap: 8px !important;
+	}
+	.site-header .header-lab-btn {
+		display: none !important;
+	}
+	.site-header .header-book-btn {
+		padding: 0 12px !important;
+		font-size: 12.4px !important;
+		min-height: 40px !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.container {
+		padding-left: 14px !important;
+		padding-right: 14px !important;
+	}
+	.site-header .brand-sub {
+		display: none !important;
+	}
+	.site-header .brand-mark {
+		width: 38px !important;
+		height: 38px !important;
+	}
+	.site-header .brand-title {
+		font-size: 13.5px !important;
+	}
+	.v10-hero {
+		padding: 26px 0 42px !important;
+	}
+	.v10-hero-ctas {
+		flex-direction: column !important;
+		align-items: stretch !important;
+	}
+	.v10-hero-ctas .btn {
+		width: 100% !important;
+	}
+	.v10-search-bar {
+		flex-wrap: nowrap !important;
+	}
+	.v10-hero-counters {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+		gap: 8px !important;
+	}
+	.v10-counter-card {
+		padding: 10px 6px !important;
+	}
+}
+
+@media (max-width: 360px) {
+	.site-header .header-book-btn span {
+		font-size: 11.6px !important;
+	}
+	.site-header .header-book-btn {
+		padding: 0 10px !important;
+	}
+}
+
+/* ============================================================================
+   11. INNER PAGES, ARCHIVE FILTER GLASS, SIDEBARS, GALLERY & PORTAL SHELLS (v12.0.1)
+   Eliminate ALL remaining dark legacy boxes across Doctors, Contact, Gallery, About & Single
+   ============================================================================ */
+.lux-inner-shell {
+	background: transparent !important;
+	color: #132c47 !important;
+}
+
+.lux-archive-filter-glass,
+.lux-glass-article,
+.lux-side-card,
+.lux-side-card.is-dark,
+.v10-guide-module,
+.v10-floor-row,
+.v10-portal-shell,
+.v10-voice-shell,
+.v10-acc-shell,
+.v10-marquee-wrap,
+.v10-bento-card,
+.v10-timeline-card,
+.v10-stat-strip,
+.v10-info-box,
+.omid-gallery-grid figure,
+.omid-gallery-card {
+	background: #ffffff !important;
+	color: #132c47 !important;
+	border: 1px solid rgba(13, 37, 63, 0.1) !important;
+	box-shadow: 0 2px 6px rgba(13, 37, 63, 0.03), 0 14px 32px -16px rgba(13, 37, 63, 0.1) !important;
+}
+
+.lux-side-card.is-dark {
+	background: linear-gradient(155deg, #ffffff 0%, #eef7fb 65%, #fdf7e9 100%) !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.24) !important;
+	border-top: 4px solid #0b849e !important;
+}
+
+.lux-side-card h3,
+.lux-side-card h4,
+.lux-side-card.is-dark h3,
+.lux-side-card.is-dark h4,
+.lux-glass-article h2,
+.lux-glass-article h3,
+.lux-glass-article h4 {
+	color: #0d253f !important;
+}
+
+.lux-side-card p,
+.lux-side-card.is-dark p,
+.lux-glass-article p,
+.lux-article-prose,
+.lux-article-prose p,
+.lux-article-prose li,
+.lux-side-kv-row span,
+.v10-archive-meta {
+	color: #4b6580 !important;
+}
+
+.lux-side-kv-row strong,
+.v10-archive-meta strong {
+	color: #0d253f !important;
+}
+
+.lux-side-kv-row {
+	border-bottom: 1px solid rgba(13, 37, 63, 0.08) !important;
+}
+
+.lux-side-links a {
+	background: #f6fafc !important;
+	color: #16324f !important;
+	border: 1px solid rgba(13, 37, 63, 0.08) !important;
+	border-radius: 10px !important;
+}
+
+.lux-side-links a:hover {
+	background: #e6f6fa !important;
+	color: #076378 !important;
+	border-color: rgba(11, 132, 158, 0.24) !important;
+}
+
+/* Doctor Archive Pills, Check-Pill & Search Box */
+.lux-archive-filter-glass .search-box {
+	background: #f6fafc !important;
+	border: 1.5px solid rgba(13, 37, 63, 0.14) !important;
+	border-radius: 12px !important;
+	color: #0d253f !important;
+}
+
+.lux-archive-filter-glass .search-input {
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	color: #0d253f !important;
+}
+
+.v10-glass-select,
+.v10-check-pill {
+	background: #f6fafc !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(13, 37, 63, 0.14) !important;
+	border-radius: 12px !important;
+}
+
+.pill-btn {
+	background: #f4f9fc !important;
+	color: #1c3a57 !important;
+	border: 1px solid rgba(13, 37, 63, 0.12) !important;
+	font-weight: 700 !important;
+	border-radius: 999px !important;
+}
+
+.pill-btn:hover {
+	background: #e6f6fa !important;
+	color: #076378 !important;
+	border-color: rgba(11, 132, 158, 0.28) !important;
+}
+
+.pill-btn.active {
+	background: linear-gradient(135deg, #0b849e 0%, #145da0 100%) !important;
+	color: #ffffff !important;
+	border-color: transparent !important;
+	box-shadow: 0 6px 16px -6px rgba(11, 132, 158, 0.45) !important;
+}
+
+/* Insurance Marquee Pills */
+.v10-ins-pill,
+.ins-pill {
+	background: #ffffff !important;
+	color: #16324f !important;
+	border: 1px solid rgba(11, 132, 158, 0.2) !important;
+	box-shadow: 0 4px 12px -6px rgba(13, 37, 63, 0.08) !important;
+}
+
+/* Floor Chips */
+.v10-floor-label {
+	background: #e6f6fa !important;
+	color: #076378 !important;
+	border: 1px solid rgba(11, 132, 158, 0.22) !important;
+}
+
+/* ============================================================================
+   12. v12.1 AUDIT POLISH: LIVE ANIMATED AURA, ZERO DOCK/STAT OVERLAP,
+       HIGH-CONTRAST NAV PILLS, GALLERY SAFETY & DEEPENED 3D ICON DEPTH
+   ============================================================================ */
+
+/* 12.1 Genuinely Visible, Lightweight, GPU-Composited Animated Background */
+.omid-aura-canvas {
+	z-index: 0 !important;
+	background:
+		radial-gradient(ellipse 95% 65% at 14% 0%, rgba(212, 241, 250, 0.92) 0%, transparent 62%),
+		radial-gradient(ellipse 80% 58% at 88% 12%, rgba(253, 242, 212, 0.82) 0%, transparent 58%),
+		linear-gradient(180deg, #ffffff 0%, #f5fafd 48%, #eef6fa 100%) !important;
+}
+
+.site-header,
+.v10-hero,
+.v10-dock-wrap,
+.v10-marquee-shell,
+main,
+section,
+.site-footer {
+	position: relative;
+	z-index: 1;
+}
+
+.omid-aura-orb--1 {
+	width: 42rem !important;
+	height: 42rem !important;
+	background: radial-gradient(circle, rgba(14, 165, 201, 0.28) 0%, rgba(14, 165, 201, 0.08) 42%, rgba(14, 165, 201, 0) 72%) !important;
+	filter: blur(42px) !important;
+	animation: omidLuminousDrift1v12 11s ease-in-out infinite alternate !important;
+}
+
+.omid-aura-orb--2 {
+	width: 38rem !important;
+	height: 38rem !important;
+	background: radial-gradient(circle, rgba(20, 184, 166, 0.25) 0%, rgba(20, 184, 166, 0.07) 44%, rgba(20, 184, 166, 0) 72%) !important;
+	filter: blur(46px) !important;
+	animation: omidLuminousDrift2v12 13s ease-in-out infinite alternate !important;
+}
+
+.omid-aura-orb--3 {
+	width: 32rem !important;
+	height: 32rem !important;
+	background: radial-gradient(circle, rgba(201, 151, 44, 0.22) 0%, rgba(201, 151, 44, 0.06) 44%, rgba(201, 151, 44, 0) 72%) !important;
+	filter: blur(44px) !important;
+	animation: omidLuminousDrift3v12 12s ease-in-out infinite alternate !important;
+}
+
+.v10-hero-blob {
+	display: block !important;
+	position: absolute !important;
+	width: 44rem !important;
+	height: 44rem !important;
+	top: -10rem !important;
+	left: -6rem !important;
+	border-radius: 50% !important;
+	background: radial-gradient(circle, rgba(11, 132, 158, 0.22) 0%, rgba(201, 151, 44, 0.1) 46%, rgba(255, 255, 255, 0) 72%) !important;
+	filter: blur(36px) !important;
+	pointer-events: none !important;
+	will-change: transform;
+	animation: omidHeroAuraFloat 9s ease-in-out infinite alternate !important;
+}
+
+.v10-ecg-bottom {
+	opacity: 0.72 !important;
+	color: #0b849e !important;
+	pointer-events: none !important;
+}
+
+.v10-ecg-bottom .v8-ecg-glow-path {
+	stroke: #0b849e !important;
+	stroke-width: 2.2 !important;
+	stroke-dasharray: 260 940 !important;
+	stroke-dashoffset: 0;
+	animation: omidEcgFlow 6.5s linear infinite !important;
+}
+
+@keyframes omidLuminousDrift1v12 {
+	0%   { transform: translate3d(0, 0, 0) scale(1); }
+	100% { transform: translate3d(-84px, 56px, 0) scale(1.12); }
+}
+
+@keyframes omidLuminousDrift2v12 {
+	0%   { transform: translate3d(0, 0, 0) scale(1); }
+	100% { transform: translate3d(88px, -62px, 0) scale(1.1); }
+}
+
+@keyframes omidLuminousDrift3v12 {
+	0%   { transform: translate3d(0, 0, 0) scale(1); }
+	100% { transform: translate3d(-66px, -54px, 0) scale(1.13); }
+}
+
+@keyframes omidHeroAuraFloat {
+	0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+	100% { transform: translate3d(72px, 44px, 0) scale(1.12); opacity: 1; }
+}
+
+@keyframes omidEcgFlow {
+	0%   { stroke-dashoffset: 1200; }
+	100% { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.omid-aura-orb,
+	.v10-hero-blob,
+	.v10-ecg-bottom .v8-ecg-glow-path {
+		animation: none !important;
+	}
+}
+
+html.omid-a11y-motion .omid-aura-orb,
+html.omid-a11y-motion .v10-hero-blob,
+html.omid-a11y-motion .v10-ecg-bottom .v8-ecg-glow-path {
+	animation: none !important;
+}
+
+/* 12.2 Zero Overlap Between Hero Stat Counters & 4-Card Quick Service Tiles */
+.v10-hero {
+	padding-bottom: 48px !important;
+}
+
+.v10-hero-counters {
+	position: relative !important;
+	z-index: 2 !important;
+	margin-top: 16px !important;
+	margin-bottom: 8px !important;
+}
+
+.v10-dock-wrap {
+	margin-top: 24px !important;
+	margin-bottom: 24px !important;
+	position: relative !important;
+	z-index: 3 !important;
+}
+
+/* 12.3 High-Contrast Balad, Neshan & Google Maps Navigation Pills (Footer & Contact) */
+.omid-navapp-pill,
+.site-footer .omid-navapp-pill {
+	background: #ffffff !important;
+	color: #0d253f !important;
+	border: 1.5px solid rgba(13, 37, 63, 0.26) !important;
+	box-shadow: 0 3px 10px -4px rgba(13, 37, 63, 0.14) !important;
+	font-weight: 800 !important;
+	opacity: 1 !important;
+}
+
+.omid-navapp-pill span,
+.site-footer .omid-navapp-pill span {
+	color: #0d253f !important;
+}
+
+.omid-navapp-pill.is-balad {
+	border-color: rgba(11, 132, 158, 0.55) !important;
+	background: #f5fbfd !important;
+	color: #092238 !important;
+}
+
+.omid-navapp-pill.is-neshan {
+	border-color: rgba(20, 93, 160, 0.55) !important;
+	background: #f4f8fd !important;
+	color: #092238 !important;
+}
+
+.omid-navapp-pill.is-gmaps {
+	border-color: rgba(180, 128, 22, 0.55) !important;
+	background: #fdf9ee !important;
+	color: #092238 !important;
+}
+
+.omid-navapp-pill:hover,
+.site-footer .omid-navapp-pill:hover {
+	background: #0d253f !important;
+	color: #ffffff !important;
+	border-color: #0d253f !important;
+	transform: translateY(-1px);
+}
+
+.omid-navapp-pill:hover span,
+.site-footer .omid-navapp-pill:hover span {
+	color: #ffffff !important;
+}
+
+/* 12.4 Gallery Tile Light Fallback (Never Black) */
+.gallery-tile {
+	background: #e8f1f6 !important;
+	border: 1px solid rgba(13, 37, 63, 0.1) !important;
+}
+
+.gallery-tile img {
+	background: #e8f1f6 !important;
+}
+
+/* 12.5 Deepened 3D Icon Depth, Bevel & Layered Elevation */
+.omid-ico.omid-ico-3d {
+	filter:
+		drop-shadow(0 1px 0 rgba(255, 255, 255, 0.92))
+		drop-shadow(0 3px 4px rgba(10, 43, 68, 0.28))
+		drop-shadow(0 6px 10px rgba(11, 132, 158, 0.16)) !important;
+}
+
+.v10-dock-ico,
+.v6-dept-icon-orb,
+.clinical-ico-box,
+.v10-diag-ico,
+.v10-footer-contact-ico,
+.v10-why-ico,
+.moheb-step-ico,
+.omid-ico-badge-3d {
+	background:
+		radial-gradient(circle at 26% 18%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 50%),
+		linear-gradient(155deg, #ffffff 0%, #e4f4fa 52%, #c7e6f2 100%) !important;
+	border: 1.5px solid rgba(11, 132, 158, 0.3) !important;
+	box-shadow:
+		inset 0 2px 3px rgba(255, 255, 255, 0.98),
+		inset 0 -4px 8px rgba(11, 132, 158, 0.2),
+		0 5px 0 rgba(11, 132, 158, 0.16),
+		0 14px 24px -10px rgba(10, 43, 68, 0.26) !important;
+}
+
+/* ============================================================================
+   13. v12.2 LIVE VISIBLE LUMINOUS HERO AURA + ECG MOTION & UNIFIED 3D DEPT TILES
+   ============================================================================ */
+
+/* Fix hero stacking context so live animated aura & ECG sit ABOVE .v10-hero-scrim and BELOW .v10-hero-grid */
+.v10-hero {
+	isolation: isolate;
+}
+
+.v10-hero-bg-layer {
+	z-index: 0 !important;
+}
+
+.v10-hero-scrim {
+	z-index: 1 !important;
+	background:
+		radial-gradient(circle at 80% 20%, rgba(230, 246, 250, 0.8) 0%, transparent 55%),
+		radial-gradient(circle at 18% 75%, rgba(253, 247, 233, 0.72) 0%, transparent 52%),
+		linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(246, 250, 252, 0.84) 55%, rgba(235, 246, 251, 0.78) 100%) !important;
+}
+
+.omid-hero-aura-live {
+	position: absolute !important;
+	inset: 0 !important;
+	z-index: 2 !important;
+	pointer-events: none !important;
+	overflow: hidden !important;
+}
+
+.omid-live-orb {
+	position: absolute !important;
+	border-radius: 50% !important;
+	pointer-events: none !important;
+	will-change: transform, opacity;
+}
+
+.omid-live-orb--teal {
+	width: 26rem !important;
+	height: 26rem !important;
+	top: -4rem !important;
+	right: 8% !important;
+	background: radial-gradient(circle, rgba(11, 132, 158, 0.34) 0%, rgba(34, 184, 207, 0.16) 46%, rgba(11, 132, 158, 0) 74%) !important;
+	filter: blur(22px) !important;
+	animation: omidLiveOrbTeal 5.5s ease-in-out infinite alternate !important;
+}
+
+.omid-live-orb--gold {
+	width: 22rem !important;
+	height: 22rem !important;
+	bottom: 2rem !important;
+	left: 12% !important;
+	background: radial-gradient(circle, rgba(215, 165, 59, 0.3) 0%, rgba(245, 198, 92, 0.14) 48%, rgba(215, 165, 59, 0) 74%) !important;
+	filter: blur(24px) !important;
+	animation: omidLiveOrbGold 6.4s ease-in-out infinite alternate !important;
+}
+
+.omid-live-orb--sky {
+	width: 20rem !important;
+	height: 20rem !important;
+	top: 30% !important;
+	left: 44% !important;
+	background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 201, 0.12) 48%, rgba(56, 189, 248, 0) 74%) !important;
+	filter: blur(22px) !important;
+	animation: omidLiveOrbSky 5.8s ease-in-out infinite alternate !important;
+}
+
+.v10-hero-blob {
+	z-index: 2 !important;
+}
+
+.v10-ecg-bottom {
+	z-index: 2 !important;
+	inset: auto 0 12px 0 !important;
+	height: 64px !important;
+	opacity: 0.9 !important;
+	color: #0b849e !important;
+}
+
+.v10-ecg-bottom .v8-ecg-glow-path {
+	stroke: #0b849e !important;
+	stroke-width: 2.6 !important;
+	stroke-dasharray: 220 980 !important;
+	animation: omidEcgFlow 3.2s linear infinite !important;
+}
+
+.v10-hero-grid {
+	position: relative !important;
+	z-index: 4 !important;
+}
+
+@keyframes omidLiveOrbTeal {
+	0%   { transform: translate3d(0, 0, 0) scale(0.95); opacity: 0.72; }
+	100% { transform: translate3d(-220px, 110px, 0) scale(1.16); opacity: 1; }
+}
+
+@keyframes omidLiveOrbGold {
+	0%   { transform: translate3d(0, 0, 0) scale(1.05); opacity: 0.68; }
+	100% { transform: translate3d(200px, -95px, 0) scale(0.92); opacity: 1; }
+}
+
+@keyframes omidLiveOrbSky {
+	0%   { transform: translate3d(-60px, 40px, 0) scale(0.92); opacity: 0.62; }
+	100% { transform: translate3d(140px, -80px, 0) scale(1.14); opacity: 0.98; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.omid-live-orb,
+	.omid-aura-orb,
+	.v10-hero-blob,
+	.v10-ecg-bottom .v8-ecg-glow-path {
+		animation: none !important;
+	}
+}
+
+html.omid-a11y-motion .omid-live-orb,
+html.omid-a11y-motion .omid-aura-orb,
+html.omid-a11y-motion .v10-hero-blob,
+html.omid-a11y-motion .v10-ecg-bottom .v8-ecg-glow-path {
+	animation: none !important;
+}
+
+/* Unified 3D Glossy Medallion Icon Tile for ALL Department Cards (Zero Emoji Look) */
+.omid-dept-ico-3d {
+	position: relative !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 34px !important;
+	height: 34px !important;
+	min-width: 34px !important;
+	flex-shrink: 0 !important;
+	border-radius: 11px !important;
+	overflow: hidden !important;
+}
+
+.omid-dept-ico-3d::after {
+	content: "";
+	position: absolute;
+	top: 1px;
+	left: 3px;
+	right: 3px;
+	height: 46%;
+	border-radius: 9px 9px 14px 14px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+	pointer-events: none;
+}
+
+.v6-dept-card:hover .omid-dept-ico-3d {
+	transform: translateY(-2px) scale(1.06);
+	box-shadow:
+		inset 0 2px 3px rgba(255, 255, 255, 0.98),
+		inset 0 -4px 8px rgba(11, 132, 158, 0.24),
+		0 6px 0 rgba(11, 132, 158, 0.18),
+		0 16px 26px -10px rgba(10, 43, 68, 0.3) !important;
+}

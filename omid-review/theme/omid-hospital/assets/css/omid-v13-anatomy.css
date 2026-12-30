@@ -1,0 +1,201 @@
+/* ============================================================================
+   OMID HOSPITAL v13.1.0 — ADDITIVE ENHANCEMENTS (ZERO DESIGN REGRESSION)
+   1. Transparent Responsive Header Logo (Desktop & Mobile)
+   2. Transparent Animated Anatomical Organs for Each Specialty
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. TRANSPARENT RESPONSIVE HOSPITAL LOGO IN HEADER & MOBILE DRAWER
+   ---------------------------------------------------------------------------- */
+.site-header .brand-mark {
+	width: auto !important;
+	height: 50px !important;
+	min-width: 44px !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+	overflow: visible !important;
+}
+
+.site-header .brand-mark img {
+	width: auto !important;
+	height: 100% !important;
+	max-width: 78px !important;
+	object-fit: contain !important;
+	background: transparent !important;
+	border-radius: 0 !important;
+	display: block !important;
+	filter: drop-shadow(0 2px 6px rgba(13, 37, 63, 0.10));
+}
+
+.mobile-drawer-head .omid-drawer-logo {
+	height: 38px !important;
+	width: auto !important;
+	max-width: 58px !important;
+	object-fit: contain !important;
+	background: transparent !important;
+	display: block !important;
+}
+
+@media (max-width: 1024px) {
+	.site-header .brand-mark {
+		height: 44px !important;
+		min-width: 38px !important;
+	}
+	.site-header .brand-mark img {
+		max-width: 66px !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.site-header .brand-mark {
+		height: 38px !important;
+		min-width: 34px !important;
+	}
+	.site-header .brand-mark img {
+		max-width: 56px !important;
+	}
+}
+
+@media (max-width: 360px) {
+	.site-header .brand-mark {
+		height: 34px !important;
+		min-width: 30px !important;
+	}
+	.site-header .brand-mark img {
+		max-width: 50px !important;
+	}
+}
+
+/* ----------------------------------------------------------------------------
+   2. TRANSPARENT ANIMATED ANATOMICAL ORGANS IN SPECIALTY CARDS
+   ---------------------------------------------------------------------------- */
+.omid-dept-organ-wrap {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 44px !important;
+	height: 44px !important;
+	flex-shrink: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	overflow: visible !important;
+}
+
+.v6-dept-icon-stage .omid-dept-organ-stage {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.omid-organ-svg {
+	display: block;
+	background: transparent !important;
+	overflow: visible;
+	transform-origin: center center;
+	transition: transform 0.35s ease;
+}
+
+.v6-dept-card:hover .omid-organ-svg {
+	transform: scale(1.08);
+}
+
+/* Organ-Specific Clean Anatomical Animations */
+@keyframes omidOrganHeartbeat {
+	0%, 100% { transform: scale(1); }
+	14% { transform: scale(1.10); }
+	28% { transform: scale(1); }
+	42% { transform: scale(1.07); }
+	60% { transform: scale(1); }
+}
+
+@keyframes omidOrganBreathe {
+	0%, 100% { transform: scale(0.97, 0.98); }
+	50% { transform: scale(1.055, 1.045); }
+}
+
+@keyframes omidOrganFloat {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-2.4px); }
+}
+
+@keyframes omidOrganSpark {
+	0%, 100% { opacity: 0.35; transform: scale(0.85); }
+	50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes omidOrganBlink {
+	0%, 92%, 100% { transform: scaleY(1); }
+	96% { transform: scaleY(0.18); }
+}
+
+@keyframes omidOrganWave {
+	0%, 100% { opacity: 0.3; transform: translateX(0); }
+	50% { opacity: 1; transform: translateX(1.6px); }
+}
+
+@keyframes omidScanBeam {
+	0%, 100% { transform: translateY(-6px); opacity: 0.55; }
+	50% { transform: translateY(6px); opacity: 1; }
+}
+
+.omid-organ--heart .omid-organ-heart-wrap {
+	transform-origin: 24px 24px;
+	animation: omidOrganHeartbeat 1.8s ease-in-out infinite;
+}
+
+.omid-organ--lungs .omid-lung-left,
+.omid-organ--lungs .omid-lung-right {
+	transform-origin: 24px 25px;
+	animation: omidOrganBreathe 3.2s ease-in-out infinite;
+}
+
+.omid-organ--brain .omid-organ-brain-hemispheres,
+.omid-organ--stomach .omid-organ-stomach-wrap,
+.omid-organ--kidney .omid-organ-kidney-wrap,
+.omid-organ--womb .omid-organ-womb-wrap,
+.omid-organ--bone .omid-organ-bone-wrap,
+.omid-organ--dna .omid-organ-dna-wrap {
+	animation: omidOrganFloat 3.4s ease-in-out infinite;
+}
+
+.omid-organ-spark {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: omidOrganSpark 2.2s ease-in-out infinite;
+}
+.omid-spark-2 { animation-delay: 0.65s; }
+.omid-spark-3 { animation-delay: 1.3s; }
+
+.omid-organ--eye .omid-organ-eye-wrap {
+	transform-origin: 24px 24px;
+	animation: omidOrganBlink 4.6s ease-in-out infinite;
+}
+
+.omid-organ-wave {
+	animation: omidOrganWave 2.2s ease-in-out infinite;
+}
+.omid-wave-2 { animation-delay: 0.45s; }
+
+.omid-scan-beam {
+	animation: omidScanBeam 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.omid-organ-svg * {
+		animation: none !important;
+	}
+}
