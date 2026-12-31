@@ -186,7 +186,7 @@ $footer_bg    = function_exists( 'omid_resolve_local_media_url' ) ? omid_resolve
 				<h4>دسترسی سریع</h4>
 				<ul class="v10-footer-links">
 					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_department' ) ); ?>">بخش‌ها و کلینیک‌های تخصصی (۲۵)</a></li>
-					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_doctor' ) ); ?>">فهرست کامل پزشکان (۱۹۷)</a></li>
+					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_doctor' ) ); ?>">فهرست کامل پزشکان (<?php echo esc_html( $settings['doctors_count'] ); ?>)</a></li>
 					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_service' ) ); ?>">مراکز تشخیصی و پاراکلینیک</a></li>
 					<li><a href="<?php echo esc_url( home_url( '/#tariffs' ) ); ?>">تعرفه‌های مصوب و سهم بیمه</a></li>
 					<li><a href="<?php echo esc_url( home_url( '/patient-guide/' ) ); ?>">راهنمای مراجعین و طبقات</a></li>

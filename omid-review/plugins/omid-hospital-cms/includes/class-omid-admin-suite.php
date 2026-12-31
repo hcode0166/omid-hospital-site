@@ -428,8 +428,8 @@ class Omid_Admin_Suite {
 			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $new_date ) ) {
 				wp_send_json_error( array( 'message' => 'لطفاً تاریخ جدید معتبر را از تقویم انتخاب کنید.' ) );
 			}
-			$today = wp_date( 'Y-m-d' );
-			$max_d = wp_date( 'Y-m-d', strtotime( '+120 days' ) );
+			$today = class_exists( 'Omid_Jalali' ) ? Omid_Jalali::gregorian( 'Y-m-d' ) : gmdate( 'Y-m-d' );
+			$max_d = class_exists( 'Omid_Jalali' ) ? Omid_Jalali::gregorian( 'Y-m-d', time() + 120 * DAY_IN_SECONDS ) : gmdate( 'Y-m-d', strtotime( '+120 days' ) );
 			if ( $new_date < $today || $new_date > $max_d ) {
 				wp_send_json_error( array( 'message' => 'تاریخ جدید باید بین امروز تا ۴ ماه آینده باشد.' ) );
 			}
@@ -555,7 +555,7 @@ class Omid_Admin_Suite {
 		// 14-day trend
 		$days = array();
 		for ( $i = 13; $i >= 0; $i-- ) {
-			$d          = wp_date( 'Y-m-d', strtotime( "-{$i} days" ) );
+			$d          = class_exists( 'Omid_Jalali' ) ? Omid_Jalali::gregorian( 'Y-m-d', time() - $i * DAY_IN_SECONDS ) : gmdate( 'Y-m-d', strtotime( "-{$i} days" ) );
 			$days[ $d ] = 0;
 		}
 		$trend_rows = $wpdb->get_results(

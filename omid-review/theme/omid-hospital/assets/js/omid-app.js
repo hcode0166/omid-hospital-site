@@ -1570,7 +1570,7 @@
 				'<button type="button" class="omid-lb-close" aria-label="بستن گالری">&times;</button>' +
 				'<button type="button" class="omid-lb-nav omid-lb-prev" aria-label="تصویر قبلی">&#8250;</button>' +
 				'<figure class="omid-lb-figure">' +
-					'<img class="omid-lb-img" src="" alt="" />' +
+					'<img class="omid-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />' +
 					'<figcaption class="omid-lb-footer">' +
 						'<span class="omid-lb-cap"></span>' +
 						'<span class="omid-lb-counter" dir="ltr"></span>' +

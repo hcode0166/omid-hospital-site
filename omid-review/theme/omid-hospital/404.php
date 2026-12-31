@@ -25,7 +25,7 @@ $em_tel   = preg_replace( '/[^0-9+]/', '', (string) ( $settings['emergency_phone
 			</div>
 			<h2 style="margin:0 0 12px;color:var(--fg);font-size:22px;font-weight:900;">مسیر درمانی خود را از اینجا ادامه دهید</h2>
 			<p style="margin:0 auto 26px;max-width:520px;color:var(--fg-muted);font-size:14.8px;">
-				می‌توانید به صفحه اصلی بازگردید، میان ۱۹۷ پزشک متخصص جستجو کنید یا مستقیماً نوبت کلینیک خود را ثبت نمایید.
+				می‌توانید به صفحه اصلی بازگردید، میان پزشکان متخصص جستجو کنید یا مستقیماً نوبت کلینیک خود را ثبت نمایید.
 			</p>
 			<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn btn-gold btn-lg">
@@ -34,7 +34,7 @@ $em_tel   = preg_replace( '/[^0-9+]/', '', (string) ( $settings['emergency_phone
 				</a>
 				<a href="<?php echo esc_url( get_post_type_archive_link( 'omid_doctor' ) ); ?>" class="btn btn-outline btn-lg">
 					<?php echo omid_icon( 'stethoscope', 17 ); ?>
-					<span>جستجوی ۱۹۷ پزشک</span>
+					<span>جستجوی پزشک</span>
 				</a>
 				<a href="tel:<?php echo esc_attr( $em_tel ); ?>" class="btn btn-emergency btn-lg">
 					<?php echo omid_icon( 'emergency', 17 ); ?>

@@ -116,8 +116,8 @@ if ( 'omid_doctor' === $ptype ) {
 						<input type="search" id="omid-doc-search" class="search-input" placeholder="جستجوی نام پزشک، تخصص، بخش یا کد نظام پزشکی..." autocomplete="off" />
 					</div>
 
-					<select id="omid-doc-spec-select" class="v10-glass-select" aria-label="فیلتر بر اساس تخصص" style="flex:0 1 220px;min-width:175px;">
-						<option value="all">همه تخصص‌ها (<?php echo esc_html( $total_doctors ); ?>)</option>
+					<select id="omid-doc-spec-select" class="v10-glass-select" aria-label="فیلتر بر اساس گروه تخصصی" style="flex:0 1 220px;min-width:175px;">
+						<option value="all">همه گروه‌های تخصصی (<?php echo esc_html( $total_doctors ); ?>)</option>
 						<?php foreach ( $doc_specs as $spec_label => $spec_cnt ) : ?>
 							<option value="<?php echo esc_attr( $spec_label ); ?>">
 								<?php echo esc_html( $spec_label . ' (' . $spec_cnt . ')' ); ?>
@@ -179,7 +179,7 @@ if ( 'omid_doctor' === $ptype ) {
 					<span id="omid-doc-count" data-total="<?php echo esc_attr( $total_doctors ); ?>">
 						نمایش <strong><?php echo esc_html( $total_doctors ); ?></strong> از <strong><?php echo esc_html( $total_doctors ); ?></strong> پزشک بیمارستان امید
 					</span>
-					<span>تعداد تخصص‌های فعال: <strong><?php echo esc_html( count( $doc_specs ) ); ?></strong></span>
+					<span>تعداد گروه‌های تخصصی فعال: <strong><?php echo esc_html( count( $doc_specs ) ); ?></strong></span>
 				</div>
 			</div>
 		<?php elseif ( 'omid_department' === $ptype ) :

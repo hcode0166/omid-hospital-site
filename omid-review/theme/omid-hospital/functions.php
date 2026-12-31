@@ -3,7 +3,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OMID_THEME_VERSION', '15.0.0' );
+define( 'OMID_THEME_VERSION', '15.0.3' );
+
+// Elementor frontend JS throws "elementorFrontendConfig is not defined" when it is
+// enqueued on pages with no Elementor content (e.g. the custom front page), because
+// Elementor only prints its config when builder content was rendered. Drop those
+// scripts on such pages; Elementor-built pages are untouched.
+add_action( 'wp_footer', function () {
+	if ( is_admin() || ! class_exists( '\\Elementor\\Plugin' ) ) {
+		return;
+	}
+	$frontend = \Elementor\Plugin::$instance->frontend ?? null;
+	if ( $frontend && method_exists( $frontend, 'has_elementor_in_page' ) && ! $frontend->has_elementor_in_page() ) {
+		wp_dequeue_script( 'elementor-frontend' );
+		wp_dequeue_script( 'elementor-frontend-modules' );
+		wp_dequeue_script( 'elementor-webpack-runtime' );
+	}
+}, 5 );
 
 // Security, Head Hygiene & NPROC-Friendly PHP/WP Throttling
 remove_action( 'wp_head', 'wp_generator' );
@@ -537,7 +553,8 @@ function omid_output_seo_meta_tags() {
 	}
 	$s         = omid_get_settings();
 	$site_name = $s['hospital_name'] ?? 'بیمارستان تخصصی و فوق تخصصی امید';
-	$default_desc = 'بیمارستان تخصصی و فوق تخصصی امید در غرب تهران (جنت‌آباد مرکزی)؛ با ۱۹۷ پزشک متخصص، ۲۵ بخش و کلینیک فعال، اورژانس ۲۴ ساعته، نوبت‌دهی آنلاین، جواب‌دهی آزمایشگاه و PACS، بخش رویال VIP و بیماران بین‌الملل (IPD).';
+	$docs_fa = strtr( (string) ( $s['doctors_count'] ?? '۲۰۳' ), array( '0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹' ) );
+	$default_desc = 'بیمارستان تخصصی و فوق تخصصی امید در غرب تهران (جنت‌آباد مرکزی)؛ با ' . $docs_fa . ' پزشک متخصص، ۲۵ بخش و کلینیک فعال، اورژانس ۲۴ ساعته، نوبت‌دهی آنلاین، جواب‌دهی آزمایشگاه و PACS، بخش رویال VIP و بیماران بین‌الملل (IPD).';
 	$og_image  = content_url( '/uploads/omid-real/hospital-exterior.jpg' );
 	$canonical = home_url( '/' );
 	$og_type   = 'website';
@@ -732,7 +749,9 @@ add_filter( 'the_content', 'omid_optimize_content_images', 20 );
  * Format a WordPress post date in Jalali (Shamsi) calendar everywhere in the theme.
  */
 function omid_jalali_post_date( $post_id = null ) {
-	$ymd = get_the_date( 'Y-m-d', $post_id );
+	// get_the_date() is filtered to Jalali by the Persian plugin; use raw post_date.
+	$post = get_post( $post_id );
+	$ymd  = $post ? substr( (string) $post->post_date, 0, 10 ) : '';
 	if ( ! $ymd ) {
 		return '';
 	}

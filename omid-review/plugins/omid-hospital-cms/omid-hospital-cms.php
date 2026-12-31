@@ -105,13 +105,23 @@ class Omid_Hospital_CMS {
 			'show_gallery'        => '1',
 		);
 		$raw = get_option( 'omid_hospital_settings_json', '' );
+		$settings = $defaults;
 		if ( is_string( $raw ) && $raw !== '' ) {
 			$decoded = json_decode( $raw, true );
 			if ( is_array( $decoded ) ) {
-				return array_merge( $defaults, $decoded );
+				$settings = array_merge( $defaults, $decoded );
 			}
 		}
-		return $defaults;
+		// Doctor count always reflects the live published roster (was stale 197 vs 203).
+		$live_doctors = (int) ( wp_count_posts( 'omid_doctor' )->publish ?? 0 );
+		if ( $live_doctors > 0 ) {
+			$settings['doctors_count'] = (string) $live_doctors;
+			if ( ! empty( $settings['hero_subtitle'] ) ) {
+				$fa = strtr( (string) $live_doctors, array( '0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹' ) );
+				$settings['hero_subtitle'] = str_replace( array( '۱۹۷', '197' ), array( $fa, (string) $live_doctors ), $settings['hero_subtitle'] );
+			}
+		}
+		return $settings;
 	}
 
 	public static function register_admin_menus() {

@@ -433,7 +433,7 @@ while ( have_posts() ) :
 					<div class="lux-side-card">
 						<h3>دسترسی سریع پورتال</h3>
 						<ul class="lux-side-links">
-							<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_doctor' ) ); ?>"><span>فهرست ۱۹۷ پزشک</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
+							<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_doctor' ) ); ?>"><span>فهرست پزشکان</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
 							<li><a href="<?php echo esc_url( get_post_type_archive_link( 'omid_department' ) ); ?>"><span>بخش‌ها و کلینیک‌ها</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
 							<li><a href="<?php echo esc_url( home_url( '/patient-guide/' ) ); ?>"><span>راهنمای مراجعین و طبقات</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>
 							<li><a href="<?php echo esc_url( home_url( '/#care-pathway' ) ); ?>"><span>راهنمای هوشمند علائم</span><?php echo omid_icon( 'chevron-l', 15 ); ?></a></li>

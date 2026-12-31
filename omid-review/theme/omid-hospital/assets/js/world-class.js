@@ -230,7 +230,7 @@
 			'<button type="button" class="wc-lightbox-close" aria-label="بستن">×</button>' +
 			'<div class="wc-lightbox-inner">' +
 				'<button type="button" class="wc-lightbox-ctrl wc-lightbox-prev" aria-label="قبلی">›</button>' +
-				'<img class="wc-lightbox-img" src="" alt="" />' +
+				'<img class="wc-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />' +
 				'<button type="button" class="wc-lightbox-ctrl wc-lightbox-next" aria-label="بعدی">‹</button>' +
 				'<div class="wc-lightbox-cap"></div>' +
 			'</div>';

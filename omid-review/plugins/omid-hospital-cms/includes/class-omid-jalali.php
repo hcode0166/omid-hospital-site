@@ -134,8 +134,15 @@ class Omid_Jalali {
 		return $jd <= self::days_in_jalali_month( $jy, $jm );
 	}
 
+	/** Gregorian Y-m-d in the site timezone, bypassing the Persian wp_date filter. */
+	public static function gregorian( $format, $ts = null ) {
+		$tz = function_exists( 'wp_timezone' ) ? wp_timezone() : new DateTimeZone( 'Asia/Tehran' );
+		$dt = new DateTimeImmutable( '@' . ( null === $ts ? time() : (int) $ts ) );
+		return $dt->setTimezone( $tz )->format( $format );
+	}
+
 	public static function today_iso() {
-		return function_exists( 'wp_date' ) ? wp_date( 'Y-m-d' ) : gmdate( 'Y-m-d' );
+		return self::gregorian( 'Y-m-d' );
 	}
 
 	public static function today_jalali( $persian_digits = false ) {

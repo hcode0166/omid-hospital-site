@@ -2,13 +2,13 @@
 /**
  * Plugin Name: سامانه کلینیک امید
  * Description: پروفایل بیمار، احراز هویت پیامکی فراز (حالت تست/واقعی)، رزرو شمسی، پنل پذیرش/منشی/سرپرست/پزشک/دولوپر، چت آنلاین، لیست انتظار، نظر بیمار، خروجی CSV و لاگ حسابرسی
- * Version: 1.4.0
+ * Version: 1.4.2
  */
 if (!defined('ABSPATH')) exit;
 
 class Omid_Clinic {
     const OPT            = 'omid_clinic_settings';
-    const PLUGIN_VERSION = '1.4.0';
+    const PLUGIN_VERSION = '1.4.2';
     const SCHEMA_VERSION = '1.4';
 
     public static function init() {
@@ -55,25 +55,35 @@ class Omid_Clinic {
         ];
     }
 
-    /* ---------- Timezone-safe helpers (WordPress local timezone) ---------- */
+    /* ---------- Timezone-safe helpers (WordPress local timezone) ----------
+     * NOTE: wp_date() is filtered by the Persian calendar plugin on this site
+     * and returns Jalali Y-m-d. Internal storage/comparisons must stay
+     * Gregorian, so format via DateTimeImmutable (unfiltered) and convert
+     * to Jalali only for display via jdate(). */
+    public static function gdate($format, $ts = null) {
+        $tz = function_exists('wp_timezone') ? wp_timezone() : new DateTimeZone('Asia/Tehran');
+        $dt = new DateTimeImmutable('@' . (null === $ts ? time() : (int) $ts));
+        return $dt->setTimezone($tz)->format($format);
+    }
+
     public static function today() {
-        return wp_date('Y-m-d');
+        return self::gdate('Y-m-d');
     }
 
     public static function now_time() {
-        return wp_date('H:i');
+        return self::gdate('H:i');
     }
 
     public static function mysql_now() {
-        return wp_date('Y-m-d H:i:s');
+        return self::gdate('Y-m-d H:i:s');
     }
 
     public static function mysql_offset($seconds) {
-        return wp_date('Y-m-d H:i:s', time() + (int) $seconds);
+        return self::gdate('Y-m-d H:i:s', time() + (int) $seconds);
     }
 
     public static function date_offset($days) {
-        return wp_date('Y-m-d', time() + ((int) $days * DAY_IN_SECONDS));
+        return self::gdate('Y-m-d', time() + ((int) $days * DAY_IN_SECONDS));
     }
 
     /* ---------- Schema & Activation ---------- */
@@ -392,6 +402,12 @@ KEY created_at (created_at)
         return false;
     }
 
+    // Clinic booking runs Saturday-Thursday (footer + doctor schedules); Friday is closed.
+    public static function is_clinic_closed($date) {
+        $dt = DateTimeImmutable::createFromFormat('Y-m-d', (string) $date);
+        return $dt && '5' === $dt->format('w'); // Friday
+    }
+
     public static function first_available($doctor_id, $days = 30, $prefetched_booked = null) {
         global $wpdb;
         $t     = self::tables();
@@ -414,7 +430,7 @@ KEY created_at (created_at)
         }
         for ($i = 0; $i <= $days; $i++) {
             $d = self::date_offset($i);
-            if (in_array($d, $off, true)) continue;
+            if (in_array($d, $off, true) || self::is_clinic_closed($d)) continue;
             foreach (self::slot_times() as $time) {
                 if ($i === 0 && $time <= $now) continue;
                 if (empty($booked[$d . ' ' . $time])) {
@@ -522,14 +538,27 @@ KEY created_at (created_at)
     public static function jdate($date, $with_day = false) {
         if (!$date) return '';
         if (is_numeric($date)) {
-            $y = (int) wp_date('Y', (int) $date);
-            $m = (int) wp_date('n', (int) $date);
-            $d = (int) wp_date('j', (int) $date);
-            $w = (int) wp_date('w', (int) $date);
+            $y = (int) self::gdate('Y', (int) $date);
+            $m = (int) self::gdate('n', (int) $date);
+            $d = (int) self::gdate('j', (int) $date);
+            $w = (int) self::gdate('w', (int) $date);
         } elseif (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', (string) $date, $mt)) {
             $y = (int) $mt[1];
             $m = (int) $mt[2];
             $d = (int) $mt[3];
+            if ($y >= 1300 && $y <= 1500) {
+                // Already Jalali (legacy rows / filtered wp_date output): do not convert twice.
+                $months = ['','فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+                $days   = ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+                $out    = self::fa($d) . ' ' . ($months[$m] ?? '') . ' ' . self::fa($y);
+                if (!$with_day) return $out;
+                $w = 0;
+                if (class_exists('Omid_Jalali')) {
+                    [$gy, $gm, $gd] = Omid_Jalali::jalali_to_gregorian($y, $m, $d);
+                    $w = (int) gmdate('w', gmmktime(12, 0, 0, $gm, $gd, $gy));
+                }
+                return $days[$w] . ' ' . $out;
+            }
             $w = (int) date('w', mktime(12, 0, 0, $m, $d, $y));
         } else {
             $ts = strtotime((string) $date);
@@ -552,7 +581,7 @@ KEY created_at (created_at)
         if (preg_match('/\b(\d{2}:\d{2})/', (string) $dt, $m)) {
             $time = ' ' . self::fa($m[1]);
         } elseif (is_numeric($dt)) {
-            $time = ' ' . self::fa(wp_date('H:i', (int) $dt));
+            $time = ' ' . self::fa(self::gdate('H:i', (int) $dt));
         }
         return self::jdate($dt) . $time;
     }
@@ -954,7 +983,7 @@ KEY created_at (created_at)
         $off   = array_filter(array_map('trim', explode(',', (string) get_post_meta($doctor, '_omid_off_dates', true))));
         $today = self::today();
         $now   = self::now_time();
-        if (in_array($date, $off, true) || $date < $today) {
+        if (in_array($date, $off, true) || $date < $today || self::is_clinic_closed($date)) {
             $out = [];
             foreach (self::slot_times() as $time) {
                 $out[] = ['time' => $time, 'label' => self::fa($time), 'free' => false, 'booked' => false, 'past' => true];
@@ -1008,6 +1037,9 @@ KEY created_at (created_at)
         $off = array_filter(array_map('trim', explode(',', (string) get_post_meta($doctor_id, '_omid_off_dates', true))));
         if (in_array($date, $off, true)) {
             self::err('پزشک در این روز تعطیل است.');
+        }
+        if (self::is_clinic_closed($date)) {
+            self::err('کلینیک در روز جمعه تعطیل است؛ شنبه تا پنج‌شنبه انتخاب کنید.');
         }
 
         // Logged-in patient with matching mobile (and non-conflicting national_id) can book without re-OTP
@@ -1249,6 +1281,9 @@ KEY created_at (created_at)
         $off = array_filter(array_map('trim', explode(',', (string) get_post_meta($r->doctor_id, '_omid_off_dates', true))));
         if (in_array($date, $off, true)) {
             self::err('پزشک در روز انتخاب‌شده تعطیل است.');
+        }
+        if (self::is_clinic_closed($date)) {
+            self::err('کلینیک در روز جمعه تعطیل است؛ شنبه تا پنج‌شنبه انتخاب کنید.');
         }
 
         $lock = 'omid_slot_' . $r->doctor_id . '_' . $date . '_' . $time;
@@ -1721,6 +1756,9 @@ KEY created_at (created_at)
         if (in_array($date, $off, true)) {
             self::err('پزشک در این روز تعطیل است.');
         }
+        if (self::is_clinic_closed($date)) {
+            self::err('کلینیک در روز جمعه تعطیل است؛ شنبه تا پنج‌شنبه انتخاب کنید.');
+        }
 
         $cur_uid    = get_current_user_id();
         $cur_mobile = $cur_uid ? (string) get_user_meta($cur_uid, 'omid_mobile', true) : '';
@@ -2141,7 +2179,7 @@ KEY created_at (created_at)
         foreach ($rows as $r) {
             $csv .= implode(',', array_map([__CLASS__, 'csv_safe'], array_values($r))) . "\n";
         }
-        [$jy, $jm, $jd] = self::jalali((int) wp_date('Y'), (int) wp_date('n'), (int) wp_date('j'));
+        [$jy, $jm, $jd] = self::jalali((int) self::gdate('Y'), (int) self::gdate('n'), (int) self::gdate('j'));
         $jstamp         = sprintf('%04d-%02d-%02d', $jy, $jm, $jd);
         self::ok(['csv' => $csv, 'filename' => 'omid-' . $type . '-' . $jstamp . '.csv']);
     }
@@ -2382,7 +2420,8 @@ KEY created_at (created_at)
         }
         ');
 
-        wp_register_script('omid-clinic', false, [], self::PLUGIN_VERSION, true);
+        // Header (not footer): shortcode inline scripts in the body use OmidClinic immediately.
+        wp_register_script('omid-clinic', false, [], self::PLUGIN_VERSION, false);
         wp_enqueue_script('omid-clinic');
         wp_localize_script('omid-clinic', 'OmidClinic', [
             'ajax'  => admin_url('admin-ajax.php'),
@@ -2490,10 +2529,12 @@ JS;
     }
 
     public static function day_options($n = 14) {
-        $out = '';
-        for ($i = 0; $i < $n; $i++) {
-            $d    = self::date_offset($i);
+        $out = ''; $added = 0;
+        for ($i = 0; $added < $n && $i < $n + 7; $i++) {
+            $d = self::date_offset($i);
+            if (self::is_clinic_closed($d)) continue; // no Friday clinic booking
             $out .= '<option value="' . esc_attr($d) . '">' . esc_html(self::jdate($d, true)) . '</option>';
+            $added++;
         }
         return $out;
     }
@@ -2514,14 +2555,16 @@ JS;
         $cur_name  = ($logged && $cur_u) ? $cur_u->display_name : '';
 
         // Build tactile Jalali date cards data (14 days)
-        $date_cards = '';
-        for ($i = 0; $i < 14; $i++) {
+        $date_cards = ''; $card_i = 0;
+        for ($i = 0; $card_i < 14 && $i < 21; $i++) {
             $d      = self::date_offset($i);
+            if (self::is_clinic_closed($d)) continue; // no Friday clinic booking
+            $card_i++;
             $full   = self::jdate($d, true);
             $parts  = explode(' ', $full);
             $wday   = $parts[0] ?? '';
             $dm     = implode(' ', array_slice($parts, 1, 2));
-            $selcls = ($i === 0) ? ' is-sel' : '';
+            $selcls = ($card_i === 1) ? ' is-sel' : '';
             $date_cards .= '<button type="button" class="omid-date-card' . $selcls . '" data-ob-day="' . esc_attr($d) . '"><span>' . esc_html($wday) . '</span><b>' . esc_html($dm) . '</b></button>';
         }
 

@@ -120,7 +120,7 @@ $depts_url   = get_post_type_archive_link( 'omid_department' );
 				<div class="v9-why-grid">
 					<div class="v9-why-box">
 						<span class="v9-why-ico"><?php echo omid_icon( 'stethoscope', 20 ); ?></span>
-						<strong>۱۹۷+ پزشک برجسته</strong>
+						<strong>پزشکان برجسته</strong>
 						<p>حضور متخصصان، فوق‌تخصصان و پزشکان سهامدار باسابقه در ۴۸ رشته بالینی</p>
 					</div>
 					<div class="v9-why-box">

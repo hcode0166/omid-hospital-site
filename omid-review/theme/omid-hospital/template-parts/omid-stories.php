@@ -48,7 +48,7 @@ $omid_story_imgs = array( 'dept-icu.jpg', 'dept-nicu.jpg', 'dept-imaging.jpg', '
 		<div class="omid-story-card">
 			<div class="omid-story-progress"><span id="omid-story-bar"></span></div>
 			<button type="button" class="omid-story-close" data-story-close aria-label="بستن">×</button>
-			<img id="omid-story-img" src="" alt="" />
+			<img id="omid-story-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />
 			<div class="omid-story-cap">
 				<strong id="omid-story-title"></strong>
 				<p id="omid-story-text"></p>

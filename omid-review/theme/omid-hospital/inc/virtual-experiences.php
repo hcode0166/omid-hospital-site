@@ -272,7 +272,7 @@ function omid_render_building_3d_shortcode() {
 
 				<div class="omid-b3d-stage-foot">
 					<span>برای چرخش سه‌بعدی، ماکت را بکشید و روی هر طبقه کلیک کنید</span>
-					<span>۱۱۵ تخت فعال · ۱۹۷ پزشک · ۲۵ بخش</span>
+					<span>۱۱۵ تخت فعال · ۲۵ بخش</span>
 				</div>
 			</div>
 
